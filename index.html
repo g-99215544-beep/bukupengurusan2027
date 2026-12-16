@@ -35,6 +35,7 @@
   .dlg h4 { margin:16px 0 4px; font-size:14px; color:var(--hijau); }
   .tutup { position:absolute; top:10px; right:10px; border:0; background:var(--hijau2); color:var(--hijau); width:36px; height:36px; border-radius:50%; font-size:16px; cursor:pointer; }
   .ikon-cari { margin-left:auto; border:0; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.15); color:#fff; cursor:pointer; display:grid; place-items:center; }
+  .maskot { float:right; width:84px; height:84px; margin:-14px -8px -8px 8px; }
   .ikon-cari:focus-visible { outline:2px solid #fff; }
   dialog.atas { margin:0 auto auto; border-radius:0 0 18px 18px; max-height:92vh; }
   dialog.atas .dlg { max-height:92vh; padding-top:12px; }
@@ -68,11 +69,12 @@
   .menu { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--garis); border-radius:14px; padding:16px 14px; min-height:92px; }
   .menu b { display:block; font-size:15px; }
   .menu span { font-size:13px; color:var(--kelabu); }
-  .menu .ikon { font-size:22px; display:block; margin-bottom:6px; }
+  .menu .ikon { width:56px; height:56px; display:block; margin:-4px 0 6px -4px; }
   nav { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--garis); display:flex;
         padding-bottom:env(safe-area-inset-bottom); z-index:5; }
   nav button { flex:1; border:0; background:none; padding:8px 0 10px; font:inherit; font-size:12px; color:var(--kelabu); min-height:56px; cursor:pointer; }
-  nav button .ikon { display:block; font-size:20px; }
+  nav button .ikon { display:block; width:30px; height:30px; margin:0 auto 2px; opacity:.55; filter:grayscale(.6); transition:.15s; }
+  nav button[aria-current=page] .ikon { opacity:1; filter:none; transform:scale(1.12); }
   nav button[aria-current=page] { color:var(--hijau); font-weight:700; }
   details { background:#fff; border:1px solid var(--garis); border-radius:14px; margin-bottom:10px; }
   summary { padding:14px; font-weight:600; cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:8px; }
@@ -96,24 +98,23 @@
 <header>
   <img src="assets/logo-sksa.png" alt="" width="40" height="40">
   <div><small>Buku Pengurusan 2027</small><h1>SK Sri Aman</h1></div>
-  <button type="button" id="bukaCari" class="ikon-cari" aria-label="Cari">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+  <button type="button" id="bukaCari" class="ikon-cari" aria-label="Cari"><img src="assets/ikon/cari.webp" alt="" width="30" height="30">
   </button>
 </header>
 
 <main>
   <section id="utama">
     <div class="kad">
-      <h3>Selamat datang 👋</h3>
+      <img class="maskot" src="assets/ikon/murid.webp" alt=""><h3>Selamat datang</h3>
       <div class="muted">Buku pengurusan sekolah versi digital. Data guru dan takwim dikemas kini terus oleh pentadbir melalui Google Sheets.</div>
     </div>
     <div class="grid">
-      <a class="menu" href="#guru"><span class="ikon">👩‍🏫</span><b>Guru & Tugas</b><span>Bidang tugas 2027</span></a>
-      <a class="menu" href="#bertugas"><span class="ikon">🛡️</span><b>Guru Bertugas</b><span id="ringkasBertugas">Jadual mingguan</span></a>
-      <a class="menu" href="#ajk"><span class="ikon">🏛️</span><b>Carta & AJK</b><span>Jawatankuasa sekolah</span></a>
-      <a class="menu" href="#takwim"><span class="ikon">📅</span><b>Takwim</b><span>Perancangan 2027</span></a>
-      <a class="menu" href="#rujukan"><span class="ikon">📘</span><b>Rujukan</b><span>Prosedur & tatacara</span></a>
-      <a class="menu" href="#profil"><span class="ikon">🏫</span><b>Profil Sekolah</b><span>Visi, misi, maklumat</span></a>
+      <a class="menu" href="#guru"><img class="ikon" src="assets/ikon/guru.webp" alt=""><b>Guru & Tugas</b><span>Bidang tugas 2027</span></a>
+      <a class="menu" href="#bertugas"><img class="ikon" src="assets/ikon/bertugas.webp" alt=""><b>Guru Bertugas</b><span id="ringkasBertugas">Jadual mingguan</span></a>
+      <a class="menu" href="#ajk"><img class="ikon" src="assets/ikon/carta.webp" alt=""><b>Carta & AJK</b><span>Jawatankuasa sekolah</span></a>
+      <a class="menu" href="#takwim"><img class="ikon" src="assets/ikon/takwim.webp" alt=""><b>Takwim</b><span>Perancangan 2027</span></a>
+      <a class="menu" href="#rujukan"><img class="ikon" src="assets/ikon/rujukan.webp" alt=""><b>Rujukan</b><span>Prosedur & tatacara</span></a>
+      <a class="menu" href="#profil"><img class="ikon" src="assets/ikon/sekolah.webp" alt=""><b>Profil Sekolah</b><span>Visi, misi, maklumat</span></a>
     </div>
   </section>
 
@@ -153,11 +154,11 @@
 </main>
 
 <nav>
-  <button data-tab="utama"><span class="ikon">🏠</span>Utama</button>
-  <button data-tab="guru"><span class="ikon">👩‍🏫</span>Guru</button>
-  <button data-tab="bertugas"><span class="ikon">🛡️</span>Bertugas</button>
-  <button data-tab="takwim"><span class="ikon">📅</span>Takwim</button>
-  <button data-tab="rujukan"><span class="ikon">📘</span>Rujukan</button>
+  <button data-tab="utama"><img class="ikon" src="assets/ikon/sekolah.webp" alt="">Utama</button>
+  <button data-tab="guru"><img class="ikon" src="assets/ikon/guru.webp" alt="">Guru</button>
+  <button data-tab="bertugas"><img class="ikon" src="assets/ikon/bertugas.webp" alt="">Bertugas</button>
+  <button data-tab="takwim"><img class="ikon" src="assets/ikon/takwim.webp" alt="">Takwim</button>
+  <button data-tab="rujukan"><img class="ikon" src="assets/ikon/rujukan.webp" alt="">Rujukan</button>
 </nav>
 
 <dialog id="dlgCari" class="atas" aria-label="Carian">
