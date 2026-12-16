@@ -99,6 +99,11 @@
   .tajuk-isi .no { background:var(--hijau); color:#fff; border-radius:50%; min-width:22px; height:22px; display:grid; place-items:center; font-size:12px; }
   .isi .item { display:flex; gap:8px; margin:0 0 6px; }
   .isi .item .no { color:var(--hijau); min-width:18px; }
+  .kad-guru { position:relative; overflow:hidden; }
+  .kad-guru > .tera, .menu .tera { pointer-events:none; }
+  .kad-guru > .tera { position:absolute; right:-10px; top:-10px; width:84px; height:84px; color:var(--hijau); opacity:.06; }
+  .chip-ikon { width:14px; height:14px; vertical-align:-2px; margin-right:5px; }
+  dt .chip-ikon { width:13px; height:13px; color:var(--hijau); opacity:.8; }
   .istilah { color:var(--hijau); }
   .lbl { display:block; margin:8px 0 2px; font-size:11px; font-weight:700; letter-spacing:.05em; color:var(--kelabu); text-transform:uppercase; }
   .bulan { background:var(--hijau); color:#fff; border-radius:10px; padding:8px 12px; font-weight:700; margin:16px 0 8px; }
@@ -296,17 +301,24 @@ muat(SHEET.tugas).then(rows => {
   paparAjk();
 }).catch(() => ralat(document.getElementById("senaraiGuru"), SHEET.tugas));
 
+// Ikon siluet untuk kad guru: subjek (assets/ikon/subjek) dan bidang tugas
+const SUBJEK_IKON = ["BM","BI","MT","SN","PI","PM","PSV","PJPK","RBT","MZ","SEJ","BA","BC","TS","AM"];
+const urlSubjek = s => { const k = s.toUpperCase().split(/[\/\s]/)[0]; return `url(assets/ikon/subjek/${SUBJEK_IKON.includes(k) ? k : "AM"}.png)`; };
+const ikonChip = u => `<i class="ikon chip-ikon" style="--i:${u}"></i>`;
+const ikonBidang = b => { const k = /^PENTAD/.test(b) ? "pentadbiran" : /^KURI/.test(b) ? "kurikulum" : /^HEM/.test(b) ? "hem" : /^KOKU/.test(b) ? "kokurikulum" : "";
+  return k ? `<i class="ikon chip-ikon" style="--i:url(assets/ikon/${k}.png)"></i>` : ""; };
 function paparGuru() {
   const q = document.getElementById("cari").value.trim().toUpperCase();
   const senarai = guru.filter(g => !q || JSON.stringify(g).toUpperCase().includes(q));
   document.getElementById("senaraiGuru").innerHTML = senarai.length ? senarai.map(g => `
-    <div class="kad">
+    <div class="kad kad-guru">
+      ${g.subjek.length ? `<i class="tera" style="--i:${urlSubjek(g.subjek[0])}"></i>` : ""}
       <h3>${namaBtn(g.nama)}</h3>
       ${g.kelas ? `<span class="chip emas">Guru Kelas ${esc(g.kelas)}</span>` : ""}
       ${g.penolong ? `<span class="chip">Penolong ${esc(g.penolong)}</span>` : ""}
-      ${g.subjek.map(s => `<span class="chip">${esc(s)}</span>`).join("")}
-      ${g.waktu ? `<span class="chip">${g.waktu} waktu</span>` : ""}
-      ${g.tugas.length ? `<dl>${g.tugas.map(([b, v]) => `<dt>${esc(b)}</dt><dd>${tugasHtml(v)}</dd>`).join("")}</dl>` : ""}
+      ${g.subjek.map(s => `<span class="chip">${ikonChip(urlSubjek(s))}${esc(s)}</span>`).join("")}
+      ${g.waktu ? `<span class="chip">${ikonChip("url(assets/ikon/subjek/waktu.png)")}${g.waktu} waktu</span>` : ""}
+      ${g.tugas.length ? `<dl>${g.tugas.map(([b, v]) => `<dt>${ikonBidang(b)}${esc(b)}</dt><dd>${tugasHtml(v)}</dd>`).join("")}</dl>` : ""}
     </div>`).join("") : `<div class="muted">Tiada padanan.</div>`;
 }
 document.getElementById("cari").addEventListener("input", paparGuru);
