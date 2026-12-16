@@ -34,8 +34,21 @@
   .dlg { padding:18px 16px calc(18px + env(safe-area-inset-bottom)); overflow:auto; max-height:85vh; position:relative; }
   .dlg h4 { margin:16px 0 4px; font-size:14px; color:var(--hijau); }
   .tutup { position:absolute; top:10px; right:10px; border:0; background:var(--hijau2); color:var(--hijau); width:36px; height:36px; border-radius:50%; font-size:16px; cursor:pointer; }
+  /* Ikon siluet: PNG digunakan sebagai topeng, jadi warna ikut 'color' elemen */
+  .ikon, .tera { display:inline-block; background:currentColor; -webkit-mask:var(--i) center/contain no-repeat; mask:var(--i) center/contain no-repeat; }
+  .ikon.kecil { width:18px; height:18px; vertical-align:-3px; margin-right:4px; }
+  .menu { position:relative; overflow:hidden; }
+  .menu .ikon { width:40px; height:40px; display:block; margin-bottom:8px; color:var(--hijau); }
+  .menu .tera { position:absolute; right:-14px; bottom:-14px; width:92px; height:92px; color:var(--hijau); opacity:.07; }
+  .menu b, .menu span { position:relative; }
+  nav button .ikon { display:block; width:24px; height:24px; margin:0 auto 4px; }
+  .ikon-cari .ikon { width:22px; height:22px; color:#fff; }
+  /* Siluet sekolah (banner) diwarnakan melalui topeng: putih pudar di header, hijau pudar di kad aluan */
+  header::after, .aluan::after { content:""; position:absolute; inset:0; pointer-events:none; -webkit-mask:url(assets/banner-siluet.png) right bottom/auto 85% no-repeat; mask:url(assets/banner-siluet.png) right bottom/auto 85% no-repeat; }
+  header::after { background:#fff; opacity:.16; }
+  .aluan { position:relative; overflow:hidden; padding-bottom:46px; }
+  .aluan::after { background:var(--hijau); opacity:.12; -webkit-mask-size:auto 42%; mask-size:auto 42%; }
   .ikon-cari { margin-left:auto; border:0; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.15); color:#fff; cursor:pointer; display:grid; place-items:center; }
-  .maskot { float:right; width:84px; height:84px; margin:-14px -8px -8px 8px; }
   .ikon-cari:focus-visible { outline:2px solid #fff; }
   dialog.atas { margin:0 auto auto; border-radius:0 0 18px 18px; max-height:92vh; }
   dialog.atas .dlg { max-height:92vh; padding-top:12px; }
@@ -69,13 +82,10 @@
   .menu { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--garis); border-radius:14px; padding:16px 14px; min-height:92px; }
   .menu b { display:block; font-size:15px; }
   .menu span { font-size:13px; color:var(--kelabu); }
-  .menu .ikon { width:56px; height:56px; display:block; margin:-4px 0 6px -4px; }
-  nav { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--garis); display:flex;
+    nav { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--garis); display:flex;
         padding-bottom:env(safe-area-inset-bottom); z-index:5; }
   nav button { flex:1; border:0; background:none; padding:8px 0 10px; font:inherit; font-size:12px; color:var(--kelabu); min-height:56px; cursor:pointer; }
-  nav button .ikon { display:block; width:30px; height:30px; margin:0 auto 2px; opacity:.55; filter:grayscale(.6); transition:.15s; }
-  nav button[aria-current=page] .ikon { opacity:1; filter:none; transform:scale(1.12); }
-  nav button[aria-current=page] { color:var(--hijau); font-weight:700; }
+    nav button[aria-current=page] { color:var(--hijau); font-weight:700; }
   details { background:#fff; border:1px solid var(--garis); border-radius:14px; margin-bottom:10px; }
   summary { padding:14px; font-weight:600; cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:8px; }
   summary::after { content:"+"; color:var(--hijau); font-size:20px; line-height:1; }
@@ -98,23 +108,23 @@
 <header>
   <img src="assets/logo-sksa.png" alt="" width="40" height="40">
   <div><small>Buku Pengurusan 2027</small><h1>SK Sri Aman</h1></div>
-  <button type="button" id="bukaCari" class="ikon-cari" aria-label="Cari"><img src="assets/ikon/cari.webp" alt="" width="30" height="30">
+  <button type="button" id="bukaCari" class="ikon-cari" aria-label="Cari"><i class="ikon" style="--i:url(assets/ikon/cari.png)"></i>
   </button>
 </header>
 
 <main>
   <section id="utama">
-    <div class="kad">
-      <img class="maskot" src="assets/ikon/murid.webp" alt=""><h3>Selamat datang</h3>
+    <div class="kad aluan">
+      <h3>Selamat datang</h3>
       <div class="muted">Buku pengurusan sekolah versi digital. Data guru dan takwim dikemas kini terus oleh pentadbir melalui Google Sheets.</div>
     </div>
     <div class="grid">
-      <a class="menu" href="#guru"><img class="ikon" src="assets/ikon/guru.webp" alt=""><b>Guru & Tugas</b><span>Bidang tugas 2027</span></a>
-      <a class="menu" href="#bertugas"><img class="ikon" src="assets/ikon/bertugas.webp" alt=""><b>Guru Bertugas</b><span id="ringkasBertugas">Jadual mingguan</span></a>
-      <a class="menu" href="#ajk"><img class="ikon" src="assets/ikon/carta.webp" alt=""><b>Carta & AJK</b><span>Jawatankuasa sekolah</span></a>
-      <a class="menu" href="#takwim"><img class="ikon" src="assets/ikon/takwim.webp" alt=""><b>Takwim</b><span>Perancangan 2027</span></a>
-      <a class="menu" href="#rujukan"><img class="ikon" src="assets/ikon/rujukan.webp" alt=""><b>Rujukan</b><span>Prosedur & tatacara</span></a>
-      <a class="menu" href="#profil"><img class="ikon" src="assets/ikon/sekolah.webp" alt=""><b>Profil Sekolah</b><span>Visi, misi, maklumat</span></a>
+      <a class="menu" href="#guru"><i class="ikon" style="--i:url(assets/ikon/guru.png)"></i><i class="tera" style="--i:url(assets/ikon/guru.png)"></i><b>Guru & Tugas</b><span>Bidang tugas 2027</span></a>
+      <a class="menu" href="#bertugas"><i class="ikon" style="--i:url(assets/ikon/bertugas.png)"></i><i class="tera" style="--i:url(assets/ikon/bertugas.png)"></i><b>Guru Bertugas</b><span id="ringkasBertugas">Jadual mingguan</span></a>
+      <a class="menu" href="#ajk"><i class="ikon" style="--i:url(assets/ikon/carta.png)"></i><i class="tera" style="--i:url(assets/ikon/carta.png)"></i><b>Carta & AJK</b><span>Jawatankuasa sekolah</span></a>
+      <a class="menu" href="#takwim"><i class="ikon" style="--i:url(assets/ikon/takwim.png)"></i><i class="tera" style="--i:url(assets/ikon/takwim.png)"></i><b>Takwim</b><span>Perancangan 2027</span></a>
+      <a class="menu" href="#rujukan"><i class="ikon" style="--i:url(assets/ikon/rujukan.png)"></i><i class="tera" style="--i:url(assets/ikon/rujukan.png)"></i><b>Rujukan</b><span>Prosedur & tatacara</span></a>
+      <a class="menu" href="#profil"><i class="ikon" style="--i:url(assets/ikon/sekolah.png)"></i><i class="tera" style="--i:url(assets/ikon/sekolah.png)"></i><b>Profil Sekolah</b><span>Visi, misi, maklumat</span></a>
     </div>
   </section>
 
@@ -154,11 +164,11 @@
 </main>
 
 <nav>
-  <button data-tab="utama"><img class="ikon" src="assets/ikon/sekolah.webp" alt="">Utama</button>
-  <button data-tab="guru"><img class="ikon" src="assets/ikon/guru.webp" alt="">Guru</button>
-  <button data-tab="bertugas"><img class="ikon" src="assets/ikon/bertugas.webp" alt="">Bertugas</button>
-  <button data-tab="takwim"><img class="ikon" src="assets/ikon/takwim.webp" alt="">Takwim</button>
-  <button data-tab="rujukan"><img class="ikon" src="assets/ikon/rujukan.webp" alt="">Rujukan</button>
+  <button data-tab="utama"><i class="ikon" style="--i:url(assets/ikon/utama.png)"></i>Utama</button>
+  <button data-tab="guru"><i class="ikon" style="--i:url(assets/ikon/guru.png)"></i>Guru</button>
+  <button data-tab="bertugas"><i class="ikon" style="--i:url(assets/ikon/bertugas.png)"></i>Bertugas</button>
+  <button data-tab="takwim"><i class="ikon" style="--i:url(assets/ikon/takwim.png)"></i>Takwim</button>
+  <button data-tab="rujukan"><i class="ikon" style="--i:url(assets/ikon/rujukan.png)"></i>Rujukan</button>
 </nav>
 
 <dialog id="dlgCari" class="atas" aria-label="Carian">
@@ -396,7 +406,8 @@ document.getElementById("cariBertugas").addEventListener("input", paparBertugas)
 paparBertugas();
 
 // ---------- Carta & AJK (dari ajk.js) ----------
-const BIDANG = { pentadbiran: "🏛️ Pentadbiran", kurikulum: "📚 Kurikulum", hem: "🎓 Hal Ehwal Murid", kokurikulum: "⚽ Kokurikulum" };
+const BIDANG = Object.fromEntries([["pentadbiran","Pentadbiran"],["kurikulum","Kurikulum"],["hem","Hal Ehwal Murid"],["kokurikulum","Kokurikulum"]]
+  .map(([b, t]) => [b, `<i class="ikon kecil" style="--i:url(assets/ikon/${b}.png)"></i> ${t}`]));
 function paparAjk() {
   const q = document.getElementById("cariAjk").value.trim().toUpperCase();
   const ada2027 = namaGuru2027();
