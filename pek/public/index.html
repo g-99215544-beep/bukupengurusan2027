@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080a24">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Pek Tugasan 2027 • SK Sri Aman</title>
+  <link rel="icon" type="image/webp" href="seni/sksa.webp">
+  <link rel="preload" href="seni/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="seni/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="seni/pek-sksa.webp" as="image">
+  <link rel="stylesheet" href="gaya.css">
+  <link rel="stylesheet" href="koleksi.css">
+  <link rel="stylesheet" href="telefon.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-skrin="masuk">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-panduan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.15 9a2.88 2.88 0 1 1 4.93 2c-.81.76-2.08 1.04-2.08 2.47M12 17h.01"/></symbol>
+    <symbol id="i-bunyi" viewBox="0 0 24 24"><path d="M11 4.5 5.5 9H2.7v6h2.8l5.5 4.5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-senyap" viewBox="0 0 24 24"><path d="M11 4.5 5.5 9H2.7v6h2.8l5.5 4.5zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-kunci" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2.6"/><path d="M8 10.5V7a4.6 4.6 0 0 1 9.12-.85M12 15v2"/></symbol>
+    <symbol id="i-keluar" viewBox="0 0 24 24"><path d="M10 4H5a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 5 20h5m6-13 5 5-5 5m5-5H9"/></symbol>
+    <symbol id="i-seterusnya" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-langkau" viewBox="0 0 24 24"><path d="m5 6 7 6-7 6m9-12 7 6-7 6"/></symbol>
+    <symbol id="i-tutup" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-koleksi" viewBox="0 0 24 24"><rect x="9" y="5" width="12" height="16" rx="2.4"/><path d="m6.7 18-3-.8a2 2 0 0 1-1.4-2.5l3-11a2 2 0 0 1 2.45-1.4L11 3.2M15 10v6m-3-3h6"/></symbol>
+    <symbol id="i-simpan" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-salin" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.3"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-9A1.5 1.5 0 0 0 3 4v10A1.5 1.5 0 0 0 4.5 15.5H5"/></symbol>
+    <symbol id="i-ulang" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 1.5 6M3 4v7h7"/></symbol>
+    <symbol id="i-kilau" viewBox="0 0 24 24"><path d="m10 4 2.3 6.7L19 13l-6.7 2.3L10 22l-2.3-6.7L1 13l6.7-2.3zM19 2v6m-3-3h6"/></symbol>
+    <symbol id="i-tukar" viewBox="0 0 24 24"><path d="M3 9a10 5 0 0 1 18 0l-3-3m3 3h-5M3 15a10 5 0 0 0 18 0M3 15l3 3m-3-3h5"/></symbol>
+    <symbol id="i-leret" viewBox="0 0 24 24"><path d="M3 5h18l-3-3M3 5l3-3m2 12V9a2 2 0 0 1 4 0v4l6 1a2 2 0 0 1 2 2l-1 5H9l-4-5a1.6 1.6 0 0 1 2-2.5L9 15"/></symbol>
+  </svg>
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="bintang" aria-hidden="true"></canvas>
+  <canvas id="pancar" aria-hidden="true"></canvas>
+  <canvas id="kesan" aria-hidden="true"></canvas>
+  <canvas id="jejak" aria-hidden="true"></canvas>
+  <div id="kilat" aria-hidden="true"></div>
+  <header>
+    <a class="identiti" href="../" aria-label="Ke Buku Pengurusan SK Sri Aman 2027">
+      <img src="seni/sksa.webp" alt="" width="54" height="54">
+      <span><b>SK Sri Aman</b><small>Buku Pengurusan 2027</small></span>
+    </a>
+    <div class="tools">
+      <button id="bunyi" type="button" class="bulat" title="Matikan bunyi" aria-label="Kesan bunyi" aria-pressed="true"><svg><use href="#i-bunyi"/></svg></button>
+      <button id="panduan" type="button" class="kaca" aria-label="Panduan"><svg><use href="#i-panduan"/></svg><span>Panduan</span></button>
+      <button id="keluar" type="button" class="kaca" aria-label="Keluar" hidden><svg><use href="#i-keluar"/></svg><span>Keluar</span></button>
+    </div>
+  </header>
+  <main id="utama">
+    <section id="masuk" class="skrin" aria-labelledby="judul">
+      <div class="pentas">
+        <div class="aura"></div>
+        <div class="orbit"></div>
+        <div class="percikan"></div>
+        <div class="apung">
+          <div id="balut" class="bungkus">
+            <img src="seni/pek-sksa.webp" width="675" height="1183" alt="Pek Tugasan 2027 berkulit buku pengurusan hijau dan emas berlogo SK Sri Aman" draggable="false" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+      <div class="daftar">
+        <div class="judul">
+          <h1 id="judul" tabindex="-1">Pek Tugasan</h1>
+          <div class="edisi"><i></i>2027<i></i></div>
+        </div>
+        <form id="pintu" autocomplete="off" novalidate>
+          <label for="digit">Masukkan <strong>4 digit terakhir IC</strong> cikgu</label>
+          <div class="ruang-kod">
+            <input id="digit" type="text" inputmode="numeric" pattern="[0-9]{4}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="4" enterkeyhint="go" required aria-describedby="ralat" aria-label="4 digit terakhir IC">
+            <div id="petak" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div id="nama-sama" hidden>
+            <label for="nama-pertama">Dua guru berkongsi kod ini. Taip nama pertama cikgu.</label>
+            <input id="nama-pertama" type="text" maxlength="100" autocomplete="off" placeholder="Nama pertama" aria-describedby="ralat">
+          </div>
+          <p id="ralat" role="alert" hidden></p>
+          <button type="submit" class="emas" id="semak">
+            <svg><use href="#i-kunci"/></svg><span>Buka pek saya</span>
+          </button>
+        </form>
+        <noscript>Aktifkan JavaScript untuk membuka pek tugasan.</noscript>
+      </div>
+    </section>
+    <section id="sedia" class="skrin" aria-labelledby="pemilik" hidden>
+      <div class="sambutan">
+        <h2 id="pemilik" tabindex="-1"></h2>
+      </div>
+      <div id="pentas-pek" class="pentas">
+        <div class="aura"></div><div class="orbit"></div><div class="percikan"></div>
+        <div class="sinar"></div>
+        <button type="button" id="koyak" class="bungkus" aria-label="Leret atau ketik untuk koyak pek">
+          <span class="cebisan atas"></span><span class="cebisan bawah"></span>
+        </button>
+      </div>
+      <div class="kawalan">
+        <button type="button" class="emas" id="buka"><svg><use href="#i-kilau"/></svg>Koyak pek</button>
+        <p class="tip">Atau leret di mana-mana arah</p>
+      </div>
+    </section>
+    <section id="dedah" class="skrin" aria-labelledby="kedudukan" hidden>
+      <div class="kemajuan">
+        <h2 tabindex="-1" id="kedudukan"></h2>
+      </div>
+      <div id="dek" class="dek">
+        <div class="aura"></div>
+        <div class="percikan"></div>
+        <span id="kad-bawah" class="kad-bawah" aria-hidden="true" hidden></span>
+        <button type="button" class="kad-utama" aria-label="Balikkan kad" id="kad-semasa"></button>
+      </div>
+      <div class="kawalan">
+        <button type="button" class="emas" id="maju"><span>Balikkan kad</span><svg><use href="#i-tukar"/></svg></button>
+        <p class="tip" id="tip-kad">Ketik kad untuk melihat tugasan</p>
+      </div>
+      <p id="pengumuman" class="sr" role="status"></p>
+    </section>
+    <section id="koleksi" class="skrin" aria-labelledby="tajuk-koleksi" hidden>
+      <div class="penutup">
+        <div class="edisi kecil"><i></i>2027<i></i></div>
+        <h2 tabindex="-1" id="tajuk-koleksi">Koleksi Tugasan</h2>
+        <p id="nama-koleksi"></p>
+        <div id="stat"></div>
+      </div>
+      <div class="aksi">
+        <button id="simpan" class="emas" type="button"><svg><use href="#i-simpan"/></svg>Simpan koleksi</button>
+        <button id="salin" class="kaca" type="button"><svg><use href="#i-salin"/></svg>Salin senarai</button>
+        <button id="ulang" class="kaca" type="button"><svg><use href="#i-ulang"/></svg>Buka semula</button>
+      </div>
+      <div class="tapis" id="tapis" role="group" aria-label="Tapis kad"></div>
+      <p class="nota-ajk" id="nota-ajk" hidden>Sebahagian Carta &amp; AJK masih menggunakan data 2026. Semak lantikan bertanda <b>AJK · Semakan</b> untuk sesi 2027.</p>
+      <div id="album"></div>
+    </section>
+  </main>
+  <footer id="kaki">
+    <button type="button" id="tahap" aria-label="Panduan tahap kad">
+      <span class="tajuk-tahap"><i></i>Tahap kad<i></i></span>
+      <span id="permata"></span>
+    </button>
+  </footer>
+  <dialog id="bantuan" aria-labelledby="tajuk-bantuan">
+    <button type="button" class="tutup bulat" aria-label="Tutup panduan"><svg><use href="#i-tutup"/></svg></button>
+    <h2 id="tajuk-bantuan">Panduan pek</h2>
+    <ol>
+      <li>Masukkan empat digit terakhir IC. Jika kod sama dengan guru lain, sahkan nama pertama cikgu.</li>
+      <li>Leret di mana-mana pada skrin untuk mengoyak pek. Koyakan mengikut arah jari cikgu.</li>
+      <li>Setiap kad bermula dengan bahagian belakangnya. Ketik untuk membuka kad, kemudian ketik lagi atau leret untuk beralih ke kad berikutnya.</li>
+      <li>Dalam koleksi, ketik kad untuk membesarkan, membalik atau menyimpannya. Tekan <b>Keluar</b> selepas selesai.</li>
+    </ol>
+    <h3>Tahap kad</h3>
+    <p>Lebih berat tanggungjawab, lebih tinggi tahap kad. Bintang menunjukkan pemberatan tugas. Susunan kad diacak setiap kali pek dibuka. Tugasan cikgu kekal sama.</p>
+    <div id="senarai-tahap"></div>
+    <p class="nota">Jurulatih pasukan mendapat empat bintang (Epic). Kad bertanda <b>AJK · Semakan</b> mengambil maklumat daripada carta yang sebahagiannya masih menggunakan data 2026. Lantikan ini perlu disemak untuk 2027.</p>
+    <p class="nota">Ringkasan setiap kad ialah panduan ringkas. Rujuk pentadbir sekolah untuk skop tugas rasmi.</p>
+  </dialog>
+  <dialog id="butiran" aria-label="Butiran kad">
+    <button type="button" class="tutup bulat" aria-label="Tutup kad"><svg><use href="#i-tutup"/></svg></button>
+    <button type="button" id="kad-besar" aria-label="Balikkan kad"></button>
+    <p class="nota-ajk" id="asal-ajk" hidden></p>
+    <div class="aksi">
+      <button id="simpan-kad" type="button" class="emas"><svg><use href="#i-simpan"/></svg>Simpan kad</button>
+      <button id="balik" type="button" class="kaca"><svg><use href="#i-tukar"/></svg>Balikkan</button>
+    </div>
+  </dialog>
+  <dialog id="pengesahan" aria-labelledby="soal">
+    <h2 id="soal">Keluar dari pek?</h2>
+    <p>Masukkan semula empat digit IC untuk melihat koleksi cikgu pada bila-bila masa.</p>
+    <div class="aksi"><button type="button" class="kaca tutup">Batal</button><button type="button" class="emas" id="sah-keluar">Keluar</button></div>
+  </dialog>
+  <div role="status" id="pesan" hidden></div>
+</body>
+</html>
