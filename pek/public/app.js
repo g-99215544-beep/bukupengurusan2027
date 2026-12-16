@@ -223,7 +223,7 @@ async function tabur(koyakan){
   });
   await Promise.all(kad.map((el,j)=>gerak(el,[{transform:asal[j]},{transform:kipas[j]}],
     620,{delay:j*22,fill:"forwards",easing:"cubic-bezier(.3,.8,.25,1)"})));
-  await tunggu(900);
+  await tunggu(450);
   if(s!==sesi)return wadah.replaceChildren();
   // Masuk semula menjadi dek; kad atas betul-betul di tempat kad semasa.
   await Promise.all(kad.map((el,j)=>gerak(el,[
