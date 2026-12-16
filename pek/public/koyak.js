@@ -92,6 +92,36 @@ function bucu(a,b,w,h){
   return sudut;
 }
 
+// Pek hanya terkoyak jika leretan merentasi pek dari satu tepi ke tepi yang lain.
+// Leretan separuh jalan atau potongan kecil di bucu hanya meninggalkan kesan cahaya.
+export function merentas(jejak,w,h){
+  const g=dalamPek(jejak,w,h);
+  if(g.length<2)return false;
+  const m=Math.min(w,h)*.07;
+  const tepi=p=>p.x<=m?"kiri":p.x>=w-m?"kanan":p.y<=m?"atas":p.y>=h-m?"bawah":null;
+  const a=tepi(g[0]),b=tepi(g.at(-1));
+  return Boolean(a&&b&&a!==b);
+}
+
+const luas=g=>Math.abs(g.reduce((t,p,i)=>{const q=g[(i+1)%g.length];return t+p.x*q.y-q.x*p.y;},0))/2;
+function dalamPoligon(p,g){
+  let masuk=false;
+  for(let i=0,j=g.length-1;i<g.length;j=i++){
+    const a=g[i],b=g[j];
+    if((a.y>p.y)!==(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)masuk=!masuk;
+  }
+  return masuk;
+}
+// Kad (80% lebar pek) hanya boleh keluar jika satu sisi pek terbuka sekurang-kurangnya selebar kad.
+export function bolehKeluar(dibuang,w,h){
+  const buka=p=>dibuang.some(g=>dalamPoligon(p,g));
+  const k=w*.8/2/h;
+  return [
+    [{x:w*.1,y:h*.02},{x:w*.9,y:h*.02}],[{x:w*.1,y:h*.98},{x:w*.9,y:h*.98}],
+    [{x:w*.02,y:h*(.5-k)},{x:w*.02,y:h*(.5+k)}],[{x:w*.98,y:h*(.5-k)},{x:w*.98,y:h*(.5+k)}]
+  ].some(([a,b])=>buka(a)&&buka(b)&&buka({x:(a.x+b.x)/2,y:(a.y+b.y)/2}));
+}
+
 // Buat dua poligon pelengkap. Kedua-dua belah berkongsi gerigi yang sama.
 export function keratan(jejak,w,h){
   let garis=dalamPek(jejak,w,h);
@@ -226,17 +256,23 @@ function kerajang(el,titik,w,h){
     t.setAttribute("stroke-width",tebal);t.setAttribute("stroke-linejoin","round");
     svg.append(t);
   }
-  el.replaceChildren(svg);
+  el.append(svg);
 }
 
 export function sediakanKoyak(node,aktif,buka){
   const sinar=document.querySelector("#pentas-pek .sinar");
-  const cebisan=[...node.querySelectorAll(".cebisan")];
+  // Pek dipaparkan oleh satu lapisan; setiap potongan membalutnya dengan clip-path baharu
+  // (bersarang), jadi beberapa potongan kecil boleh berkumpul pada pek yang sama.
+  const [asas,lebihan]=node.querySelectorAll(".cebisan");
+  lebihan.hidden=true;
+  let lapis=asas,dibuang=[];
   const cahaya=jejakCahaya(document.querySelector("#jejak"));
   let jari=null,versi=0;
   function reset(){
     versi++;cahaya.henti();jari=null;
-    for(const el of [...cebisan,sinar]){
+    node.querySelectorAll(".potongan").forEach(e=>e.remove());
+    node.append(asas);lapis=asas;dibuang=[];
+    for(const el of [asas,sinar]){
       el.getAnimations().filter(a=>!a.animationName).forEach(a=>a.cancel());
       el.removeAttribute("style");
       el.replaceChildren();
@@ -271,7 +307,12 @@ export function sediakanKoyak(node,aktif,buka){
     const {laluan,geo}=jari;
     jari=null;
     if(!aktif()||panjang(laluan)<17){cahaya.henti();return;}
-    buka({geo,laluan});
+    const dalam=laluan.map(geo.kePek);
+    // Leretan yang tidak sampai ke tepi lain hanya meninggalkan kesan garisan.
+    if(!merentas(dalam,geo.w,geo.h)){cahaya.tamat(laluan);return;}
+    const potong=keratan(dalam,geo.w,geo.h);
+    if(bolehKeluar([...dibuang,kecil(potong)],geo.w,geo.h))buka({geo,laluan,potong});
+    else potongKecil(geo,potong);
   }
   document.addEventListener("pointerdown",mula);
   document.addEventListener("pointermove",e=>{
@@ -285,50 +326,75 @@ export function sediakanKoyak(node,aktif,buka){
   });
   addEventListener("blur",()=>{if(jari){jari=null;cahaya.henti();}});
 
-  async function koyakkan(gerakan){
-    const id=versi, geo=gerakan?.geo||ukuran(node);
-    const {w,h,kePek,keSkrin}=geo;
-    if(pegun()){cahaya.henti();bunyi("koyak");return null;}
-    const laluan=gerakan?gerakan.laluan.map(kePek):
-      [{x:0,y:h*.16},{x:w*.36,y:h*.23},{x:w*.72,y:h*.21},{x:w,y:h*.3}];
-    const {retak,satu,dua,normal}=keratan(laluan,w,h);
-    const paparan=retak.map(keSkrin);
-    if(!gerakan){
-      cahaya.mula(geo);cahaya.demo(paparan);
-      await new Promise(siap=>setTimeout(siap,215));
-      if(id!==versi)return;
-    }
-    bunyi("koyak");cahaya.tamat(paparan);
+  const kecil=k=>luas(k.satu)<luas(k.dua)?k.satu:k.dua;
+  const klip=(g,w,h)=>"polygon(evenodd,"+g.map(t=>t.x/w*100+"% "+t.y/h*100+"%").join(",")+")";
+  // Belah lapisan semasa kepada dua: [cebisan yang kekal, cebisan yang tercabut].
+  function belah({retak,satu,dua},w,h){
+    const besar=kecil({satu,dua})===satu?dua:satu,kecilnya=besar===satu?dua:satu;
+    const [kekal,cabut]=[besar,kecilnya].map((g,i)=>{
+      const el=document.createElement("span");
+      el.className="potongan";el.style.clipPath=klip(g,w,h);
+      el.append(i?lapis.cloneNode(true):lapis);
+      kerajang(el,retak,w,h);
+      return el;
+    });
+    node.append(kekal,cabut);
+    lapis=kekal;dibuang.push(kecilnya);
+    return [kekal,cabut,kecilnya===dua?-1:1];
+  }
+  function terbang(el,normal,s,w,h){
+    const dx=normal.x*s,dy=normal.y*s,putar=s*(12+Math.abs(dx)*9);
+    return gerak(el,[
+      {transform:"translate3d(0,0,0)"},
+      {transform:"translate3d("+dx*11+"px,"+dy*11+"px,2px) rotate("+putar*.15+"deg)",offset:.19},
+      {transform:"translate3d("+dx*w*.4+"px,"+dy*h*.32+"px,12px) rotate("+putar*.42+"deg) rotateX("+dy*24+"deg) rotateY("+dx*24+"deg)",opacity:.97,offset:.52},
+      {transform:"translate3d("+dx*w*1.55+"px,"+(dy*h*1.04+h*.25)+"px,42px) rotate("+putar+"deg) rotateX("+dy*51+"deg) rotateY("+dx*51+"deg)",opacity:0}
+    ],715,{easing:"cubic-bezier(.34,.02,.53,1)",fill:"forwards"});
+  }
+  function kilat(retak,w,h){
     const p=retak[Math.floor(retak.length/2)];
     sinar.style.left=(50+(p.x-w/2)/sinar.parentElement.offsetWidth*100)+"%";
     sinar.style.top=(p.y/h*100)+"%";
-    // Cebisan terbesar ialah badan pek: ia kekal supaya dek kad kelihatan di dalamnya.
-    const luas=g=>Math.abs(g.reduce((t,p,i)=>{const q=g[(i+1)%g.length];return t+p.x*q.y-q.x*p.y;},0));
-    const badan=luas(dua)>luas(satu)?1:0;
-    const pecah=cebisan.map((el,i)=>{
-      const poligon=i?dua:satu,s=i?-1:1;
-      el.style.clipPath="polygon(evenodd,"+poligon.map(t=>t.x/w*100+"% "+t.y/h*100+"%").join(",")+")";
-      kerajang(el,retak,w,h);
-      const dx=normal.x*s,dy=normal.y*s;
-      if(i===badan)return gerak(el,[
-        {transform:"translate3d(0,0,0)"},
-        {transform:"translate3d("+dx*7+"px,"+dy*7+"px,0) rotate("+dx*-1.5+"deg)"}
-      ],420,{fill:"forwards"});
-      const putar=(i?-1:1)*(12+Math.abs(dx)*9);
-      return gerak(el,[
-        {transform:"translate3d(0,0,0)"},
-        {transform:"translate3d("+dx*11+"px,"+dy*11+"px,2px) rotate("+putar*.15+"deg)",offset:.19},
-        {transform:"translate3d("+dx*w*.4+"px,"+dy*h*.32+"px,12px) rotate("+putar*.42+"deg) rotateX("+dy*24+"deg) rotateY("+dx*24+"deg)",opacity:.97,offset:.52},
-        {transform:"translate3d("+dx*w*1.55+"px,"+(dy*h*1.04+h*.25)+"px,42px) rotate("+putar+"deg) rotateX("+dy*51+"deg) rotateY("+dx*51+"deg)",opacity:0}
-      ],715,{easing:"cubic-bezier(.34,.02,.53,1)",fill:"forwards"});
-    });
-    await Promise.all([...pecah,gerak(sinar,[
+    return gerak(sinar,[
       {opacity:0,transform:"translate(-50%,-50%) scale(.015)"},
       {opacity:1,transform:"translate(-50%,-50%) scale(1.6)",offset:.49},
       {opacity:0,transform:"translate(-50%,-50%) scale(2.9)"}
-    ],720)]);
+    ],720);
+  }
+  // Potongan kecil: hanya cebisan itu tercabut; pek kekal tertutup.
+  // shortcut: potongan yang hanya melalui kawasan yang sudah tercabut masih dikira, cukup untuk leretan biasa.
+  async function potongKecil(geo,potong){
+    const {w,h,keSkrin}=geo,id=versi;
+    bunyi("koyak");cahaya.tamat(potong.retak.map(keSkrin));
+    const [,cabut,s]=belah(potong,w,h);
+    await Promise.all([terbang(cabut,potong.normal,s,w,h),kilat(potong.retak,w,h)]);
+    cabut.remove();
     if(id===versi)cahaya.henti();
-    return cebisan[badan];
+  }
+
+  async function koyakkan(gerakan){
+    const id=versi, geo=gerakan?.geo||ukuran(node);
+    const {w,h,keSkrin}=geo;
+    if(pegun()){cahaya.henti();bunyi("koyak");return null;}
+    const potong=gerakan?.potong||keratan(
+      [{x:0,y:h*.16},{x:w*.36,y:h*.23},{x:w*.72,y:h*.21},{x:w,y:h*.3}],w,h);
+    const paparan=potong.retak.map(keSkrin);
+    if(!gerakan){
+      cahaya.mula(geo);cahaya.demo(paparan);
+      await new Promise(siap=>setTimeout(siap,215));
+      if(id!==versi)return null;
+    }
+    bunyi("koyak");cahaya.tamat(paparan);
+    // Cebisan yang kekal ialah badan pek; ia dicabut kemudian oleh app selepas koyakan.
+    const [badan,cabut,s]=belah(potong,w,h);
+    const dx=potong.normal.x*-s,dy=potong.normal.y*-s;
+    await Promise.all([
+      terbang(cabut,potong.normal,s,w,h),kilat(potong.retak,w,h),
+      gerak(badan,[{transform:"translate3d(0,0,0)"},
+        {transform:"translate3d("+dx*7+"px,"+dy*7+"px,0) rotate("+dx*-1.5+"deg)"}],420,{fill:"forwards"})
+    ]);
+    if(id===versi)cahaya.henti();
+    return badan;
   }
   return {reset,koyakkan};
 }

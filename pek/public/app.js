@@ -157,6 +157,8 @@ function sedia(){
   $("kad-semasa").replaceChildren();$("kad-bawah").replaceChildren();$("tabur").replaceChildren();$("album").replaceChildren();
   isi("pemilik",namaPaparan(pek.nama));
   skrin("sedia","pemilik");
+  // Imej belakang untuk dek disediakan awal supaya koyakan tidak tersentak.
+  srcBelakang=null;setTimeout(()=>{srcBelakang??=belakang.toDataURL("image/webp",.92);},700);
 }
 
 async function buka(gerakan){
@@ -173,59 +175,67 @@ async function buka(gerakan){
   await t;
 }
 
-// Selepas pek dikoyak: dek kad tertutup kelihatan di dalam pek, berkembang menjadi
-// kipas (supaya jumlah kad kelihatan), kemudian berkumpul semula menjadi dek.
+// Selepas pek dikoyak: pembalut dicabut habis, dek kad tertutup tinggal di tempat pek,
+// berkembang menjadi kipas (supaya jumlah kad kelihatan), kemudian berkumpul semula.
 // Kad berada dalam lapisan tetap supaya pertukaran skrin tidak memutuskan gerakan.
 const kotak=el=>{const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,w:r.width};};
-const peta=(dari,ke)=>`translate(${dari.x-ke.x}px,${dari.y-ke.y}px) scale(${dari.w/ke.w})`;
+// Senarai fungsi transform yang sama pada setiap keadaan supaya pelayar
+// menginterpolasi setiap nilai secara terus (tanpa penguraian matriks yang tersentak).
+const T=(x,y,r,k)=>`translate(${x}px,${y}px) rotate(${r}deg) scale(${k})`;
 function letak(el,k){
   Object.assign(el.style,{left:k.x-k.w/2+"px",top:k.y-k.w/.7/2+"px",width:k.w+"px",height:k.w/.7+"px"});
 }
+let srcBelakang=null;
 const buangDalamPek=()=>koyak.querySelectorAll(".kad-tabur").forEach(e=>e.remove());
 async function tabur(koyakan){
   const s=sesi,n=muka.length,wadah=$("tabur"),kad=[];
-  // Dek tersembunyi di dalam pek, di belakang pembalut.
+  // Satu imej belakang dikongsi oleh semua kad; lebih ringan daripada banyak kanvas.
+  const src=srcBelakang??=belakang.toDataURL("image/webp",.92);
   for(let j=0;j<n;j++){
-    const el=document.createElement("span"),c=belakang.cloneNode(false);
-    c.getContext("2d").drawImage(belakang,0,0);
-    el.className="kad-tabur dalam-pek";el.append(c);koyak.prepend(el);kad.push(el);
+    const el=document.createElement("span"),img=new Image();
+    img.src=src;img.alt="";img.draggable=false;
+    el.className="kad-tabur dalam-pek";el.style.transform=T(0,-(n-1-j)*.6,0,1);
+    el.append(img);koyak.prepend(el);kad.push(el);
   }
-  const lapis=j=>`translate(0,${-(n-1-j)*.6}px)`;
+  await kad[0].firstChild.decode().catch(()=>{});
   const badan=await koyakan;
   if(s!==sesi)return buangDalamPek();
-  // Pembalut dicabut habis dahulu; dek tertutup tinggal di tempat pek.
-  if(badan)await gerak(badan,[{opacity:1},{transform:"translateY(55%)",opacity:0}],
-    520,{fill:"forwards",easing:"cubic-bezier(.5,0,.75,.4)"});
-  await tunggu(300);
+  // Pembalut dan hiasan pentas hilang sepenuhnya dahulu; dek tidak bergerak.
+  const hias=[...document.querySelectorAll("#pentas-pek .aura,#pentas-pek .orbit,#pentas-pek .percikan")];
+  await Promise.all([
+    badan&&gerak(badan,[{opacity:1},{transform:"translateY(45%)",opacity:0}],
+      420,{fill:"forwards",easing:"cubic-bezier(.5,0,.75,.4)"}),
+    ...hias.map(el=>gerak(el,[{opacity:getComputedStyle(el).opacity},{opacity:0}],380,{fill:"forwards"}))
+  ]);
+  await tunggu(260);
   if(s!==sesi)return buangDalamPek();
-  // Pindahkan dek ke lapisan tetap tanpa perubahan visual, kemudian barulah dek beranimasi.
   const dalam=kotak(kad.at(-1));
-  for(const [j,el] of kad.entries()){
-    el.classList.remove("dalam-pek");letak(el,dalam);el.style.transform=lapis(j);wadah.append(el);
-  }
   kunciKad(true);
   $("kad-semasa").replaceChildren();$("kad-bawah").hidden=true;
   skrin("dedah","kedudukan");
+  hias.forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
   isi("kedudukan",n+" kad tugasan");
   isi("pengumuman","Cikgu menerima "+n+" kad tugasan.");
   arahanKad("Menyusun kad","tukar","");
-  // Pindahkan asas kad ke kedudukan dek tanpa perubahan visual.
-  const dek=kotak($("dek")),asal=kad.map((el,j)=>peta(dalam,dek)+" "+lapis(j));
-  kad.forEach((el,j)=>{letak(el,dek);el.style.transform=asal[j];});
+  // Pindahkan kad ke lapisan tetap, diasaskan pada kotak dek, tanpa perubahan visual.
+  const dek=kotak($("dek")),tinggi=dek.w/.7,nisbah=dalam.w/dek.w;
+  const asal=kad.map((el,j)=>T(dalam.x-dek.x,dalam.y-dek.y-(n-1-j)*.6,0,nisbah));
   const luas=Math.min(innerWidth*.3,260),langkah=Math.min(9,80/Math.max(n-1,1));
   const kipas=kad.map((el,j)=>{
     const t=n>1?j/(n-1)*2-1:0;
-    return `translate(${t*luas}px,${t*t*9-4}%) rotate(${t*langkah*(n-1)/2}deg) scale(.6)`;
+    return T(t*luas,(t*t*.09-.04)*tinggi,t*langkah*(n-1)/2,.6);
   });
-  await Promise.all(kad.map((el,j)=>gerak(el,[{transform:asal[j]},{transform:kipas[j]}],
-    620,{delay:j*22,fill:"forwards",easing:"cubic-bezier(.3,.8,.25,1)"})));
+  const susun=kad.map((el,j)=>T(0,0,j===n-1?0:(j%3-1)*1.2,1));
+  kad.forEach((el,j)=>{el.classList.remove("dalam-pek");letak(el,dek);el.style.transform=asal[j];wadah.append(el);});
+  const pindah=(dari,ke,ms,lengkung)=>Promise.all(kad.map((el,j)=>{
+    el.style.transform=ke[j];
+    return gerak(el,[{transform:dari[j]},{transform:ke[j]}],ms,{easing:lengkung});
+  }));
+  await pindah(asal,kipas,680,"cubic-bezier(.33,0,.15,1)");
   await tunggu(450);
   if(s!==sesi)return wadah.replaceChildren();
   // Masuk semula menjadi dek; kad atas betul-betul di tempat kad semasa.
-  await Promise.all(kad.map((el,j)=>gerak(el,[
-    {transform:kipas[j]},
-    {transform:j===n-1?"none":`rotate(${(j%3-1)*1.2}deg)`}
-  ],520,{delay:(n-1-j)*22,fill:"forwards",easing:"cubic-bezier(.55,0,.25,1)"})));
+  await pindah(kipas,susun,560,"cubic-bezier(.55,0,.2,1)");
 }
 klik("koyak",()=>buka());klik("buka",()=>buka());
 
