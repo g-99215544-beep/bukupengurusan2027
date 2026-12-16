@@ -10,6 +10,15 @@ const isi = (id, teks) => $(id).textContent = teks;
 const namaPaparan = n => n.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase())
   .replace(/\b(Bin|Binti|Bt)\b/g, s => s.toLowerCase());
 const digit = $("digit"), pertama = $("nama-pertama"), butang = $("semak");
+// Pautan peribadi (?k=) untuk GitHub Pages; kod IC hanya pada pelayan setempat.
+const kodPautan = new URLSearchParams(location.search).get("k")?.match(/^[a-z0-9]{12}$/)?.[0];
+const setempat = ["127.0.0.1","localhost"].includes(location.hostname);
+if (kodPautan || !setempat) {
+  document.querySelector("#pintu > label").textContent = kodPautan
+    ? "Pek peribadi cikgu sudah sedia." : "Buka pek melalui pautan peribadi yang diberi oleh PK1.";
+  document.querySelector(".ruang-kod").hidden = true;
+  butang.disabled = !kodPautan;
+}
 let pek, muka = [], belakang, giliran = 0, pilihan = 0, sibuk = false, sesi = 0;
 let pemasaPesan, pemasaKod, proses;
 
@@ -31,7 +40,7 @@ function ralat(teks="", sasaran=digit) {
   pertama.removeAttribute("aria-invalid");
   if (!teks) return;
   sasaran.setAttribute("aria-invalid","true");
-  sasaran.focus(); sasaran.select();
+  sasaran.focus(); sasaran.select?.();
   gerak(sasaran === digit ? $("petak") : pertama, [0,-5,4,-2,0].map(x=>({transform:"translateX("+x+"px)"})),280);
 }
 
@@ -72,7 +81,7 @@ function sibukSemak(aktif) {
 $("pintu").addEventListener("submit", async e=>{
   e.preventDefault();
   if(butang.disabled)return;
-  if(!/^[0-9]{4}$/.test(digit.value)) return ralat("Masukkan empat digit terakhir IC cikgu.");
+  if(!kodPautan && !/^[0-9]{4}$/.test(digit.value)) return ralat("Masukkan empat digit terakhir IC cikgu.");
   if(!$("nama-sama").hidden && !pertama.value.trim()) return ralat("Masukkan nama pertama cikgu.",pertama);
   const s = ++sesi;
   sediaBunyi(); ralat(); petak(); sibukSemak(true);
@@ -81,10 +90,18 @@ $("pintu").addEventListener("submit", async e=>{
   proses = new AbortController();
   const had = setTimeout(()=>proses?.abort(),12000);
   try {
-    const result=await fetch("/api/pek",{
-      method:"POST",cache:"no-store",credentials:"omit",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(data),signal:proses.signal
-    });
+    const result=kodPautan
+      ? await fetch("p/"+kodPautan+".json",{cache:"no-store",credentials:"omit",signal:proses.signal})
+      : await fetch("/api/pek",{
+          method:"POST",cache:"no-store",credentials:"omit",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify(data),signal:proses.signal
+        });
+    if (s !== sesi) return;
+    if (kodPautan && !result.ok) {
+      sibukSemak(false);
+      return ralat(result.status===404 ? "Pautan ini tidak sah atau telah ditukar. Minta pautan baharu daripada PK1."
+        : "Pek belum dapat dibuka. Sila cuba lagi.", butang);
+    }
     const jawapan=await result.json();
     if (s !== sesi) return;
     if (!result.ok) {

@@ -197,3 +197,30 @@ class SenaraiSekolah(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Terbit(unittest.TestCase):
+    def test_kod_kekal_dan_tiada_ic(self):
+        import tempfile
+        import terbit
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            asal = terbit.FOLDER, terbit.KOD, terbit.SENARAI
+            terbit.FOLDER, terbit.KOD, terbit.SENARAI = d / "p", d / "kod.json", d / "senarai.csv"
+            try:
+                with contextlib.redirect_stdout(None):
+                    terbit.terbit()
+                    kod1 = json.loads(terbit.KOD.read_text(encoding="utf-8"))
+                    (terbit.FOLDER / "lama0000000a.json").write_text("{}")
+                    terbit.terbit()
+                kod2 = json.loads(terbit.KOD.read_text(encoding="utf-8"))
+                self.assertEqual(kod1, kod2)
+                self.assertEqual(len(kod2), 42)
+                fail = sorted(terbit.FOLDER.glob("*.json"))
+                self.assertEqual({f.stem for f in fail}, set(kod2.values()))
+                for f in fail:
+                    data = json.loads(f.read_text(encoding="utf-8"))
+                    self.assertEqual(set(data), {"nama", "kad"})
+                    self.assertIsNone(re.search(r"\b\d{4}\b(?!\.webp)", json.dumps([k["tajuk"] for k in data["kad"]])))
+            finally:
+                terbit.FOLDER, terbit.KOD, terbit.SENARAI = asal
