@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from padanan import PDF_ASAL, Padanan, baca_guru, kunci, pilih_babak
 from pelayan import AWAM, Had, pelayan
 from tugasan import LEGENDA, ROOT, muat_pek, pecah_teks, peranan
-from jawatankuasa import PASUKAN, baca_carta, gabung_ajk, lantikan, peranan_jk
+from jawatankuasa import PASUKAN, baca_carta, gabung_ajk, lantikan, peranan_jk, unit, SEPADAN
 
 SUMBER = Path(os.environ.get("SKSA_PDF", PDF_ASAL))
 
@@ -62,10 +62,13 @@ class Carta(unittest.TestCase):
                     jurulatih += 1
                     self.assertEqual(k["tahap"], 4)
                     self.assertTrue(k["tajuk"].startswith("Jurulatih "))
-        self.assertTrue(sebenar == dijangka)
-        self.assertEqual(sum(sebenar.values()), 399)
-        self.assertEqual((gabung, jurulatih), (33, 11))
-        self.assertEqual(sum(map(len, pek.values())), 149 + 399 - gabung)
+        # Lantikan yang tiada kad sendiri mesti bertindih dengan kad lain guru itu (unit sama).
+        self.assertFalse(sebenar - dijangka)
+        guru = {kunci(n): n for n in pek}
+        for (g, b, j, p), bil in (dijangka - sebenar).items():
+            tajuk = peranan_jk(b, j, p)[2]
+            self.assertIn(unit(SEPADAN.get(tajuk, tajuk)), {unit(k["tajuk"]) for k in pek[guru[g]]}, (g, j, p))
+        self.assertEqual(sum(map(len, pek.values())), 467)
         self.assertEqual(len(pek), 42)
 
     def test_jurulatih(self):
@@ -81,7 +84,7 @@ class Carta(unittest.TestCase):
             ["Jurulatih", ["GURU AINA"]], ["Pengurus", ["GURU AINA"]]]}]}}
         pek = gabung_ajk({"GURU AINA":[]}, carta)
         self.assertEqual([(k["tajuk"], k["tahap"]) for k in pek["GURU AINA"]],
-                         [("AJK Catur",1), ("Pengurus Catur",3), ("Jurulatih Catur",4)])
+                         [("Pengurus Catur",3), ("Jurulatih Catur",4)])
         with self.assertRaises(ValueError):
             gabung_ajk({"GURU LAIN":[]}, carta)
 
@@ -146,7 +149,7 @@ class SenaraiSekolah(unittest.TestCase):
         padanan=Padanan(senarai, guru)
         self.assertEqual(len(guru),len(senarai))
         self.assertEqual(len(guru),42)
-        self.assertEqual(sum(len(a) for a in senarai.values()),515)
+        self.assertEqual(sum(len(a) for a in senarai.values()),467)
         self.assertEqual(len(set(d for _,d in guru)), 41)
         self.assertEqual(sum(d.startswith("0") for _,d in guru), 4)
         ilustrasi=collections.Counter()
@@ -174,8 +177,8 @@ class SenaraiSekolah(unittest.TestCase):
                 if k["tahap"]==5 and k["bidang"]!="Kepimpinan":
                     legenda.add(k["tajuk"])
             if "SUFIAN" in nama:
-                self.assertEqual(len(kad),19)
-                self.assertEqual(sum("ajk" in k for k in kad), 13)
+                self.assertEqual(len(kad),16)
+                self.assertEqual(sum("ajk" in k for k in kad), 10)
                 self.assertCountEqual([Path(k["gambar"]).stem for k in kad if "ajk" not in k],
                                  ["l-02", "l-04", "l-07", "l-05", "l-06", "l-08"])
                 self.assertIn(("AJK Panitia PJK", 1), [(k["tajuk"], k["tahap"]) for k in kad])
@@ -184,7 +187,7 @@ class SenaraiSekolah(unittest.TestCase):
                                   ("Jurulatih Catur", 4)})
                 self.assertIn(("Penyelaras SK@S", 5), [(k["tajuk"], k["tahap"]) for k in kad])
         self.assertEqual(legenda,{r[2] for r in LEGENDA.values()}
-                         | {"Setiausaha PBS/PBD", "Setiausaha Penilaian & Peperiksaan"})
+                         | {"Setiausaha PBS/PBD"})
         self.assertEqual(dict(ilustrasi),{"p":20, "r":8, "l":14})
 
     def test_tiga_versi(self):

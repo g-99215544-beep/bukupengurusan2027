@@ -314,6 +314,53 @@ def lantikan(carta):
                     yield bidang, jk["nama"], per, nama
 
 
+# Kata jawatan dibuang untuk mengenal pasti unit yang sama, cth "Ketua Kelab Doktor Muda"
+# dan "Penyelaras Kelab Doktor Muda", atau "PK Pentadbiran" dan "Penolong Kanan Pentadbiran".
+# "Kelab" dan "Panitia" dikekalkan: Panitia Muzik dan Kelab Muzik ialah unit berbeza.
+KATA_JAWATAN = {"setiausaha", "naib", "penolong", "pen", "pengerusi", "timbalan", "ahli", "ajk",
+                "penyelaras", "ketua", "pengurus", "pegawai", "jk", "su", "kanan", "pk",
+                "persatuan", "sekolah", "jawatankuasa", "guru", "program", "dan"}
+# Nama berbeza bagi unit yang sama antara Bidang Tugas dan carta AJK.
+UNIT_SAMA = {
+    frozenset({"hal", "ehwal", "murid"}): frozenset({"hem"}),
+    frozenset({"jpms"}): frozenset({"jpms", "data"}),
+    frozenset({"data"}): frozenset({"jpms", "data"}),
+    frozenset({"aset", "jkpak"}): frozenset({"pengurusan", "aset"}),
+    frozenset({"aset"}): frozenset({"aset", "pelupusan"}),
+    frozenset({"tunas", "puteri"}): frozenset({"pandu", "puteri", "tunas"}),
+    frozenset({"kelab", "tvpss", "buku"}): frozenset({"kelab", "tvpss"}),
+    frozenset({"kelab", "bahasa"}): frozenset({"bahasa"}),
+    frozenset({"bahasa", "arab"}): frozenset({"panitia", "bahasa", "arab"}),
+    frozenset({"hip"}): frozenset({"hip", "ri"}),
+    frozenset({"pss"}): frozenset({"pusat", "sumber"}),
+    frozenset({"penilaian", "peperiksaan"}): frozenset({"pentaksiran"}),
+    frozenset({"pentaksiran", "berasaskan"}): frozenset({"pbs", "pbd"}),
+}
+
+
+def unit(tajuk):
+    kata = frozenset(w for w in re.findall(r"[a-z0-9@]+", tajuk.lower()) if w not in KATA_JAWATAN)
+    return UNIT_SAMA.get(kata, kata) or tajuk
+
+
+def buang_tindih(pek):
+    """Buang kad AJK yang bertindih dengan kad lain bagi unit yang sama (tahap tertinggi kekal).
+    Dua kad Bidang Tugas tidak digabungkan kerana sekolah menyenaraikannya sebagai tugas berasingan."""
+    bt = lambda k: "ajk" not in k or k.get("utama", False)
+    for nama, kad in pek.items():
+        simpan = []
+        for i, k in enumerate(kad):
+            nilai = (k["tahap"], bt(k), -i)
+            kalah = any(m["tajuk"] == k["tajuk"] and j < i or
+                        unit(m["tajuk"]) == unit(k["tajuk"]) and not (bt(k) and bt(m))
+                        and (m["tahap"], bt(m), -j) > nilai
+                        for j, m in enumerate(kad) if j != i)
+            if not kalah:
+                simpan.append(k)
+        kad[:] = sorted(simpan, key=lambda x: x["tahap"])
+    return pek
+
+
 def gabung_ajk(pek, carta):
     guru = {kunci(n): n for n in pek}
     staf = {kunci(n) for n, _ in carta.get("staf", [])}
@@ -344,6 +391,4 @@ def gabung_ajk(pek, carta):
                          tahap=tahap, ringkasan=huraian)
             pek[n].append(rekod)
         rekod["ajk"] = {"jk": jk, "jawatan": per, "bidang": bidang}
-    for kad in pek.values():
-        kad.sort(key=lambda x: x["tahap"])
-    return pek
+    return buang_tindih(pek)
