@@ -93,6 +93,14 @@
   .isi { padding:0 14px 14px; font-size:14px; white-space:pre-line; }
   .isi p { margin:0 0 8px; }
   .baris { border-bottom:1px solid var(--garis); padding:8px 0; }
+  .baris > b { display:block; color:var(--hijau); margin-bottom:4px; }
+  .tajuk-isi { margin:14px 0 6px; font-size:14px; color:var(--hijau); display:flex; align-items:center; gap:8px; }
+  .isi > .tajuk-isi:first-child { margin-top:2px; }
+  .tajuk-isi .no { background:var(--hijau); color:#fff; border-radius:50%; min-width:22px; height:22px; display:grid; place-items:center; font-size:12px; }
+  .isi .item { display:flex; gap:8px; margin:0 0 6px; }
+  .isi .item .no { color:var(--hijau); min-width:18px; }
+  .istilah { color:var(--hijau); }
+  .lbl { display:block; margin:8px 0 2px; font-size:11px; font-weight:700; letter-spacing:.05em; color:var(--kelabu); text-transform:uppercase; }
   .bulan { background:var(--hijau); color:#fff; border-radius:10px; padding:8px 12px; font-weight:700; margin:16px 0 8px; }
   .hari { display:flex; gap:12px; }
   .hari .tarikh { min-width:44px; text-align:center; font-weight:700; font-size:20px; color:var(--hijau); line-height:1.1; }
@@ -588,11 +596,38 @@ tunjuk();
 }
 
 // ---------- Rujukan (dari data.js) ----------
+// Teks docx tiada format, jadi kenal pasti bentuk baris: tajuk, item bernombor/berhuruf, "Istilah: huraian".
+function formatBaris(t, sel = false) { // sel = dalam sel jadual: jangan jadikan tajuk
+  t = t.trim(); if (!t) return "";
+  let m;
+  if (!sel && (m = t.match(/^(\d+)\s*\.\s*(.{2,60}?):?$/)) && !/[.;]$/.test(m[2]))   // "1.KETUA:" -> tajuk bernombor
+    return `<h4 class="tajuk-isi"><span class="no">${m[1]}</span>${esc(m[2])}</h4>`;
+  if (!sel && t.length <= 70 && t === t.toUpperCase() && /[A-Z]/.test(t) && !/[.;,]$/.test(t))  // baris HURUF BESAR pendek
+    return `<h4 class="tajuk-isi">${esc(t.replace(/:$/, ""))}</h4>`;
+  if ((m = t.match(/^([A-Z]|\d{1,2})[).]\s*(.+)/s)))                      // "A) ..." / "1. ..."
+    return `<div class="item"><b class="no">${m[1]}</b><span>${esc(m[2])}</span></div>`;
+  if ((m = t.match(/^([A-Za-z][^:(]{1,39}?)\s*:\s*(.+)/s)))                         // "Sabar: ..."
+    return `<p><b class="istilah">${esc(m[1])}:</b> ${esc(m[2])}</p>`;
+  return `<p>${esc(t)}</p>`;
+}
+// Baris jadual: baris "|" yang semua selnya pendek ialah kepala lajur; setiap sel lain dilabel dengan nama lajurnya.
+function htmlKandungan(isi) {
+  let kepala = null;
+  return isi.map(p => {
+    if (!p.includes(" | ")) return p.split("\n").map(x => formatBaris(x)).join("");
+    const sel = p.split(" | ");
+    // baris kepala = semua sel pendek (cth "PROSES KERJA | PETUNJUK/CATATAN")
+    if (sel.every(c => c.trim().length <= 40)) { kepala = sel.map(c => c.replace(/\s+/g, " ").trim()); return ""; }
+    kepala ||= [];
+    // sel pertama yang pendek (cth "JENAYAH") jadi tajuk baris; selainnya dilabel ikut lajur
+    return `<div class="baris">${sel.map((c, i) => !i && !c.includes("\n") && c.length <= 40
+      ? `<b>${esc(c)}</b>`
+      : `<small class="lbl">${esc(kepala[i] || "")}</small>${c.split("\n").map(x => formatBaris(x, true)).join("")}`).join("")}</div>`;
+  }).join("");
+}
 document.getElementById("senaraiRujukan").innerHTML = DATA.kandungan.map(k => `
   <details><summary>${esc(k.tajuk)}</summary>
-    <div class="isi">${k.isi.map(p => p.includes(" | ")
-      ? `<div class="baris">${p.split(" | ").map(esc).join("<br>")}</div>`
-      : `<p>${esc(p)}</p>`).join("")}</div>
+    <div class="isi">${htmlKandungan(k.isi)}</div>
   </details>`).join("");
 </script>
 </body>
