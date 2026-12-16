@@ -905,7 +905,7 @@ window.AJK={
      [
       "Ketua",
       [
-       "NUR HIDAYAH BINTI ABDUL JALIL"
+       "MUHAMMAD NABIL 'ALI BIN MOHD FAKHREY"
       ]
      ],
      [
@@ -928,7 +928,7 @@ window.AJK={
      [
       "Setiausaha",
       [
-       "CHIN YAN NING"
+       "NG SHI HUI"
       ]
      ]
     ]
@@ -947,6 +947,16 @@ window.AJK={
       [
        "THANALETCHIMI A/P R. RAMA"
       ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR ZUHAIRA BINTI MOHAMED SALIB",
+       "WAN AHMAD BIN WAN IBRAHIM",
+       "FATIN NUR SYASYA",
+       "PAMELA KHOO BEE LAY",
+       "NUR SYAFIQAH BINTI NIZAMDIN"
+      ]
      ]
     ]
    },
@@ -963,6 +973,17 @@ window.AJK={
       "Setiausaha",
       [
        "NORLIZAM BIN IDROSE"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR IZZANY BINTI MOHD",
+       "SITI AISHAH BINTI SULAIMAN",
+       "MOHAMAD SOLEHULHAFIZ B. MOHD. SUHAIMI",
+       "AFFIQ NAQIUDDIN BIN ALIAS",
+       "UMMI SYAZA NABILAH BINTI MOHAMAD SUHAIMI",
+       "NUR ELYIA BT. MOHD. ZIN"
       ]
      ]
     ]
@@ -981,6 +1002,15 @@ window.AJK={
       [
        "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
       ]
+     ],
+     [
+      "Ahli",
+      [
+       "VINEETA A/P SINGARAVELOO",
+       "NUR IZZANY BINTI MOHD",
+       "MAGALETCHUMI A/P VEERAPPEN",
+       "SHARIMAH BINTI MD ZIN"
+      ]
      ]
     ]
    },
@@ -988,9 +1018,15 @@ window.AJK={
     "nama": "Panitia Muzik",
     "ahli": [
      [
-      "Setiausaha",
+      "Ketua",
       [
        "MUHAMMAD YASIN BIN ABDUL AZIZ"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "NG SHI HUI"
       ]
      ]
     ]
@@ -1026,16 +1062,13 @@ window.AJK={
       [
        "MAGALETCHUMI A/P VEERAPPEN"
       ]
-     ]
-    ]
-   },
-   {
-    "nama": "Panitia P. Muzik",
-    "ahli": [
+     ],
      [
-      "Ketua",
+      "Ahli",
       [
-       "VINEETA A/P SINGARAVELOO"
+       "MUHAIZAM BIN MD MOKHTAR",
+       "MAHATHIR BIN MD SAHAK",
+       "SANGARA NANDA A/L KARRUPPIAH"
       ]
      ]
     ]
@@ -1046,13 +1079,23 @@ window.AJK={
      [
       "Ketua",
       [
-       "MOHAMAD SOLEHULHAFIZ BIN MOHD SUHAIMI"
+       "ABDUL HAADI BIN M ROSLAN"
       ]
      ],
      [
       "Setiausaha",
       [
-       "WAN AHMAD BIN WAN IBRAHIM"
+       "AFFIQ NAQIUDDIN BIN ALIAS"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "WAN AHMAD BIN WAN IBRAHIM",
+       "SITI AISHAH BINTI SULAIMAN",
+       "MUHAMMAD YASIN BIN ABDUL AZIZ",
+       "MOHAMAD SOLEHULHAFIZ B. MOHD. SUHAIMI",
+       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
       ]
      ]
     ]
@@ -1063,13 +1106,23 @@ window.AJK={
      [
       "Ketua",
       [
-       "NUR ZUHAIRA BINTI MOHAMED SALIB"
+       "FATIN NUR SYASYA"
       ]
      ],
      [
       "Setiausaha",
       [
-       "MUHAMMAD YASIN BIN ABDUL AZIZ"
+       "NUR ZUHAIRA BINTI MOHAMED SALIB"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "VINEETA A/P SINGARAVELOO",
+       "PAMELA KHOO BEE LAY",
+       "NUR IZZANY BINTI MOHD",
+       "NG SHI HUI",
+       "MUHAMMAD IHSAN B. SHAIK ALI"
       ]
      ]
     ]
@@ -1080,13 +1133,13 @@ window.AJK={
      [
       "Ketua",
       [
-       "MUHAMMAD IHSAN BIN SHAIK ALI"
+       "MUHAMMAD IHSAN B. SHAIK ALI"
       ]
      ],
      [
       "Setiausaha",
       [
-       "MUHAMMAD IHSAN BIN SHAIK ALI"
+       "SANGARA NANDA A/L KARRUPPIAH"
       ]
      ]
     ]
@@ -1105,6 +1158,14 @@ window.AJK={
       [
        "PUNITHA A/P MUNUSAMY"
       ]
+     ],
+     [
+      "Ahli",
+      [
+       "MUHAMMAD YASIN BIN ABDUL AZIZ",
+       "ABDUL HAADI BIN M ROSLAN",
+       "MUHAMMAD IHSAN B. SHAIK ALI"
+      ]
      ]
     ]
    },
@@ -1114,13 +1175,19 @@ window.AJK={
      [
       "Ketua",
       [
-       "FATIN NUR SYASYA BINTI ABDUL KARIM"
+       "MOHAMAD SOLEHULHAFIZ B. MOHD. SUHAIMI"
       ]
      ],
      [
       "Setiausaha",
       [
-       "NUR ELYIA BINTI MOHD ZIN"
+       "NUR ELYIA BT. MOHD. ZIN"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "WAN AHMAD BIN WAN IBRAHIM"
       ]
      ]
     ]
