@@ -200,27 +200,27 @@ if __name__ == "__main__":
 
 
 class Terbit(unittest.TestCase):
-    def test_kod_kekal_dan_tiada_ic(self):
+    def test_pek_ikut_cincangan_pin(self):
         import tempfile
         import terbit
+        baris = list(baca_guru(SUMBER))
         with tempfile.TemporaryDirectory() as d:
-            d = Path(d)
-            asal = terbit.FOLDER, terbit.KOD, terbit.SENARAI
-            terbit.FOLDER, terbit.KOD, terbit.SENARAI = d / "p", d / "kod.json", d / "senarai.csv"
+            asal = terbit.FOLDER
+            terbit.FOLDER = Path(d)
             try:
                 with contextlib.redirect_stdout(None):
-                    terbit.terbit()
-                    kod1 = json.loads(terbit.KOD.read_text(encoding="utf-8"))
-                    (terbit.FOLDER / "lama0000000a.json").write_text("{}")
-                    terbit.terbit()
-                kod2 = json.loads(terbit.KOD.read_text(encoding="utf-8"))
-                self.assertEqual(kod1, kod2)
-                self.assertEqual(len(kod2), 42)
-                fail = sorted(terbit.FOLDER.glob("*.json"))
-                self.assertEqual({f.stem for f in fail}, set(kod2.values()))
-                for f in fail:
-                    data = json.loads(f.read_text(encoding="utf-8"))
-                    self.assertEqual(set(data), {"nama", "kad"})
-                    self.assertIsNone(re.search(r"\b\d{4}\b(?!\.webp)", json.dumps([k["tajuk"] for k in data["kad"]])))
+                    terbit.terbit(baris)
+                garam = json.loads((terbit.FOLDER / "indeks.json").read_text())["garam"]
+                fail = {f.stem: json.loads(f.read_text(encoding="utf-8"))
+                        for f in terbit.FOLDER.glob("*.json") if f.stem != "indeks"}
+                self.assertEqual(len(fail), 41)
+                self.assertEqual(sum(map(len, fail.values())), 42)
+                for nama, pin in baris:
+                    isi = fail.get(terbit.cincang(garam, pin))
+                    if isi is None:
+                        continue
+                    self.assertIn(kunci(nama), {kunci(c["nama"]) for c in isi})
+                    self.assertNotIn(pin, json.dumps(isi))
+                self.assertEqual(sum(1 for c in fail.values() if len(c) > 1), 1)
             finally:
-                terbit.FOLDER, terbit.KOD, terbit.SENARAI = asal
+                terbit.FOLDER = asal

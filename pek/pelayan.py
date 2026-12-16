@@ -31,7 +31,7 @@ def fail_awam():
             laluan["/" + f.relative_to(ROOT).as_posix()] = f
     for f in AWAM.rglob("*"):
         if (f.is_file() and f.resolve().is_relative_to(AWAM)
-                and f.suffix in {".html", ".js", ".css", ".webp", ".woff2", ".svg", ".txt"}):
+                and f.suffix in {".html", ".js", ".css", ".webp", ".woff2", ".svg", ".txt", ".json"}):
             rel = f.relative_to(AWAM).as_posix()
             # /pek/public/ ialah laluan yang sama seperti di GitHub Pages.
             laluan["/pek/" + rel] = laluan["/pek/public/" + rel] = f

@@ -10,18 +10,29 @@ const isi = (id, teks) => $(id).textContent = teks;
 const namaPaparan = n => n.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase())
   .replace(/\b(Bin|Binti|Bt)\b/g, s => s.toLowerCase());
 const digit = $("digit"), pertama = $("nama-pertama"), butang = $("semak");
-// Pautan peribadi (?k=) untuk GitHub Pages; kod IC hanya pada pelayan setempat.
-// Kod diingati pada peranti supaya pautan dari app Buku Pengurusan terus membuka pek guru itu.
-const KOD = /^[a-z0-9]{12}$/, simpanan = (() => { try { return localStorage; } catch { return null; } })();
-const kodUrl = new URLSearchParams(location.search).get("k")?.match(KOD)?.[0];
-if (kodUrl) simpanan?.setItem("pekKod", kodUrl);
-const kodPautan = kodUrl || simpanan?.getItem("pekKod")?.match(KOD)?.[0];
-const setempat = ["127.0.0.1","localhost"].includes(location.hostname);
-if (kodPautan || !setempat) {
-  document.querySelector("#pintu > label").textContent = kodPautan
-    ? "Pek peribadi cikgu sudah sedia." : "Buka pek melalui pautan peribadi yang diberi oleh PK1.";
-  document.querySelector(".ruang-kod").hidden = true;
-  butang.disabled = !kodPautan;
+
+// Pek diterbitkan sebagai fail statik (pek/terbit.py). Nama fail ialah cincangan
+// SHA-256 bagi garam + 4 digit, jadi tiada pelayan diperlukan.
+const BUANG = new Set(["BIN","BINTI","BT","B","A","L","P","AL","AP"]);
+const kataPertama = n => (n.toUpperCase().match(/[A-Z]+/g) || []).find(w => !BUANG.has(w)) || "";
+async function cariPek(pin, nama, signal) {
+  const ambil = u => fetch(u, {cache:"no-store", credentials:"omit", signal});
+  const indeks = await ambil("p/indeks.json");
+  if (!indeks.ok) throw new Error("indeks");
+  const {garam} = await indeks.json();
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(garam + pin));
+  const nama16 = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2,"0")).join("").slice(0,20);
+  const fail = await ambil("p/" + nama16 + ".json");
+  if (fail.status === 404) return {ok:false, jawapan:{ralat:"tiada"}};
+  if (!fail.ok) throw new Error("pek");
+  let calon = await fail.json();
+  if (calon.length > 1) {
+    if (!nama) return {ok:false, jawapan:{ralat:"nama"}};
+    calon = calon.filter(c => kataPertama(c.nama) === kataPertama(nama));
+  }
+  if (calon.length !== 1) return {ok:false, jawapan:{ralat:"tiada"}};
+  if (!calon[0].kad.length) return {ok:false, jawapan:{ralat:"kosong"}};
+  return {ok:true, jawapan:calon[0]};
 }
 let pek, muka = [], belakang, giliran = 0, pilihan = 0, sibuk = false, sesi = 0;
 let pemasaPesan, pemasaKod, proses;
@@ -85,7 +96,7 @@ function sibukSemak(aktif) {
 $("pintu").addEventListener("submit", async e=>{
   e.preventDefault();
   if(butang.disabled)return;
-  if(!kodPautan && !/^[0-9]{4}$/.test(digit.value)) return ralat("Masukkan empat digit terakhir IC cikgu.");
+  if(!/^[0-9]{4}$/.test(digit.value)) return ralat("Masukkan empat digit terakhir IC cikgu.");
   if(!$("nama-sama").hidden && !pertama.value.trim()) return ralat("Masukkan nama pertama cikgu.",pertama);
   const s = ++sesi;
   sediaBunyi(); ralat(); petak(); sibukSemak(true);
@@ -94,20 +105,8 @@ $("pintu").addEventListener("submit", async e=>{
   proses = new AbortController();
   const had = setTimeout(()=>proses?.abort(),12000);
   try {
-    const result=kodPautan
-      ? await fetch("p/"+kodPautan+".json",{cache:"no-store",credentials:"omit",signal:proses.signal})
-      : await fetch("/api/pek",{
-          method:"POST",cache:"no-store",credentials:"omit",headers:{"Content-Type":"application/json"},
-          body:JSON.stringify(data),signal:proses.signal
-        });
-    if (s !== sesi) return;
-    if (kodPautan && !result.ok) {
-      sibukSemak(false);
-      if (result.status===404) simpanan?.removeItem("pekKod");
-      return ralat(result.status===404 ? "Pautan ini tidak sah atau telah ditukar. Minta pautan baharu daripada PK1."
-        : "Pek belum dapat dibuka. Sila cuba lagi.", butang);
-    }
-    const jawapan=await result.json();
+    const {ok,jawapan}=await cariPek(data.digit,data.nama,proses.signal);
+    const result={ok};
     if (s !== sesi) return;
     if (!result.ok) {
       sibukSemak(false);
@@ -136,7 +135,7 @@ $("pintu").addEventListener("submit", async e=>{
     digit.value=""; resetNama(); petak(); bunyi("sedia"); sedia();
   } catch {
     if(s !== sesi)return;
-    const msg = pek ? "Gambar kad belum dapat dimuatkan. Cuba lagi." : "Tidak dapat menghubungi pelayan pek. Sila cuba lagi.";
+    const msg = pek ? "Gambar kad belum dapat dimuatkan. Cuba lagi." : "Pek belum dapat dimuatkan. Semak sambungan internet dan cuba lagi.";
     pek=null; sibukSemak(false); ralat(msg);
   } finally {
     clearTimeout(had);
@@ -295,7 +294,8 @@ async function tunjukKad(i){
     {transform:"translateY(-.6%) rotateZ(-.7deg) scale(1.015)",opacity:1,offset:.74},
     {transform:"rotateY(0deg) scale(1)"}
   ]:[{transform:"rotate(1.2deg)"},{transform:"none"}],i===0?330:160);
-  if(s===sesi)kunciKad(false);
+  // Kad terus dibalikkan sebaik muncul; cikgu hanya perlu leret untuk kad seterusnya.
+  if(s===sesi&&!$("dedah").hidden)await bukaMuka();
 }
 
 async function bukaMuka(){
