@@ -56,19 +56,19 @@
   background:linear-gradient(114deg,transparent 38%,#c3e8ff22 44%,#fff9d063 50%,#f09aff20 54%,transparent 62%) var(--suluh,135%) 0/250% 100%;
   transition:background-position .38s ease}
 .legenda .depan::after{animation:kilauan 5s linear .6s infinite}
-#koleksi{width:var(--gedung);padding:46px 0 65px;margin:0 auto}
+#koleksi{width:var(--gedung);padding:22px 0 65px;margin:0 auto}
 .penutup .edisi{font-size:18px;margin-bottom:9px}
 .penutup .edisi i{width:65px}
 .penutup h2{font-size:clamp(30px,4vw,47px)}
-#nama-koleksi{font-weight:450;font-size:20px;line-height:1.35;margin:12px auto;text-wrap:balance}
-#stat{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;font-size:16px;color:var(--lembut)}
+#nama-koleksi{font-weight:450;font-size:20px;line-height:1.35;margin:8px auto 22px;text-wrap:balance}
+#stat{margin-top:34px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;font-size:16px;color:var(--lembut)}
 #stat .mutu{font-size:16px;gap:5px}
 #stat .mutu svg{width:19px;height:19px}
 #stat i{width:4px;height:4px;border-radius:50%;background:#9697b1}
 .aksi{display:flex;justify-content:center;gap:12px;margin:24px auto;flex-wrap:wrap}
 .aksi .emas,.aksi .kaca{min-height:46px;font-size:15px;border-radius:12px}
 .aksi .emas::after{border-radius:8px}
-.tapis{margin:34px auto 22px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.tapis{margin:26px auto 18px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
 .tapis button{background:#1d2052a6;border:1px solid var(--garis);border-radius:999px;font-size:14px;padding:8px 16px;color:#e4e2ff}
 .tapis button:hover{background:#40417c8e}
 .tapis button[aria-pressed="true"]{border-color:#c6b2ff;background:#8370cf52;color:white}

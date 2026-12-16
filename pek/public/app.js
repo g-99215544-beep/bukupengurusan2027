@@ -476,8 +476,6 @@ function koleksi(susun=false) {
 // Selepas kad akhir: semua kad terbang dari tengah skrin ke tempat masing-masing, satu demi satu.
 function susunPaparan(album){
   if(pegun())return;
-  // Tatal supaya baris pertama kad kelihatan semasa ia bersusun; tajuk masih separa nampak.
-  scrollTo({top:Math.max(0,album.getBoundingClientRect().top+scrollY-innerHeight*.3),behavior:"instant"});
   const cx=innerWidth/2,cy=innerHeight/2;
   [...album.children].forEach((el,j)=>{
     const r=el.getBoundingClientRect();
