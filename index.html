@@ -304,6 +304,11 @@ muat(SHEET.tugas).then(rows => {
 // Ikon siluet untuk kad guru: subjek (assets/ikon/subjek) dan bidang tugas
 const SUBJEK_IKON = ["BM","BI","MT","SN","PI","PM","PSV","PJPK","RBT","MZ","SEJ","BA","BC","TS","AM"];
 const urlSubjek = s => { const k = s.toUpperCase().split(/[\/\s]/)[0]; return `url(assets/ikon/subjek/${SUBJEK_IKON.includes(k) ? k : "AM"}.png)`; };
+// Subjek utama = subjek yang guru itu jadi KP (cth KP MZ -> MZ); jika tiada, subjek pertama.
+const subjekUtama = g => {
+  const kp = g.tugas.flatMap(([, v]) => v.split("/")).map(t => t.trim().match(/^KP\s+(\w+)/)).find(Boolean);
+  return kp ? ({ PAI: "PI" })[kp[1]] || kp[1] : g.subjek[0];
+};
 const ikonChip = u => `<i class="ikon chip-ikon" style="--i:${u}"></i>`;
 const ikonBidang = b => { const k = /^PENTAD/.test(b) ? "pentadbiran" : /^KURI/.test(b) ? "kurikulum" : /^HEM/.test(b) ? "hem" : /^KOKU/.test(b) ? "kokurikulum" : "";
   return k ? `<i class="ikon chip-ikon" style="--i:url(assets/ikon/${k}.png)"></i>` : ""; };
@@ -312,7 +317,7 @@ function paparGuru() {
   const senarai = guru.filter(g => !q || JSON.stringify(g).toUpperCase().includes(q));
   document.getElementById("senaraiGuru").innerHTML = senarai.length ? senarai.map(g => `
     <div class="kad kad-guru">
-      ${g.subjek.length ? `<i class="tera" style="--i:${urlSubjek(g.subjek[0])}"></i>` : ""}
+      ${subjekUtama(g) ? `<i class="tera" style="--i:${urlSubjek(subjekUtama(g))}"></i>` : ""}
       <h3>${namaBtn(g.nama)}</h3>
       ${g.kelas ? `<span class="chip emas">Guru Kelas ${esc(g.kelas)}</span>` : ""}
       ${g.penolong ? `<span class="chip">Penolong ${esc(g.penolong)}</span>` : ""}
