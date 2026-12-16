@@ -160,7 +160,7 @@ function tabur(node,t,n){
 export async function sinaran(node,t,n,dedah){
   hentiSinar();
   const id=masa;
-  if(n===6)bunyi("mitos");
+  if(n===6)bunyi("kad",6);
   const cahaya=kilatan(node,n);
   await tunggu(tempohPutih[n]*[0,0,.15,.24,.38,.58,.6][n]);
   if(id!==masa)return;

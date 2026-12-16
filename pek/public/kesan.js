@@ -129,14 +129,15 @@ export function letup(node, warna, bil=70, dariAtas=false) {
   riak=requestAnimationFrame(bingkai);
 }
 
-let audio, hidup=true, mitos;
+let audio, hidup=true, sfx;
 export function sediaBunyi(){
   try{
     if(!hidup) return;
     audio ||= new (window.AudioContext || window.webkitAudioContext)();
     if(audio.state==="suspended") audio.resume().catch(()=>{});
-    // SFX Mythic dijana dalam Google Flow (Veo), dimuat sekali sahaja.
-    mitos ||= fetch("bunyi/mythic.mp3").then(r=>r.arrayBuffer()).then(b=>audio.decodeAudioData(b)).catch(()=>null);
+    // SFX dedahan setiap tahap dijana dalam Google Flow (Veo), dimuat sekali sahaja.
+    sfx ||= ["","tahap-1","tahap-2","tahap-3","tahap-4","tahap-5","mythic"].map(n=>n&&
+      fetch("bunyi/"+n+".mp3").then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>audio.decodeAudioData(b)).catch(()=>null));
   } catch { /* Semua interaksi boleh digunakan tanpa audio. */ }
 }
 export function suisBunyi(btn) {
@@ -149,14 +150,20 @@ export function suisBunyi(btn) {
 }
 export function bunyi(aksi,tahap=1) {
   if(!hidup||!audio) return;
-  if(aksi==="mitos") {
-    mitos?.then(buf=>{
-      if(!buf||!hidup) return;
+  if(aksi==="kad" && sfx?.[tahap]) {
+    // Fail belum ada: kembali kepada nada sintetik.
+    sfx[tahap].then(buf=>{
+      if(!buf) return bunyiNota(aksi,tahap);
+      if(!hidup) return;
       const src=audio.createBufferSource(),g=audio.createGain();
       src.buffer=buf;g.gain.value=.9;src.connect(g).connect(audio.destination);src.start();
     });
     return;
   }
+  bunyiNota(aksi,tahap);
+}
+function bunyiNota(aksi,tahap){
+  if(!hidup||!audio) return;
   const t=audio.currentTime;
   if(aksi==="koyak" || aksi==="selak") {
     const masa=aksi==="koyak" ? .33 : .17, sampel=audio.sampleRate;
