@@ -207,6 +207,8 @@ DATA_JK = {
     "hem": MURID, "kokurikulum": KOKU,
 }
 INDUK = {"JK Kurikulum", "JK HEM", "JK Kokurikulum"}
+# Setiausaha yang ditetapkan sekolah sebagai Legendary selain JK induk.
+SU_LEGENDA = INDUK | {"JK PBS/PBD", "JK Peperiksaan", "Penilaian & Peperiksaan"}
 PERANAN = {"Ahli": "AJK", "Pen. Setiausaha": "Penolong Setiausaha",
            "Pen. Setiausaha (MT)": "Penolong Setiausaha"}
 AYAT = {
@@ -268,7 +270,7 @@ def peranan_jk(bidang, jk, per):
     peranan = PERANAN.get(asal, asal)
     tajuk = f"{peranan} {nama}"
     tahap = TAHAP[per]
-    if per == "Setiausaha" and jk in INDUK:
+    if per == "Setiausaha" and jk in SU_LEGENDA:
         tahap = 5
     elif per == "Setiausaha" and jk == "Sukan":
         tahap = 4

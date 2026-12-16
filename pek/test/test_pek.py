@@ -183,7 +183,8 @@ class SenaraiSekolah(unittest.TestCase):
                                  {("Jurulatih Bola Baling (P)", 4), ("Jurulatih Bola Baling", 4),
                                   ("Jurulatih Catur", 4)})
                 self.assertIn(("Penyelaras SK@S", 5), [(k["tajuk"], k["tahap"]) for k in kad])
-        self.assertEqual(legenda,{r[2] for r in LEGENDA.values()})
+        self.assertEqual(legenda,{r[2] for r in LEGENDA.values()}
+                         | {"Setiausaha PBS/PBD", "Setiausaha Penilaian & Peperiksaan"})
         self.assertEqual(dict(ilustrasi),{"p":20, "r":8, "l":14})
 
     def test_tiga_versi(self):

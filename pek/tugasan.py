@@ -28,6 +28,8 @@ LEGENDA = {
         "Selaraskan perancangan akademik, mesyuarat dan tindakan semua panitia."),
     "SK@S": (5, 8, "Penyelaras SK@S",
         "Selaraskan penilaian kendiri sekolah dan semak bukti bagi setiap standard."),
+    "SU PIBG": (5, 52, "Setiausaha PIBG", "Urus surat, minit mesyuarat dan tindakan bersama ibu bapa serta guru."),
+    "SU PENTAKSIRAN": (5, 56, "Setiausaha Pentaksiran", "Atur jadual pentaksiran dan selaraskan pengumpulan keputusan murid."),
 }
 
 # Ejaan dan singkatan yang digunakan oleh sekolah.
@@ -43,8 +45,6 @@ ALIAS = {
 PERANAN = {
     **LEGENDA,
     "SU SUKAN": (4, 13, "Setiausaha Sukan", "Rancang kejohanan dan urus penyertaan pasukan sekolah dalam pertandingan."),
-    "SU PIBG": (4, 52, "Setiausaha PIBG", "Urus surat, minit mesyuarat dan tindakan bersama ibu bapa serta guru."),
-    "SU PENTAKSIRAN": (4, 56, "Setiausaha Pentaksiran", "Atur jadual pentaksiran dan selaraskan pengumpulan keputusan murid."),
     "SU JKPS": (4, 92, "Setiausaha JKPS", "Sediakan agenda dan minit mesyuarat JKPS serta pantau tindakan susulan."),
     "SU MESYUARAT GURU": (4, 49, "Setiausaha Mesyuarat Guru", "Sediakan agenda, rekod keputusan dan edarkan minit kepada guru."),
     "PENOLONG SU SUKAN": (2, 14, "Penolong SU Sukan", "Bantu setiausaha sukan mengurus jadual acara, peserta dan keputusan."),
