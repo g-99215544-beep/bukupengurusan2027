@@ -191,22 +191,18 @@ async function tabur(koyakan){
     el.className="kad-tabur dalam-pek";el.append(c);koyak.prepend(el);kad.push(el);
   }
   const lapis=j=>`translate(0,${-(n-1-j)*.6}px)`;
-  const keluarPek=j=>`translateY(-44%) ${lapis(j)}`;
   const badan=await koyakan;
   if(s!==sesi)return buangDalamPek();
-  // Dek naik keluar dari pek yang terkoyak.
-  await Promise.all(kad.map((el,j)=>gerak(el,[{transform:lapis(j)},{transform:keluarPek(j)}],
-    620,{fill:"forwards",easing:"cubic-bezier(.25,.9,.3,1.12)"})));
-  await tunggu(380);
+  // Pembalut dicabut habis dahulu; dek tertutup tinggal di tempat pek.
+  if(badan)await gerak(badan,[{opacity:1},{transform:"translateY(55%)",opacity:0}],
+    520,{fill:"forwards",easing:"cubic-bezier(.5,0,.75,.4)"});
+  await tunggu(300);
   if(s!==sesi)return buangDalamPek();
-  // Pindahkan dek ke lapisan tetap tanpa perubahan visual, lalu badan pek gugur.
+  // Pindahkan dek ke lapisan tetap tanpa perubahan visual, kemudian barulah dek beranimasi.
   const dalam=kotak(kad.at(-1));
   for(const [j,el] of kad.entries()){
-    el.getAnimations().forEach(a=>a.cancel());
     el.classList.remove("dalam-pek");letak(el,dalam);el.style.transform=lapis(j);wadah.append(el);
   }
-  if(badan)await gerak(badan,[{opacity:1},{transform:"translateY(18%)",opacity:0}],260,{fill:"forwards"});
-  if(s!==sesi)return wadah.replaceChildren();
   kunciKad(true);
   $("kad-semasa").replaceChildren();$("kad-bawah").hidden=true;
   skrin("dedah","kedudukan");
