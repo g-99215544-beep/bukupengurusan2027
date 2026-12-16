@@ -23,6 +23,17 @@
   .carta .kotak.gb { background:var(--hijau); color:#fff; } .carta .kotak.gb b { color:#cfe6dc; }
   .carta .garis { width:2px; height:12px; background:var(--garis); }
   @media (min-width:520px) { .carta .tahap.tiga { grid-template-columns:repeat(3,1fr); } }
+  .carta .tahap.dua { grid-template-columns:1fr 1fr; }
+  .nama, .tugas { all:unset; cursor:pointer; }
+  .nama { text-decoration:underline dotted; text-underline-offset:3px; }
+  .tugas { color:var(--hijau); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+  .nama:focus-visible, .tugas:focus-visible { outline:2px solid var(--hijau); border-radius:3px; }
+  dialog { border:0; padding:0; width:100%; max-width:560px; margin:auto auto 0; border-radius:18px 18px 0 0; max-height:85vh; }
+  @media (min-width:600px) { dialog { margin:auto; border-radius:18px; } }
+  dialog::backdrop { background:rgba(0,0,0,.45); }
+  .dlg { padding:18px 16px calc(18px + env(safe-area-inset-bottom)); overflow:auto; max-height:85vh; position:relative; }
+  .dlg h4 { margin:16px 0 4px; font-size:14px; color:var(--hijau); }
+  .tutup { position:absolute; top:10px; right:10px; border:0; background:var(--hijau2); color:var(--hijau); width:36px; height:36px; border-radius:50%; font-size:16px; cursor:pointer; }
   .merah { background:#fdecea !important; color:#8a1f11 !important; }
   mark { background:#ffe58a; border-radius:3px; }
   .lagu { white-space:pre-line; font-style:italic; font-size:14px; text-align:center; }
@@ -134,6 +145,10 @@
   <button data-tab="rujukan"><span class="ikon">📘</span>Rujukan</button>
 </nav>
 
+<dialog id="dlgProfil" aria-label="Profil guru">
+  <div class="dlg"><button type="button" class="tutup" aria-label="Tutup">✕</button><div id="isiProfilGuru"></div></div>
+</dialog>
+
 <script src="data.js"></script>
 <script src="profil.js"></script>
 <script src="bertugas.js"></script>
@@ -185,6 +200,34 @@ const subjekIkutNama = Object.fromEntries(DATA.guruSubjek.map(g => [kunciNama(g.
 let guru = [];
 // Sheet Bidang Tugas tiada pentadbir/staf, jadi gabung dengan fail Guru & Subjek 2027 dan AJK.staf.
 const namaGuru2027 = () => new Set([...guru.map(g => g.nama), ...DATA.guruSubjek.map(g => g.nama), ...AJK.staf.map(s => s[0])].map(n => kunciNama(n, 3)));
+
+// ---------- Pautan: tugas -> JK, nama -> profil guru ----------
+const k3 = n => kunciNama(n, 3);
+const normJk = s => s.toUpperCase().replace(/^A?JK\s+/, "").replace(/[^A-Z0-9&@ ]/g, " ").replace(/\s+/g, " ").trim();
+const SEMUA_JK = Object.entries(AJK.jk).flatMap(([b, js]) => js.map(j => ({ ...j, bidang: b, kunci: normJk(j.nama) })));
+const PANITIA = { SN:"SAINS", PJPK:"PJK", BM:"B MELAYU", BI:"B INGGERIS", MT:"MATEMATIK", SEJ:"SEJARAH", PAI:"P ISLAM",
+  PSV:"PSV", RBT:"RBT", BA:"B ARAB", BC:"B CINA", PM:"P MORAL", MZ:"MUZIK" };
+// Teks tugas dalam sheet -> nama JK dalam ajk.js (bila ejaan/singkatan berbeza).
+const ALIAS = { "B&K":"BIMBINGAN & KAUNSELING", "JPAK":"JKPAK ASET", "DISIPLIN & PENGAWAS":"PENGAWAS & DISIPLIN", "HIP & RI":"HIP",
+  "MPDCA":"PDCA ICU", "JQAF":"J QAF", "BANTUAN":"BANTUAN & KEBAJIKAN", "BANTUAN BUDIMAS":"BANTUAN & KEBAJIKAN BUDIMAS",
+  "BANTUAN RMT":"BANTUAN & KEBAJIKAN RMT", "B BERUNIFORM":"UNIT BERUNIFORM", "KELAB":"KELAB & PERSATUAN", "PERSATUAN":"KELAB & PERSATUAN",
+  "KELAB BAHASA":"PERSATUAN BAHASA", "PEMBANGUNAN & PENYELENGARAAN":"PEMBANGUNAN & PENYELENGGARAAN", "TUNAS PUTERI":"PANDU PUTERI TUNAS",
+  "RAKET":"BADMINTON", "PENOLONG ASET":"PENOLONG ASSET PELUPUSAN", "JW":"JADUAL WAKTU", "PENTAKSIRAN":"PBS PBD",
+  "MERSYUARAT GURU":"MESYUARAT GURU", "DATA":"JPMS DATA" };
+const TIADA_JK = /^(AJK|PENGERUSI|NAIB PENGERUSI|SETIAUSAHA|BENDAHARI.*|PENOLONG BENDAHARI|GURU PENYIASAT|TAHUN \d|PIBG|.)$/;
+function jkUntukTugas(teks) {
+  const t = normJk(teks), kp = t.match(/^KP (\w+)$/);
+  let k = kp && PANITIA[kp[1]] ? "PANITIA " + PANITIA[kp[1]] : t.replace(/^(PENOLONG )?(KETUA|PENYELARAS|SU|SETIAUSAHA) /, "");
+  k = ALIAS[k] || k;
+  if (TIADA_JK.test(k)) return null;
+  const re = new RegExp(`(^| )${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`);
+  return SEMUA_JK.find(j => j.kunci === k) || SEMUA_JK.filter(j => re.test(j.kunci)).sort((a, b) => a.kunci.length - b.kunci.length)[0] || null;
+}
+const namaBtn = (n, isi = esc(n)) => `<button type="button" class="nama" data-nama="${esc(n)}">${isi}</button>`;
+const tugasHtml = v => v.split("/").map(s => s.trim()).filter(Boolean).map(s => {
+  const j = jkUntukTugas(s);
+  return j ? `<button type="button" class="tugas" data-jk="${esc(j.nama)}">${esc(s)}</button>` : esc(s);
+}).join(" / ");
 muat(SHEET.tugas).then(rows => {
   const h = rows.findIndex(r => r.includes("NAMA GURU"));
   const kepala = rows[h];
@@ -209,12 +252,12 @@ function paparGuru() {
   const senarai = guru.filter(g => !q || JSON.stringify(g).toUpperCase().includes(q));
   document.getElementById("senaraiGuru").innerHTML = senarai.length ? senarai.map(g => `
     <div class="kad">
-      <h3>${esc(g.nama)}</h3>
+      <h3>${namaBtn(g.nama)}</h3>
       ${g.kelas ? `<span class="chip emas">Guru Kelas ${esc(g.kelas)}</span>` : ""}
       ${g.penolong ? `<span class="chip">Penolong ${esc(g.penolong)}</span>` : ""}
       ${g.subjek.map(s => `<span class="chip">${esc(s)}</span>`).join("")}
       ${g.waktu ? `<span class="chip">${g.waktu} waktu</span>` : ""}
-      ${g.tugas.length ? `<dl>${g.tugas.map(([b, v]) => `<dt>${esc(b)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
+      ${g.tugas.length ? `<dl>${g.tugas.map(([b, v]) => `<dt>${esc(b)}</dt><dd>${tugasHtml(v)}</dd>`).join("")}</dl>` : ""}
     </div>`).join("") : `<div class="muted">Tiada padanan.</div>`;
 }
 document.getElementById("cari").addEventListener("input", paparGuru);
@@ -253,7 +296,7 @@ const minggu = (() => {
 console.assert(minggu.length > 30 && minggu[0].k === 0 && minggu[4].k === 0, "pengiraan minggu bertugas");
 
 function paparBertugas() {
-  const K = BERTUGAS.kumpulan, k3 = n => kunciNama(n, 3);
+  const K = BERTUGAS.kumpulan;
   const q = document.getElementById("cariBertugas").value.trim().toUpperCase();
   const kumpulanSaya = q ? K.map((ahli, i) => ahli.some(n => n.includes(q)) ? i : -1).filter(i => i >= 0) : [];
   const hariIni = new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
@@ -264,7 +307,7 @@ function paparBertugas() {
     <div style="flex:1">${labelTarikh(m.dari, m.hingga)}</div><span class="chip ${m === semasa ? "emas" : ""}">Kumpulan ${m.k + 1}</span></div>`;
   const kadKumpulan = i => `<div class="kad"><h3>Kumpulan ${i + 1}</h3><ul class="senarai">${K[i].map((n, j) => {
     const tiada = guru.length && !ada2027.has(k3(n));
-    return `<li${q && n.includes(q) ? ' style="font-weight:700"' : ""}>${esc(n)}${j === 0 ? ' <span class="chip emas">Ketua</span>' : ""}${tiada ? ' <span class="chip" style="background:#fdecea;color:#8a1f11">tiada dalam senarai 2027</span>' : ""}</li>`;
+    return `<li${q && n.includes(q) ? ' style="font-weight:700"' : ""}>${namaBtn(n)}${j === 0 ? ' <span class="chip emas">Ketua</span>' : ""}${tiada ? ' <span class="chip" style="background:#fdecea;color:#8a1f11">tiada dalam senarai 2027</span>' : ""}</li>`;
   }).join("")}</ul></div>`;
   const baru = guru.filter(g => !dalamKumpulan.has(k3(g.nama)));
 
@@ -276,7 +319,7 @@ function paparBertugas() {
   } else {
     if (semasa) html += `<div class="kad" style="border-color:var(--emas)"><span class="chip emas">${semasa.dari <= hariIni ? "Minggu ini" : "Minggu akan datang"}</span><div class="muted">Minggu ${semasa.no} · ${labelTarikh(semasa.dari, semasa.hingga)}</div>${kadKumpulan(semasa.k).replace('<div class="kad">', "<div>")}</div>`;
     html += `<div class="kemaskini">⚠ Tarikh ikut takwim Kumpulan B 2027 (sumber tidak rasmi). Perlu disahkan dengan takwim KPM.</div>`;
-    if (baru.length) html += `<div class="kad"><h3>Guru 2027 belum dalam kumpulan (${baru.length})</h3><ul class="senarai">${baru.map(g => `<li>${esc(g.nama)}</li>`).join("")}</ul></div>`;
+    if (baru.length) html += `<div class="kad"><h3>Guru 2027 belum dalam kumpulan (${baru.length})</h3><ul class="senarai">${baru.map(g => `<li>${namaBtn(g.nama)}</li>`).join("")}</ul></div>`;
     html += `<details><summary>Semua minggu (${minggu.length})</summary><div class="isi" style="white-space:normal">${minggu.map(baris).join("")}</div></details>`;
     html += `<details><summary>Ahli kumpulan</summary><div class="isi" style="white-space:normal">${K.map((_, i) => kadKumpulan(i)).join("")}</div></details>`;
   }
@@ -293,7 +336,7 @@ function paparAjk() {
   const ada2027 = namaGuru2027();
   const nm = n => {
     const tiada = guru.length && !ada2027.has(kunciNama(n, 3));
-    const t = q && n.includes(q) ? `<mark>${esc(n)}</mark>` : esc(n);
+    const t = namaBtn(n, q && n.includes(q) ? `<mark>${esc(n)}</mark>` : esc(n));
     return tiada ? `<span class="chip merah" title="Tiada dalam senarai guru 2027">${t}</span>` : t;
   };
   const su = b => (AJK.jk[b][0]?.ahli.find(([p]) => /setiausaha/i.test(p)) || ["", [""]])[1].join(", ");
@@ -314,11 +357,64 @@ function paparAjk() {
       <div class="isi" style="white-space:normal">${senarai.map(kad).join("")}</div></details>` : "";
   }).join("");
 
+  if (fokusJk) { // paparan carta satu JK (dibuka dari tugas atau profil guru)
+    const j = fokusJk;
+    document.getElementById("isiAjk").innerHTML = `<button type="button" class="tugas" id="semuaJk">← Semua JK</button>
+      <div class="kad" style="margin-top:10px"><div class="muted">${BIDANG[j.bidang]}</div><h3>${esc(j.nama)}</h3><div class="carta" style="margin-top:10px">
+      ${j.ahli.map(([p, ns], i) => (i ? '<div class="garis"></div>' : "") +
+        `<div class="tahap ${ns.length > 1 ? "dua" : ""}">${ns.map(n => kotak(p, n, i === 0 ? "gb" : "")).join("")}</div>`).join("")}
+      </div></div>`;
+    return;
+  }
   document.getElementById("isiAjk").innerHTML = (q ? "" : carta) +
     `<div class="kemaskini">⚠ Data jawatankuasa 2026. Nama <span class="chip merah">merah</span> tiada dalam senarai guru 2027 dan perlu diganti.</div>` +
     (bahagian || `<div class="muted">Tiada padanan.</div>`);
 }
-document.getElementById("cariAjk").addEventListener("input", paparAjk);
+let fokusJk = null;
+document.getElementById("cariAjk").addEventListener("input", () => { fokusJk = null; paparAjk(); });
+function bukaJk(nama) {
+  fokusJk = SEMUA_JK.find(j => j.nama === nama) || null;
+  document.getElementById("cariAjk").value = "";
+  if (location.hash === "#ajk") tunjuk(); else location.hash = "ajk";
+  paparAjk();
+}
+
+// ---------- Profil guru (dialog bila nama ditekan) ----------
+function bukaProfil(nama) {
+  const k = k3(nama), sama = n => k3(n) === k;
+  const g = guru.find(x => sama(x.nama)), gs = DATA.guruSubjek.find(x => sama(x.nama));
+  const staf = AJK.staf.find(([n]) => sama(n));
+  const jawatan = AJK.pentadbir.filter(([, n]) => n && sama(n)).map(([b]) => b);
+  const kump = BERTUGAS.kumpulan.findIndex(a => a.some(sama));
+  const peranan = SEMUA_JK.map(j => [j.ahli.filter(([, ns]) => ns.some(sama)).map(([p]) => p).join(", "), j]).filter(([p]) => p);
+  const chip = (t, kelas = "") => `<span class="chip ${kelas}">${esc(t)}</span>`;
+  const subjek = g ? g.subjek : gs ? gs.subjek : [], waktu = g ? g.waktu : gs?.waktu;
+  document.getElementById("isiProfilGuru").innerHTML = `<h3 style="padding-right:36px">${esc(g ? g.nama : nama)}</h3>
+    ${jawatan.map(j => chip(j, "emas")).join("")}${staf ? chip(staf[1], "emas") : ""}
+    ${g?.kelas ? chip("Guru Kelas " + g.kelas, "emas") : ""}${g?.penolong ? chip("Penolong " + g.penolong) : ""}
+    ${subjek.map(s => chip(s)).join("")}${waktu ? chip(waktu + " waktu") : ""}
+    ${kump >= 0 ? chip(`Bertugas: Kumpulan ${kump + 1}${sama(BERTUGAS.kumpulan[kump][0]) ? " (Ketua)" : ""}`) : ""}
+    ${g?.tugas.length ? `<h4>Bidang Tugas 2027</h4><dl>${g.tugas.map(([b, v]) => `<dt>${esc(b)}</dt><dd>${tugasHtml(v)}</dd>`).join("")}</dl>` : ""}
+    <h4>Jawatankuasa (${peranan.length})</h4>
+    ${peranan.length ? Object.entries(BIDANG).map(([b, label]) => {
+      const p = peranan.filter(([, j]) => j.bidang === b);
+      return p.length ? `<div class="muted" style="margin-top:8px">${label}</div><ul class="senarai">${p.map(([per, j]) =>
+        `<li><button type="button" class="tugas" data-jk="${esc(j.nama)}">${esc(j.nama)}</button> — ${esc(per)}</li>`).join("")}</ul>` : "";
+    }).join("") : `<div class="muted">Tiada dalam senarai JK.</div>`}`;
+  const d = document.getElementById("dlgProfil");
+  if (!d.open) d.showModal();
+  d.querySelector(".dlg").scrollTop = 0;
+}
+
+document.addEventListener("click", e => {
+  const d = document.getElementById("dlgProfil");
+  const n = e.target.closest(".nama");
+  if (n) return bukaProfil(n.dataset.nama);
+  const t = e.target.closest("[data-jk]");
+  if (t) { if (d.open) d.close(); return bukaJk(t.dataset.jk); }
+  if (e.target.id === "semuaJk") { fokusJk = null; return paparAjk(); }
+  if (e.target.closest(".tutup") || e.target === d) d.close(); // butang ✕ atau tekan luar kotak
+});
 paparAjk();
 
 // ---------- Profil sekolah (dari profil.js) ----------

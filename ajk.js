@@ -903,15 +903,15 @@ window.AJK={
     "nama": "Panitia B. Arab",
     "ahli": [
      [
-      "Setiausaha",
-      [
-       "NURFATIN AFIQAH BINTI HAMZAH"
-      ]
-     ],
-     [
       "Ketua",
       [
        "NUR HIDAYAH BINTI ABDUL JALIL"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "NURFATIN AFIQAH BINTI HAMZAH"
       ]
      ]
     ]
@@ -920,15 +920,15 @@ window.AJK={
     "nama": "Panitia B. Cina",
     "ahli": [
      [
-      "Setiausaha",
-      [
-       "CHIN YAN NING"
-      ]
-     ],
-     [
       "Ketua",
       [
        "NG SHI HUI"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "CHIN YAN NING"
       ]
      ]
     ]
@@ -937,15 +937,15 @@ window.AJK={
     "nama": "Panitia B. Inggeris",
     "ahli": [
      [
-      "Setiausaha",
-      [
-       "THANALETCHIMI A/P R. RAMA"
-      ]
-     ],
-     [
       "Ketua",
       [
        "RENUKHA A/P NALLASAMY"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "THANALETCHIMI A/P R. RAMA"
       ]
      ]
     ]
@@ -954,15 +954,15 @@ window.AJK={
     "nama": "Panitia B. Melayu",
     "ahli": [
      [
-      "Setiausaha",
-      [
-       "NORLIZAM BIN IDROSE"
-      ]
-     ],
-     [
       "Ketua",
       [
        "NUR ZURAINIE BINTI MOHD FAUZI"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "NORLIZAM BIN IDROSE"
       ]
      ]
     ]
@@ -971,15 +971,15 @@ window.AJK={
     "nama": "Panitia Matematik",
     "ahli": [
      [
-      "Setiausaha",
-      [
-       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
-      ]
-     ],
-     [
       "Ketua",
       [
        "NUR HAZIERAH BINTI AZMI"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
       ]
      ]
     ]
@@ -999,15 +999,15 @@ window.AJK={
     "nama": "Panitia P. Islam",
     "ahli": [
      [
-      "Setiausaha",
-      [
-       "SITI AISHAH BINTI SULAIMAN"
-      ]
-     ],
-     [
       "Ketua",
       [
        "RADHIAH BINTI ZAINON"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "SITI AISHAH BINTI SULAIMAN"
       ]
      ]
     ]
@@ -1016,15 +1016,15 @@ window.AJK={
     "nama": "Panitia P. Moral",
     "ahli": [
      [
-      "Setiausaha",
-      [
-       "MAGALETCHUMI A/P VEERAPPEN"
-      ]
-     ],
-     [
       "Ketua",
       [
        "PAMELA KHOO BEE LAY"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "MAGALETCHUMI A/P VEERAPPEN"
       ]
      ]
     ]
@@ -1044,15 +1044,15 @@ window.AJK={
     "nama": "Panitia PJK",
     "ahli": [
      [
-      "Setiausaha",
-      [
-       "WAN AHMAD BIN WAN IBRAHIM"
-      ]
-     ],
-     [
       "Ketua",
       [
        "MOHAMAD SOLEHULHAFIZ BIN MOHD SUHAIMI"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "WAN AHMAD BIN WAN IBRAHIM"
       ]
      ]
     ]
@@ -1061,15 +1061,15 @@ window.AJK={
     "nama": "Panitia PSV",
     "ahli": [
      [
-      "Setiausaha",
-      [
-       "MUHAMMAD YASIN BIN ABDUL AZIZ"
-      ]
-     ],
-     [
       "Ketua",
       [
        "NUR ZUHAIRA BINTI MOHAMED SALIB"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "MUHAMMAD YASIN BIN ABDUL AZIZ"
       ]
      ]
     ]
@@ -1078,13 +1078,13 @@ window.AJK={
     "nama": "Panitia RBT",
     "ahli": [
      [
-      "Setiausaha",
+      "Ketua",
       [
        "MUHAMMAD IHSAN BIN SHAIK ALI"
       ]
      ],
      [
-      "Ketua",
+      "Setiausaha",
       [
        "MUHAMMAD IHSAN BIN SHAIK ALI"
       ]
@@ -1095,15 +1095,15 @@ window.AJK={
     "nama": "Panitia Sains",
     "ahli": [
      [
-      "Setiausaha",
-      [
-       "PUNITHA A/P MUNUSAMY"
-      ]
-     ],
-     [
       "Ketua",
       [
        "CHIN YAN NING"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "PUNITHA A/P MUNUSAMY"
       ]
      ]
     ]
@@ -1112,15 +1112,15 @@ window.AJK={
     "nama": "Panitia Sejarah",
     "ahli": [
      [
-      "Setiausaha",
-      [
-       "NUR ELYIA BINTI MOHD ZIN"
-      ]
-     ],
-     [
       "Ketua",
       [
        "FATIN NUR SYASYA BINTI ABDUL KARIM"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "NUR ELYIA BINTI MOHD ZIN"
       ]
      ]
     ]
@@ -1237,6 +1237,26 @@ window.AJK={
       "Setiausaha",
       [
        "NUR ELYIA BINTI MOHD ZIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK 3K/Bencana",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MUHAMMAD AMMAR BIN MUSTAFFA"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "MOHAMAD SOLEHULHAFIZ BIN MOHD SUHAIMI",
+       "NUR ZURAINIE BINTI MOHD FAUZI",
+       "MUHAMMAD NABIL ALI BIN MOHD FAKHREY",
+       "SITI MAISARAH BINTI SAIPUDIN"
       ]
      ]
     ]
@@ -1482,6 +1502,17 @@ window.AJK={
       "Setiausaha",
       [
        "THANALETCHIMI A/P R. RAMA"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "1M1S",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MOHAMAD SOLEHULHAFIZ BIN MOHD SUHAIMI"
       ]
      ]
     ]
@@ -2199,7 +2230,7 @@ window.AJK={
  }
 };
 // Staf sokongan (bukan guru) yang masih bertugas - tidak ditanda merah.
-AJK.staf = [
+window.AJK.staf = [
  ["MUHAMAD IKHWAN FARHAN BIN MOHD SHUKRI", "Kerani"],
  ["FARRAH AZREEN BT SAAD", "Pembantu Prasekolah"],
  ["NUR AZLINA BT CHEK MAMSOR", "Pembantu Prasekolah"]

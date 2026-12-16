@@ -55,8 +55,8 @@ def guru_subjek():
     return out
 
 
-SUSUNAN_PERANAN = ["pengerusi", "timbalan_pengerusi", "naib_pengerusi", "penolong_kanan", "setiausaha",
-                   "penyelaras", "ketua", "penolong_setiausaha", "bendahari", "ahli"]
+SUSUNAN_PERANAN = ["pengerusi", "timbalan_pengerusi", "naib_pengerusi", "penolong_kanan", "ketua", "setiausaha",
+                   "penyelaras", "penolong_setiausaha", "bendahari", "ahli"]
 
 
 def ajk():
@@ -69,7 +69,8 @@ def ajk():
     induk = ["pengurusan", "pentadbiran", "kurikulum", "hem", "kokurikulum"]  # JK induk di atas, lain ikut abjad
     for jid, j in sorted(d["jawatankuasa"].items(), key=lambda x: (x[0] not in induk, induk.index(x[0]) if x[0] in induk else 0, x[1]["nama"])):
         # Langkau JK palsu: senarai guru ikut subjek (m/s 9) dan guru kelas (m/s 49) - sudah ada dalam tab Guru.
-        if jid.startswith(("guru_", "pra_")) or re.match(r"^\d", jid) or j.get("halaman") in ([9], [49]):
+        # id kelas: "1_bestari", "2b", "3c" (bukan "3k_bencana" / "1m1s")
+        if jid.startswith(("guru_", "pra_")) or re.match(r"^\d(_|[a-z]$)", jid) or j.get("halaman") in ([9], [49]):
             continue
         peranan = sorted(j["peranan"].items(), key=lambda p: next(
             (i for i, s in enumerate(SUSUNAN_PERANAN) if p[0].startswith(s)), len(SUSUNAN_PERANAN)))
