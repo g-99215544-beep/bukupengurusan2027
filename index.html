@@ -78,16 +78,6 @@
   dd { margin:0; }
   input[type=search] { width:100%; font-size:16px; padding:12px 14px; border:1px solid var(--garis); border-radius:12px; margin-bottom:12px; background:#fff; }
   input[type=search]:focus { outline:2px solid var(--hijau); border-color:transparent; }
-  #kePek { position:relative; overflow:hidden; text-decoration:none; display:flex; align-items:center;
-    min-height:104px; margin:0 0 12px; padding:16px 20px 16px 105px; color:white; border-radius:16px;
-    background:radial-gradient(circle at 12% 70%,#e6c16555,transparent 40%),linear-gradient(135deg,#16634b,#0f4c3a 55%,#0a3729);
-    box-shadow:inset 0 0 0 1.5px #d9b25a99; }
-  #kePek::before { content:""; position:absolute; width:63px; height:111px; top:3px; left:22px;
-    background:url(pek/public/seni/pek-sksa.webp) center/contain no-repeat; transform:rotate(-10deg); filter:drop-shadow(0 3px 8px #221437); }
-  #kePek b { display:block; font-size:18px; color:#ffde88; line-height:1.25; }
-  #kePek small { display:block; font-size:14px; margin-top:4px; color:#e0e2ff; }
-  #kePek svg { width:22px; height:22px; margin-left:auto; color:#ffda85; flex-shrink:0; }
-  #kePek:focus-visible { outline:3px solid var(--emas); outline-offset:3px; }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .menu { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--garis); border-radius:14px; padding:16px 14px; min-height:92px; }
   .menu b { display:block; font-size:15px; }
@@ -141,10 +131,6 @@
       <h3>Selamat datang</h3>
       <div class="muted">Buku pengurusan sekolah versi digital. Data guru dan takwim dikemas kini terus oleh pentadbir melalui Google Sheets.</div>
     </div>
-    <a id="kePek" href="pek/public/">
-      <span><b>Pek Tugasan 2027</b><small>Buka pek kad tugasan cikgu</small></span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>
-    </a>
     <div class="grid">
       <a class="menu" href="#guru"><i class="ikon" style="--i:url(assets/ikon/guru.png)"></i><i class="tera" style="--i:url(assets/ikon/guru.png)"></i><b>Guru & Tugas</b><span>Bidang tugas 2027</span></a>
       <a class="menu" href="#bertugas"><i class="ikon" style="--i:url(assets/ikon/bertugas.png)"></i><i class="tera" style="--i:url(assets/ikon/bertugas.png)"></i><b>Guru Bertugas</b><span id="ringkasBertugas">Jadual mingguan</span></a>

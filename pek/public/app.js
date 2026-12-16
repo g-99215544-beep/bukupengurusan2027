@@ -1,7 +1,7 @@
 import { sediakanKoyak } from "./koyak.js";
 import { sinaran, hentiSinar } from "./sinar.js";
 import { mutu, permata, imej, lukisKad, belakangKad, kosongkanImej } from "./kad.js";
-import { hias, gerak, condong, bunyi, sediaBunyi, suisBunyi, letup, hentiKesan, pegun } from "./kesan.js";
+import { hias, gerak, tunggu, condong, bunyi, sediaBunyi, suisBunyi, letup, hentiKesan, pegun } from "./kesan.js";
 import { simpanGambar, simpanKoleksi, salinSenarai } from "./simpan.js";
 
 const $ = id => document.getElementById(id);
@@ -154,7 +154,7 @@ function sedia(){
   pek.kad=kocok(pek.kad);
   muka=pek.kad.map(k=>paparan.get(k));
   koyak.disabled=$("buka").disabled=false;
-  $("kad-semasa").replaceChildren();$("kad-bawah").replaceChildren();$("album").replaceChildren();
+  $("kad-semasa").replaceChildren();$("kad-bawah").replaceChildren();$("tabur").replaceChildren();$("album").replaceChildren();
   isi("pemilik",namaPaparan(pek.nama));
   skrin("sedia","pemilik");
 }
@@ -168,7 +168,42 @@ async function buka(gerakan){
   await pembalut.koyakkan(gerakan);
   if(s!==sesi)return;
   skrin("dedah","kedudukan");
+  await tabur();
+  if(s!==sesi||$("dedah").hidden)return;
   await tunjukKad(0);
+}
+
+// Semua kad keluar dari pek dalam keadaan tertutup (supaya jumlahnya kelihatan),
+// kemudian berkumpul semula menjadi satu dek untuk didedahkan satu persatu.
+async function tabur(){
+  const s=sesi,n=muka.length,wadah=$("tabur"),kad=[];
+  kunciKad(true);
+  $("kad-semasa").replaceChildren();$("kad-bawah").hidden=true;
+  isi("kedudukan",n+" kad tugasan");
+  isi("pengumuman","Cikgu menerima "+n+" kad tugasan.");
+  for(let j=0;j<n;j++){
+    const el=document.createElement("span"),c=belakang.cloneNode(false);
+    c.getContext("2d").drawImage(belakang,0,0);
+    el.className="kad-tabur";el.append(c);wadah.append(el);kad.push(el);
+  }
+  const lebar=Math.min(innerWidth*.3,260),langkah=Math.min(9,80/Math.max(n-1,1));
+  const kipas=kad.map((el,j)=>{
+    const t=n>1?j/(n-1)*2-1:0;
+    return `translate(${t*lebar}px,${t*t*9-4}%) rotate(${t*langkah*(n-1)/2}deg) scale(.6)`;
+  });
+  // Keluar dari pek satu demi satu, mengembang menjadi kipas.
+  await Promise.all(kad.map((el,j)=>gerak(el,[
+    {transform:"translateY(55%) scale(.45)",opacity:0},
+    {transform:kipas[j],opacity:1}
+  ],520,{delay:j*45,fill:"both"})));
+  await tunggu(900);
+  if(s!==sesi)return wadah.replaceChildren();
+  // Berkumpul semula menjadi dek di tengah.
+  await Promise.all(kad.map((el,j)=>gerak(el,[
+    {transform:kipas[j]},
+    {transform:`rotate(${(j%3-1)*1.2}deg)`}
+  ],460,{delay:(n-1-j)*30,fill:"both"})));
+  wadah.replaceChildren();
 }
 klik("koyak",()=>buka());klik("buka",()=>buka());
 
@@ -288,12 +323,8 @@ async function tunjukKad(i){
   $("kedudukan").removeAttribute("style");
   isi("pengumuman","Kad tertutup. Ketik untuk membalikkan kad.");
   arahanKad("Balikkan kad","tukar","Ketik kad untuk melihat tugasan");
-  // Kad pertama masuk; kad seterusnya sudah berada di bawah, jadi ia hanya diluruskan.
-  await gerak(kad,i===0?[
-    {transform:"translateY(5%) rotateZ(4deg) scale(.89)",opacity:.18},
-    {transform:"translateY(-.6%) rotateZ(-.7deg) scale(1.015)",opacity:1,offset:.74},
-    {transform:"rotateY(0deg) scale(1)"}
-  ]:[{transform:"rotate(1.2deg)"},{transform:"none"}],i===0?330:160);
+  // Kad sudah berada dalam dek (selepas tabur), jadi ia hanya diluruskan.
+  await gerak(kad,[{transform:"rotate(1.2deg)"},{transform:"none"}],160);
   // Kad terus dibalikkan sebaik muncul; cikgu hanya perlu leret untuk kad seterusnya.
   if(s===sesi&&!$("dedah").hidden)await bukaMuka();
 }
@@ -452,7 +483,7 @@ function kosongkan(){
   sibuk=false;pek=null;muka=[];belakang=null;giliran=pilihan=0;
   hentiKesan();hentiSinar();pembalut.reset();
   for (const d of document.querySelectorAll("dialog[open]"))d.close();
-  for(const id of ["nama-koleksi","stat","tapis","album","pemilik","asal-ajk","kad-besar","kad-semasa","kad-bawah","kedudukan","pengumuman"])$(id).replaceChildren();
+  for(const id of ["nama-koleksi","stat","tapis","album","pemilik","asal-ajk","kad-besar","kad-semasa","kad-bawah","tabur","kedudukan","pengumuman"])$(id).replaceChildren();
   $("butiran").setAttribute("aria-label","Butiran kad");
   $("pintu").reset();digit.value="";resetNama();ralat();petak();sibukSemak(false);
   skrin("masuk","judul");
