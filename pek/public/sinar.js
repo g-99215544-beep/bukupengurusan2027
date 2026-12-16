@@ -1,7 +1,7 @@
 import { gerak, pegun, bunyi, tunggu } from "./kesan.js";
 
 // Puncak satu kilatan lembut untuk setiap bukaan. Tiada kelipan berulang.
-export const tempohPutih=[0,0,160,340,690,1500];
+export const tempohPutih=[0,0,160,340,690,1500,2300];
 let bingkai=0,masa=0;
 const lapisan=id=>document.getElementById(id);
 const tau=Math.PI*2;
@@ -31,12 +31,15 @@ function kilatan(node,n){
   const putih=lapisan("kilat"),r=node.getBoundingClientRect();
   const x=r.left+r.width/2,y=r.top+r.height/2;
   const lebar=Math.hypot(r.width,r.height)*.518;
-  const puncak=[0,0,.35,.65,.94,1][n];
-  const tahan=[0,0,.19,.25,.38,.58][n];
-  putih.style.background="radial-gradient(circle at "+x+"px "+y+"px,#fff 0 "+lebar+"px,#ffffffc9 "+lebar*1.24+"px,transparent "+lebar*(n===5?1.85:1.58)+"px)";
+  const puncak=[0,0,.35,.65,.94,1,1][n];
+  const tahan=[0,0,.19,.25,.38,.58,.6][n];
+  // Mythic: teras putih dengan lingkaran merah darah yang memenuhi skrin.
+  putih.style.background=n===6
+    ?"radial-gradient(circle at "+x+"px "+y+"px,#fff 0 "+lebar+"px,#ffd0c4 "+lebar*1.2+"px,#ff2a2ad9 "+lebar*1.75+"px,#8a0010a6 "+lebar*2.6+"px,#2a0006 "+lebar*4+"px)"
+    :"radial-gradient(circle at "+x+"px "+y+"px,#fff 0 "+lebar+"px,#ffffffc9 "+lebar*1.24+"px,transparent "+lebar*(n===5?1.85:1.58)+"px)";
   // Gegaran berhenti sewaktu cahaya masih putih, sebelum tugasan muncul.
   if(n>=4){
-    const gegar=n===5?8.5:3,bil=n===5?16:7;
+    const gegar=[0,0,0,0,3,8.5,13][n],bil=[0,0,0,0,7,16,26][n];
     const frames=Array.from({length:bil+1},(_,i)=>{
       const kuat=Math.sin(Math.PI*i/bil)*gegar,arah=i%2?1:-1;
       return {transform:"translate("+arah*kuat+"px,"+kuat*Math.sin(i*9.61)+"px) rotate("+
@@ -50,7 +53,7 @@ function kilatan(node,n){
     gerak(putih,frames,durasi,{easing:"linear",delay:tempoh*.06});
   }
   return gerak(putih,[
-    {opacity:0},{opacity:puncak,offset:n===5 ? .09:.15},
+    {opacity:0},{opacity:puncak,offset:n>=5 ? .09:.15},
     {opacity:puncak,offset:tahan},{opacity:0}
   ],tempoh,{easing:"linear"});
 }
@@ -70,10 +73,11 @@ function tabur(node,t,n){
   const depan=kanvas("kesan"),lat=kanvas("pancar");
   const r=node.getBoundingClientRect(),px=r.left+r.width/2,py=r.top+r.height/2;
   const jejari=Math.hypot(r.width,r.height)*.49,asas=Math.min(1.22,r.width/335);
-  const agung=n===5,besar=n>=4;
-  const bil=[0,18,38,78,152,268][n];
-  const tempoh=[0,1.25,1.6,2.1,2.8,4.15][n];
-  const warna=agung?["#fffef3","#ffb832","#ffe082","#ffefac","#ffffff"]:
+  const agung=n>=5,besar=n>=4,mitos=n===6;
+  const bil=[0,18,38,78,152,268,420][n];
+  const tempoh=[0,1.25,1.6,2.1,2.8,4.15,5.4][n];
+  const warna=mitos?["#ffffff","#ff2a2a","#ff7a45","#ffd36b","#b3001b","#ffc2b8"]:
+    agung?["#fffef3","#ffb832","#ffe082","#ffefac","#ffffff"]:
     [t.muda,t.warna,"#fffde9",n===4?"#ff96ef":t.tengah,n===4?"#98b5ff":t.muda];
   const pundi=Array.from({length:bil},(_,i)=>{
     const a=Math.random()*tau,v=(.42+Math.random()*.94)*jejari*(besar?2.7:2);
@@ -84,7 +88,7 @@ function tabur(node,t,n){
       usia:Math.min(tempoh,(.64+Math.random()*.58)*tempoh*.7),
       warna:warna[i%warna.length],bentuk:i%5,pusing:(Math.random()-.5)*14};
   });
-  const sinar=Array.from({length:[0,0,8,16,30,49][n]},(_,i)=>({
+  const sinar=Array.from({length:[0,0,8,16,30,49,72][n]},(_,i)=>({
     sudut:i*2.399964,panjang:jejari*(1.13+Math.random()*(agung?1.66:1.1)),lebar:.008+Math.random()*.038
   }));
   const mula=performance.now();
@@ -118,7 +122,7 @@ function tabur(node,t,n){
         lat.closePath();lat.fill();
       }
       for(let i=0;i<n-1;i++){
-        const onde=(u-i*.145)/(agung?1.35:.92);
+        const onde=(u-i*(mitos?.22:.145))/(agung?(mitos?1.7:1.35):.92);
         if(onde<0||onde>=1)continue;
         lat.globalAlpha=(1-onde)**1.3;
         lat.strokeStyle=i%2?t.muda:t.warna;lat.lineWidth=1.2+(1-onde)*3;
@@ -156,11 +160,12 @@ function tabur(node,t,n){
 export async function sinaran(node,t,n,dedah){
   hentiSinar();
   const id=masa;
+  if(n===6)bunyi("mitos");
   const cahaya=kilatan(node,n);
-  await tunggu(tempohPutih[n]*[0,0,.15,.24,.38,.58][n]);
+  await tunggu(tempohPutih[n]*[0,0,.15,.24,.38,.58,.6][n]);
   if(id!==masa)return;
   dedah();
-  bunyi("kad",n);
+  if(n<6)bunyi("kad",n);
   tabur(node,t,n);
   await cahaya;
 }

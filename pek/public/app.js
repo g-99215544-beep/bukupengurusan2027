@@ -283,7 +283,8 @@ function kecilkan(asal) {
 
 function kadDOM(i, bolehBalik=true, tutup=false){
   const el=document.createElement("span");
-  el.className="hologram"+(!tutup && pek.kad[i].tahap===5 && bolehBalik?" legenda":"");
+  el.className="hologram"+(!tutup && pek.kad[i].tahap>=5 && bolehBalik?" legenda":"")
+    +(!tutup && pek.kad[i].tahap===6 && bolehBalik?" mitos":"");
   const sisi=(nama,c)=>{
     const muka=document.createElement("span");
     muka.className="kertas "+nama;
@@ -391,12 +392,12 @@ async function bukaMuka(){
     arahanKad(akhir?"Lihat koleksi":"Kad seterusnya",akhir?"koleksi":"seterusnya",
       akhir?"Semua kad telah dibuka":"Ketik kad atau leret ke kiri");
   });
-  const puncak=[0,1.015,1.024,1.04,1.054,1.07][k.tahap];
+  const puncak=[0,1.015,1.024,1.04,1.054,1.07,1.1][k.tahap];
   await gerak(kad,[
     {transform:"rotateY(-90deg) scale(.99)"},
     {transform:"rotateY(8deg) rotateZ(-1.2deg) scale("+puncak+")",offset:.67},
     {transform:"rotateY(0deg) scale(1)"}
-  ],[0,350,390,440,530,650][k.tahap],{easing:"cubic-bezier(.18,.67,.33,1)"});
+  ],[0,350,390,440,530,650,820][k.tahap],{easing:"cubic-bezier(.18,.67,.33,1)"});
   await cahaya;
   if(s===sesi)kunciKad(false);
 }

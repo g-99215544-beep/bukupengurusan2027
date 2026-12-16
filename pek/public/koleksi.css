@@ -119,3 +119,18 @@ dialog .nota{font-size:13px;line-height:1.48;color:var(--lembut)}
 body:has(#tabur:not(:empty)) .dek::before,body:has(#tabur:not(:empty)) .dek::after{display:none}
 .kad-tabur.dalam-pek{left:10%;width:80%;top:21%;aspect-ratio:70/100;box-shadow:0 2px 6px #0007}
 .potongan{position:absolute;inset:0;display:block}
+/* Mythic: hanya kad Guru Besar. Cahaya merah berdenyut dan cincin api berputar di belakang kad. */
+#dek[data-tahap="6"] .aura{opacity:1;animation:nadi 1.9s ease-in-out infinite}
+#dek[data-tahap="6"] .hologram{box-shadow:0 0 14px #ffd0c4,0 0 46px #ff2a2ad0,0 0 90px #b3001b8c,0 18px 54px #3a000894;
+  animation:denyutMitos 1.9s ease-in-out infinite}
+#dek .cincin-mitos{display:none}
+#dek[data-tahap="6"] .cincin-mitos{display:block;position:absolute;inset:-22%;z-index:-1;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,#ff2a2a00,#ff2a2acc,#ffb36b99,#ff2a2a00 30%,#b3001bcc 55%,#ff7a4588,#ff2a2a00 80%,#ff2a2acc);
+  filter:blur(18px);opacity:.75;animation:pusingMitos 6s linear infinite;
+  -webkit-mask:radial-gradient(closest-side,transparent 52%,#000 64%,transparent 100%);
+  mask:radial-gradient(closest-side,transparent 52%,#000 64%,transparent 100%)}
+.mitos .depan::after{background:linear-gradient(114deg,transparent 36%,#ff6b6b33 44%,#fff1e080 50%,#ffb36b38 55%,transparent 63%) 150% 0/250% 100%;
+  animation:kilauan 3.6s linear .4s infinite}
+@keyframes denyutMitos{0%,100%{filter:drop-shadow(0 0 0 #ff2a2a00)}50%{filter:drop-shadow(0 0 16px #ff2a2aaa)}}
+@keyframes pusingMitos{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){#dek[data-tahap="6"] .cincin-mitos,#dek[data-tahap="6"] .hologram{animation:none}}

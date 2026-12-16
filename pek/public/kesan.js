@@ -129,12 +129,14 @@ export function letup(node, warna, bil=70, dariAtas=false) {
   riak=requestAnimationFrame(bingkai);
 }
 
-let audio, hidup=true;
+let audio, hidup=true, mitos;
 export function sediaBunyi(){
   try{
     if(!hidup) return;
     audio ||= new (window.AudioContext || window.webkitAudioContext)();
     if(audio.state==="suspended") audio.resume().catch(()=>{});
+    // SFX Mythic dijana dalam Google Flow (Veo), dimuat sekali sahaja.
+    mitos ||= fetch("bunyi/mythic.mp3").then(r=>r.arrayBuffer()).then(b=>audio.decodeAudioData(b)).catch(()=>null);
   } catch { /* Semua interaksi boleh digunakan tanpa audio. */ }
 }
 export function suisBunyi(btn) {
@@ -147,6 +149,14 @@ export function suisBunyi(btn) {
 }
 export function bunyi(aksi,tahap=1) {
   if(!hidup||!audio) return;
+  if(aksi==="mitos") {
+    mitos?.then(buf=>{
+      if(!buf||!hidup) return;
+      const src=audio.createBufferSource(),g=audio.createGain();
+      src.buffer=buf;g.gain.value=.9;src.connect(g).connect(audio.destination);src.start();
+    });
+    return;
+  }
   const t=audio.currentTime;
   if(aksi==="koyak" || aksi==="selak") {
     const masa=aksi==="koyak" ? .33 : .17, sampel=audio.sampleRate;
@@ -161,7 +171,8 @@ export function bunyi(aksi,tahap=1) {
     return;
   }
   const nota=aksi==="sedia"?[523,784]:aksi==="koleksi"?[523,659,784,1046,1318]:
-    [[523],[494,740],[523,784],[523,659,988],[659,831,988,1318],[392,523,659,784,1046,1318,1568]][tahap];
+    [[523],[494,740],[523,784],[523,659,988],[659,831,988,1318],[392,523,659,784,1046,1318,1568],
+     [196,262,311,392,523,622,784,1046,1245,1568]][tahap];
   nota.forEach((hz,i)=>{
     const os=audio.createOscillator(),g=audio.createGain(),mula=t+i*.077;
     os.type="sine";os.frequency.value=hz;

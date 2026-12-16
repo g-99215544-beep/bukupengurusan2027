@@ -31,7 +31,7 @@ def fail_awam():
             laluan["/" + f.relative_to(ROOT).as_posix()] = f
     for f in AWAM.rglob("*"):
         if (f.is_file() and f.resolve().is_relative_to(AWAM)
-                and f.suffix in {".html", ".js", ".css", ".webp", ".woff2", ".svg", ".txt", ".json"}):
+                and f.suffix in {".html", ".js", ".css", ".webp", ".woff2", ".svg", ".txt", ".json", ".mp3"}):
             rel = f.relative_to(AWAM).as_posix()
             # /pek/public/ ialah laluan yang sama seperti di GitHub Pages.
             laluan["/pek/" + rel] = laluan["/pek/public/" + rel] = f
@@ -113,7 +113,7 @@ class Permintaan(BaseHTTPRequestHandler):
         fail = self.server.awam.get(nama)
         if not fail or not fail.is_file():
             return self.balas(404, b"Halaman tidak dijumpai.")
-        jenis = {".js": "text/javascript", ".woff2": "font/woff2", ".webp": "image/webp"}.get(
+        jenis = {".js": "text/javascript", ".mp3": "audio/mpeg", ".woff2": "font/woff2", ".webp": "image/webp"}.get(
             fail.suffix, mimetypes.guess_type(fail.name)[0] or "application/octet-stream")
         if jenis.startswith("text/"):
             jenis += "; charset=utf-8"

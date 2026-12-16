@@ -6,6 +6,8 @@ export const mutu = [
   { nama: "Rare", warna: "#78c9ff", muda: "#b3e6ff", tengah: "#4ba8fb", tua: "#164f9a" },
   { nama: "Epic", warna: "#d3a2ff", muda: "#efd0ff", tengah: "#b773f4", tua: "#672592" },
   { nama: "Legendary", warna: "#ffd577", muda: "#fff7a0", tengah: "#ffbc29", tua: "#91450a" },
+  // Mythic: satu kad sahaja di sekolah (Guru Besar).
+  { nama: "Mythic", warna: "#ff4a4a", muda: "#ffc2b8", tengah: "#e3172e", tua: "#6b0612" },
 ];
 
 const cache = new Map();
@@ -171,11 +173,12 @@ export async function lukisKad(kad) {
   ctx.drawImage(foto,43,190,614,406);
   ctx.restore();
   kotak(ctx,44,191,612,404,13,null,t.tua,4);
-  if(kad.tahap === 5) {
-    kotak(ctx,49,196,602,394,10,null,"#fff8bc",2);
+  if(kad.tahap >= 5) {
+    const mitos = kad.tahap === 6;
+    kotak(ctx,49,196,602,394,10,null,mitos?"#ffd9cf":"#fff8bc",mitos?3:2);
     for (const [x,y,r] of [[58,205,19],[640,579,24],[603,583,9],[634,214,10],[67,556,13]]) {
-      ctx.shadowColor = "#ffb92c"; ctx.shadowBlur = 7;
-      bintang(ctx,x,y,r,"#fff9c5",4);
+      ctx.shadowColor = mitos?"#ff2b2b":"#ffb92c"; ctx.shadowBlur = mitos?11:7;
+      bintang(ctx,x,y,r,mitos?"#ffe2d6":"#fff9c5",4);
     }
     ctx.shadowBlur=0;
   }

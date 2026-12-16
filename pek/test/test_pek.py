@@ -169,7 +169,8 @@ class SenaraiSekolah(unittest.TestCase):
             self.assertEqual(len(versi),1)
             ilustrasi.update(versi)
             for k in kad:
-                self.assertIn(k["tahap"],range(1,6))
+                self.assertIn(k["tahap"],range(1,7))
+                self.assertEqual(k["tahap"]==6, k["tajuk"]=="Guru Besar")
                 self.assertTrue(k["tajuk"] and k["ringkasan"])
                 self.assertNotIn("Tugasan dalam bidang",k["ringkasan"])
                 self.assertRegex(k["gambar"],r"^seni/babak/[lpr]-\d{2,3}\.webp$")

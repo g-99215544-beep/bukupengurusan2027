@@ -17,7 +17,7 @@ BIDANG = {
     "KELAB GURU & STAF": "Kelab Guru & Staf",
 }
 
-# 1 Common, 2 Uncommon, 3 Rare, 4 Epic, 5 Legendary.
+# 1 Common, 2 Uncommon, 3 Rare, 4 Epic, 5 Legendary, 6 Mythic (Guru Besar sahaja).
 # Format setiap rekod ialah (tahap, nombor ilustrasi, tajuk, ringkasan).
 LEGENDA = {
     "SU KOKURIKULUM": (5, 12, "Setiausaha Kokurikulum",
@@ -132,7 +132,7 @@ SENI_KETUA = {
 
 # Pentadbir tiada baris dalam jadual guru. Jawatan utama diambil daripada carta.
 PENTADBIR = {
-    "Guru Besar": (5, 9, "Guru Besar", "Pimpin pengurusan sekolah dan tetapkan hala tuju bersama warga SK Sri Aman."),
+    "Guru Besar": (6, 9, "Guru Besar", "Pimpin pengurusan sekolah dan tetapkan hala tuju bersama warga SK Sri Aman."),
     "PK Pentadbiran": (5, 10, "PK Pentadbiran", "Selaraskan pengurusan akademik dan perjalanan pentadbiran sekolah."),
     "PK HEM": (5, 11, "PK Hal Ehwal Murid", "Pimpin pengurusan kebajikan, keselamatan dan sahsiah murid."),
     "PK Kokurikulum": (5, 12, "PK Kokurikulum", "Pimpin perancangan dan pelaksanaan sukan serta kokurikulum sekolah."),
