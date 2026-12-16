@@ -134,3 +134,9 @@ body:has(#tabur:not(:empty)) .dek::before,body:has(#tabur:not(:empty)) .dek::aft
 @keyframes denyutMitos{0%,100%{filter:drop-shadow(0 0 0 #ff2a2a00)}50%{filter:drop-shadow(0 0 16px #ff2a2aaa)}}
 @keyframes pusingMitos{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:reduce){#dek[data-tahap="6"] .cincin-mitos,#dek[data-tahap="6"] .hologram{animation:none}}
+/* Paparan koleksi: kad Legendary dan Mythic bercahaya lembut. */
+.kecil-kad[data-tahap="5"] .hologram{animation:cahayaLegenda 2.8s ease-in-out infinite}
+.kecil-kad[data-tahap="6"] .hologram{animation:cahayaMitos 2.2s ease-in-out infinite}
+@keyframes cahayaLegenda{0%,100%{box-shadow:0 6px 24px #06082380,0 0 10px #ffd57766}50%{box-shadow:0 6px 24px #06082380,0 0 26px #ffcc55cc,0 0 46px #ffaa3166}}
+@keyframes cahayaMitos{0%,100%{box-shadow:0 6px 24px #06082380,0 0 12px #ff4a4a77}50%{box-shadow:0 6px 24px #06082380,0 0 30px #ff2a2add,0 0 56px #b3001b88}}
+@media (prefers-reduced-motion:reduce){.kecil-kad .hologram{animation:none!important}}

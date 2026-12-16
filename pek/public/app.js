@@ -157,8 +157,9 @@ function sedia(){
   $("kad-semasa").replaceChildren();$("kad-bawah").replaceChildren();$("tabur").replaceChildren();$("album").replaceChildren();
   isi("pemilik",namaPaparan(pek.nama));
   skrin("sedia","pemilik");
-  // Imej belakang untuk dek disediakan awal supaya koyakan tidak tersentak.
-  srcBelakang=null;setTimeout(()=>{srcBelakang??=belakang.toDataURL("image/webp",.92);},700);
+  // Dek kad diletak dalam pek sejak awal, jadi koyakan kecil pun menampakkan kad di dalam.
+  const s=sesi;srcBelakang=null;
+  setTimeout(()=>{if(s===sesi&&!koyak.querySelector(".kad-tabur"))isiDek();},700);
 }
 
 async function buka(gerakan){
@@ -187,16 +188,22 @@ function letak(el,k){
 }
 let srcBelakang=null;
 const buangDalamPek=()=>koyak.querySelectorAll(".kad-tabur").forEach(e=>e.remove());
-async function tabur(koyakan){
-  const s=sesi,n=muka.length,wadah=$("tabur"),kad=[];
+function isiDek(){
+  const n=muka.length,kad=[];
   // Satu imej belakang dikongsi oleh semua kad; lebih ringan daripada banyak kanvas.
   const src=srcBelakang??=belakang.toDataURL("image/webp",.92);
   for(let j=0;j<n;j++){
     const el=document.createElement("span"),img=new Image();
     img.src=src;img.alt="";img.draggable=false;
     el.className="kad-tabur dalam-pek";el.style.transform=T(0,-(n-1-j)*.6,0,1);
-    el.append(img);koyak.prepend(el);kad.push(el);
+    el.append(img);kad.push(el);
   }
+  koyak.prepend(...kad);
+  return kad;
+}
+async function tabur(koyakan){
+  const s=sesi,n=muka.length,wadah=$("tabur");
+  const ada=[...koyak.querySelectorAll(".kad-tabur")],kad=ada.length?ada:isiDek();
   await kad[0].firstChild.decode().catch(()=>{});
   const badan=await koyakan;
   if(s!==sesi)return buangDalamPek();
@@ -405,16 +412,17 @@ async function bukaMuka(){
 async function maju(){
   if(sibuk||!pek||$("dedah").hidden)return;
   if(!terbuka)return bukaMuka();
-  if(giliran===muka.length-1)return koleksi();
-  const s=sesi;
+  const s=sesi,akhir=giliran===muka.length-1;
   kunciKad(true);
   sediaBunyi();bunyi("selak");hentiKesan();hentiSinar();
   const sekarang=$("kad-semasa").firstElementChild;
   await gerak(sekarang,[
     {transform:getComputedStyle(sekarang).transform},
     {transform:"translateX(-84%) rotate(-14deg) scale(.9)",opacity:0}
-  ],265,{easing:"ease-in"});
-  if(s===sesi)await tunjukKad(giliran+1);
+  ],265,{easing:"ease-in",fill:akhir?"forwards":"none"});
+  if(s!==sesi)return;
+  if(akhir){kunciKad(false);return koleksi(true);}
+  await tunjukKad(giliran+1);
 }
 klik("kad-semasa",maju);klik("maju",maju);
 leret($("kad-semasa"),maju,n=>{
@@ -424,7 +432,7 @@ leret($("kad-semasa"),maju,n=>{
 condong($("kad-semasa"),()=>$("kad-semasa").firstElementChild);
 condong($("masuk").querySelector(".pentas"),()=>$("balut"));
 
-function koleksi() {
+function koleksi(susun=false) {
   if(sibuk||!pek)return;
   hentiKesan();hentiSinar();bunyi("koleksi");
   isi("nama-koleksi",namaPaparan(pek.nama));
@@ -438,7 +446,7 @@ function koleksi() {
   tapis.replaceChildren();album.replaceChildren();
   for(const i of pek.kad.keys()){
     const k=pek.kad[i],btn=document.createElement("button");
-    btn.className="kecil-kad";btn.type="button";btn.dataset.bidang=k.bidang;
+    btn.className="kecil-kad";btn.type="button";btn.dataset.bidang=k.bidang;btn.dataset.tahap=k.tahap;
     btn.dataset.ajk=String(Boolean(k.ajk));
     btn.setAttribute("aria-label",muka[i].getAttribute("aria-label"));
     btn.append(kadDOM(i,false));
@@ -462,6 +470,24 @@ function koleksi() {
   tapis.hidden=jenis.length===1 && !bilAJK;
   $("nota-ajk").hidden=!bilAJK;
   skrin("koleksi","tajuk-koleksi");letup($("nama-koleksi"),mutu[tinggi].warna,80);
+  if(susun)susunPaparan(album);
+}
+
+// Selepas kad akhir: semua kad terbang dari tengah skrin ke tempat masing-masing, satu demi satu.
+function susunPaparan(album){
+  if(pegun())return;
+  // Tatal supaya baris pertama kad kelihatan semasa ia bersusun; tajuk masih separa nampak.
+  scrollTo({top:Math.max(0,album.getBoundingClientRect().top+scrollY-innerHeight*.3),behavior:"instant"});
+  const cx=innerWidth/2,cy=innerHeight/2;
+  [...album.children].forEach((el,j)=>{
+    const r=el.getBoundingClientRect();
+    const dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2);
+    gerak(el,[
+      {transform:`translate(${dx}px,${dy}px) rotate(${(j%2?1:-1)*8}deg) scale(.55)`,opacity:0},
+      {transform:`translate(${dx*.12}px,${dy*.12}px) rotate(${(j%2?1:-1)*2}deg) scale(1.05)`,opacity:1,offset:.75},
+      {transform:"none",opacity:1}
+    ],560,{delay:180+j*110,fill:"backwards",easing:"cubic-bezier(.25,.8,.3,1)"});
+  });
 }
 klik("ulang",sedia);
 
