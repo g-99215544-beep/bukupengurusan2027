@@ -32,8 +32,10 @@ def fail_awam():
     for f in AWAM.rglob("*"):
         if (f.is_file() and f.resolve().is_relative_to(AWAM)
                 and f.suffix in {".html", ".js", ".css", ".webp", ".woff2", ".svg", ".txt"}):
-            laluan["/pek/" + f.relative_to(AWAM).as_posix()] = f
-    laluan["/pek/"] = AWAM / "index.html"
+            rel = f.relative_to(AWAM).as_posix()
+            # /pek/public/ ialah laluan yang sama seperti di GitHub Pages.
+            laluan["/pek/" + rel] = laluan["/pek/public/" + rel] = f
+    laluan["/pek/"] = laluan["/pek/public/"] = AWAM / "index.html"
     return laluan
 
 

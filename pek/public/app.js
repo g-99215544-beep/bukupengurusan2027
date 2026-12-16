@@ -11,7 +11,11 @@ const namaPaparan = n => n.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase(
   .replace(/\b(Bin|Binti|Bt)\b/g, s => s.toLowerCase());
 const digit = $("digit"), pertama = $("nama-pertama"), butang = $("semak");
 // Pautan peribadi (?k=) untuk GitHub Pages; kod IC hanya pada pelayan setempat.
-const kodPautan = new URLSearchParams(location.search).get("k")?.match(/^[a-z0-9]{12}$/)?.[0];
+// Kod diingati pada peranti supaya pautan dari app Buku Pengurusan terus membuka pek guru itu.
+const KOD = /^[a-z0-9]{12}$/, simpanan = (() => { try { return localStorage; } catch { return null; } })();
+const kodUrl = new URLSearchParams(location.search).get("k")?.match(KOD)?.[0];
+if (kodUrl) simpanan?.setItem("pekKod", kodUrl);
+const kodPautan = kodUrl || simpanan?.getItem("pekKod")?.match(KOD)?.[0];
 const setempat = ["127.0.0.1","localhost"].includes(location.hostname);
 if (kodPautan || !setempat) {
   document.querySelector("#pintu > label").textContent = kodPautan
@@ -99,6 +103,7 @@ $("pintu").addEventListener("submit", async e=>{
     if (s !== sesi) return;
     if (kodPautan && !result.ok) {
       sibukSemak(false);
+      if (result.status===404) simpanan?.removeItem("pekKod");
       return ralat(result.status===404 ? "Pautan ini tidak sah atau telah ditukar. Minta pautan baharu daripada PK1."
         : "Pek belum dapat dibuka. Sila cuba lagi.", butang);
     }
