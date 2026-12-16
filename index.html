@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f4c3a">
+<title>Buku Pengurusan SK Sri Aman 2027</title>
+<style>
+  :root { --hijau:#0f4c3a; --hijau2:#e7f2ee; --emas:#c99a2e; --teks:#1d2622; --kelabu:#66736d; --garis:#dde5e1; --bg:#f6f8f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--teks); background:var(--bg);
+         padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
+  header { background:var(--hijau); color:#fff; padding:calc(14px + env(safe-area-inset-top)) 16px 14px; position:sticky; top:0; z-index:5; }
+  header { display:flex; align-items:center; gap:12px; }
+  header img { background:#fff; border-radius:50%; padding:3px; object-fit:contain; }
+  .kemaskini { background:#fff4d6; color:#7a5a10; border-radius:8px; padding:6px 10px; font-size:13px; margin-bottom:8px; }
+  .kad ul.senarai { margin:6px 0 0; padding-left:20px; font-size:14px; }
+  .kad ul.senarai li { margin-bottom:4px; }
+  .carta { display:grid; gap:8px; justify-items:center; }
+  .carta .tahap { display:grid; gap:8px; width:100%; grid-template-columns:1fr; }
+  .carta .kotak { background:var(--hijau2); border-radius:10px; padding:8px 10px; text-align:center; font-size:13px; }
+  .carta .kotak b { display:block; font-size:11px; color:var(--hijau); text-transform:uppercase; letter-spacing:.04em; }
+  .carta .kotak.gb { background:var(--hijau); color:#fff; } .carta .kotak.gb b { color:#cfe6dc; }
+  .carta .garis { width:2px; height:12px; background:var(--garis); }
+  @media (min-width:520px) { .carta .tahap.tiga { grid-template-columns:repeat(3,1fr); } }
+  .merah { background:#fdecea !important; color:#8a1f11 !important; }
+  mark { background:#ffe58a; border-radius:3px; }
+  .lagu { white-space:pre-line; font-style:italic; font-size:14px; text-align:center; }
+  header small { display:block; opacity:.75; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  header h1 { margin:0; font-size:19px; }
+  main { max-width:760px; margin:0 auto; padding:16px; }
+  section[hidden] { display:none; }
+  main > section { scroll-margin-top:120px; } /* lompatan #hash tak sorok tajuk di bawah header */
+  h2 { font-size:18px; margin:4px 0 12px; }
+  .kad { background:#fff; border:1px solid var(--garis); border-radius:14px; padding:14px; margin-bottom:12px; }
+  .kad h3 { margin:0 0 6px; font-size:15px; }
+  .muted { color:var(--kelabu); font-size:14px; }
+  .chip { display:inline-block; background:var(--hijau2); color:var(--hijau); border-radius:99px; padding:2px 10px; font-size:13px; margin:2px 4px 2px 0; }
+  .chip.emas { background:#f8efd9; color:#7a5a10; }
+  dl { margin:8px 0 0; display:grid; grid-template-columns:auto 1fr; gap:4px 10px; font-size:14px; }
+  dt { color:var(--kelabu); font-weight:600; font-size:12px; text-transform:uppercase; padding-top:2px; }
+  dd { margin:0; }
+  input[type=search] { width:100%; font-size:16px; padding:12px 14px; border:1px solid var(--garis); border-radius:12px; margin-bottom:12px; background:#fff; }
+  input[type=search]:focus { outline:2px solid var(--hijau); border-color:transparent; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .menu { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--garis); border-radius:14px; padding:16px 14px; min-height:92px; }
+  .menu b { display:block; font-size:15px; }
+  .menu span { font-size:13px; color:var(--kelabu); }
+  .menu .ikon { font-size:22px; display:block; margin-bottom:6px; }
+  nav { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--garis); display:flex;
+        padding-bottom:env(safe-area-inset-bottom); z-index:5; }
+  nav button { flex:1; border:0; background:none; padding:8px 0 10px; font:inherit; font-size:12px; color:var(--kelabu); min-height:56px; cursor:pointer; }
+  nav button .ikon { display:block; font-size:20px; }
+  nav button[aria-current=page] { color:var(--hijau); font-weight:700; }
+  details { background:#fff; border:1px solid var(--garis); border-radius:14px; margin-bottom:10px; }
+  summary { padding:14px; font-weight:600; cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:8px; }
+  summary::after { content:"+"; color:var(--hijau); font-size:20px; line-height:1; }
+  details[open] summary::after { content:"−"; }
+  .isi { padding:0 14px 14px; font-size:14px; white-space:pre-line; }
+  .isi p { margin:0 0 8px; }
+  .baris { border-bottom:1px solid var(--garis); padding:8px 0; }
+  .bulan { background:var(--hijau); color:#fff; border-radius:10px; padding:8px 12px; font-weight:700; margin:16px 0 8px; }
+  .hari { display:flex; gap:12px; }
+  .hari .tarikh { min-width:44px; text-align:center; font-weight:700; font-size:20px; color:var(--hijau); line-height:1.1; }
+  .hari .tarikh small { display:block; font-size:11px; font-weight:600; color:var(--kelabu); text-transform:uppercase; }
+  .hari ul { margin:0; padding:0; list-style:none; font-size:14px; flex:1; }
+  .hari li { margin-bottom:4px; white-space:pre-line; }
+  .ralat { background:#fdecea; color:#8a1f11; border-radius:12px; padding:12px; font-size:14px; }
+  .pautan { display:inline-block; margin-top:6px; color:var(--hijau); font-weight:600; font-size:14px; }
+  @media (min-width:700px) { .grid { grid-template-columns:repeat(4,1fr); } #senaraiGuru { display:grid; grid-template-columns:1fr 1fr; gap:12px; } #senaraiGuru .kad { margin:0; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/logo-sksa.png" alt="" width="40" height="40">
+  <div><small>Buku Pengurusan 2027</small><h1>SK Sri Aman</h1></div>
+</header>
+
+<main>
+  <section id="utama">
+    <div class="kad">
+      <h3>Selamat datang 👋</h3>
+      <div class="muted">Buku pengurusan sekolah versi digital. Data guru dan takwim dikemas kini terus oleh pentadbir melalui Google Sheets.</div>
+    </div>
+    <div class="grid">
+      <a class="menu" href="#guru"><span class="ikon">👩‍🏫</span><b>Guru & Tugas</b><span>Bidang tugas 2027</span></a>
+      <a class="menu" href="#bertugas"><span class="ikon">🛡️</span><b>Guru Bertugas</b><span id="ringkasBertugas">Jadual mingguan</span></a>
+      <a class="menu" href="#ajk"><span class="ikon">🏛️</span><b>Carta & AJK</b><span>Jawatankuasa sekolah</span></a>
+      <a class="menu" href="#takwim"><span class="ikon">📅</span><b>Takwim</b><span>Perancangan 2027</span></a>
+      <a class="menu" href="#rujukan"><span class="ikon">📘</span><b>Rujukan</b><span>Prosedur & tatacara</span></a>
+      <a class="menu" href="#profil"><span class="ikon">🏫</span><b>Profil Sekolah</b><span>Visi, misi, maklumat</span></a>
+    </div>
+  </section>
+
+  <section id="guru" hidden>
+    <h2>Guru & Bidang Tugas</h2>
+    <input type="search" id="cari" placeholder="Cari nama, kelas atau tugas (cth: KP SN)" aria-label="Cari guru">
+    <div id="senaraiGuru" class="muted">Memuatkan…</div>
+  </section>
+
+  <section id="bertugas" hidden>
+    <h2>Jadual Guru Bertugas 2027</h2>
+    <input type="search" id="cariBertugas" placeholder="Taip nama anda, cth: Norlizam" aria-label="Cari nama guru bertugas">
+    <div id="isiBertugas"></div>
+  </section>
+
+  <section id="ajk" hidden>
+    <h2>Carta Organisasi & AJK</h2>
+    <input type="search" id="cariAjk" placeholder="Cari nama guru atau JK, cth: Disiplin" aria-label="Cari jawatankuasa">
+    <div id="isiAjk"></div>
+  </section>
+
+  <section id="takwim" hidden>
+    <h2>Perancangan Takwim 2027</h2>
+    <div id="senaraiTakwim" class="muted">Memuatkan…</div>
+  </section>
+
+  <section id="rujukan" hidden>
+    <h2>Rujukan</h2>
+    <div id="senaraiRujukan"></div>
+  </section>
+
+  <section id="profil" hidden>
+    <h2>Profil Sekolah</h2>
+    <div id="isiProfil"></div>
+  </section>
+</main>
+
+<nav>
+  <button data-tab="utama"><span class="ikon">🏠</span>Utama</button>
+  <button data-tab="guru"><span class="ikon">👩‍🏫</span>Guru</button>
+  <button data-tab="bertugas"><span class="ikon">🛡️</span>Bertugas</button>
+  <button data-tab="takwim"><span class="ikon">📅</span>Takwim</button>
+  <button data-tab="rujukan"><span class="ikon">📘</span>Rujukan</button>
+</nav>
+
+<script src="data.js"></script>
+<script src="profil.js"></script>
+<script src="bertugas.js"></script>
+<script src="ajk.js"></script>
+<script>
+// Google Sheets yang dikongsi PK1 (mesti "Anyone with the link can view").
+const SHEET = {
+  tugas:  "13ALqoZRaHot-w2peIEgxIm7OGnWHQRLW",
+  takwim: "1cnArX-Dayg9duLxU5aUrBAiykYNXUJkiOf2XqNY9z1k",
+};
+const csvUrl = id => `https://docs.google.com/spreadsheets/d/${id}/export?format=csv`;
+const editUrl = id => `https://docs.google.com/spreadsheets/d/${id}/edit`;
+
+// Penghurai CSV kecil: sokong petikan, koma dan baris baru dalam sel.
+function parseCSV(s) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) { if (c === '"') { if (s[i+1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell.replace(/\r$/, "")); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.map(r => r.map(x => x.trim()));
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const muat = id => fetch(csvUrl(id)).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(parseCSV);
+const ralat = (el, id) => el.innerHTML = `<div class="ralat">Gagal memuatkan data. Semak sambungan internet, atau pastikan Google Sheet dikongsi "Anyone with the link".<br><a class="pautan" href="${editUrl(id)}" target="_blank" rel="noopener">Buka Google Sheet ↗</a></div>`;
+
+// ---------- Navigasi tab ----------
+function tunjuk() {
+  const tab = (location.hash || "#utama").slice(1);
+  document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== tab);
+  document.querySelectorAll("nav button").forEach(b => b.dataset.tab === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => location.hash = b.dataset.tab);
+addEventListener("hashchange", tunjuk);
+tunjuk();
+
+// ---------- Guru & bidang tugas ----------
+// shortcut: padan nama guru ikut 2 perkataan pertama (tanpa BIN/BINTI/A/L/A/P); naik taraf ke ID guru jika ada nama berulang.
+const kunciNama = (n, k = 2) => n.toUpperCase().replace(/[^A-Z ]/g, " ").split(/\s+/)
+  .filter(w => w && !["BIN","BINTI","BT","B","A","L","P","AL","AP"].includes(w)).slice(0, k).join(" ");
+const subjekIkutNama = Object.fromEntries(DATA.guruSubjek.map(g => [kunciNama(g.nama), g]));
+
+let guru = [];
+// Sheet Bidang Tugas tiada pentadbir/staf, jadi gabung dengan fail Guru & Subjek 2027 dan AJK.staf.
+const namaGuru2027 = () => new Set([...guru.map(g => g.nama), ...DATA.guruSubjek.map(g => g.nama), ...AJK.staf.map(s => s[0])].map(n => kunciNama(n, 3)));
+muat(SHEET.tugas).then(rows => {
+  const h = rows.findIndex(r => r.includes("NAMA GURU"));
+  const kepala = rows[h];
+  const col = n => kepala.indexOf(n);
+  const bidang = ["PENTADBIRAN","KURIKULUM","HEM","KOKU","KELAB GURU & STAF"];
+  guru = rows.slice(h + 1).filter(r => r[col("NAMA GURU")]).map(r => {
+    const nama = r[col("NAMA GURU")];
+    const s = subjekIkutNama[kunciNama(nama)];
+    return {
+      nama, kelas: r[col("GURU KELAS")], penolong: r[col("PENOLONG GURU KELAS")],
+      tugas: bidang.map(b => [b, r[col(b)]]).filter(([, v]) => v),
+      subjek: s ? s.subjek : [], waktu: s ? s.waktu : null,
+    };
+  });
+  paparGuru();
+  paparBertugas();
+  paparAjk();
+}).catch(() => ralat(document.getElementById("senaraiGuru"), SHEET.tugas));
+
+function paparGuru() {
+  const q = document.getElementById("cari").value.trim().toUpperCase();
+  const senarai = guru.filter(g => !q || JSON.stringify(g).toUpperCase().includes(q));
+  document.getElementById("senaraiGuru").innerHTML = senarai.length ? senarai.map(g => `
+    <div class="kad">
+      <h3>${esc(g.nama)}</h3>
+      ${g.kelas ? `<span class="chip emas">Guru Kelas ${esc(g.kelas)}</span>` : ""}
+      ${g.penolong ? `<span class="chip">Penolong ${esc(g.penolong)}</span>` : ""}
+      ${g.subjek.map(s => `<span class="chip">${esc(s)}</span>`).join("")}
+      ${g.waktu ? `<span class="chip">${g.waktu} waktu</span>` : ""}
+      ${g.tugas.length ? `<dl>${g.tugas.map(([b, v]) => `<dt>${esc(b)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
+    </div>`).join("") : `<div class="muted">Tiada padanan.</div>`;
+}
+document.getElementById("cari").addEventListener("input", paparGuru);
+
+// ---------- Takwim ----------
+muat(SHEET.takwim).then(rows => {
+  let kepala = [], html = "";
+  for (const r of rows) {
+    if (!r.some(Boolean)) continue;
+    if (r[0] === "Tarikh") { kepala = r; continue; }
+    if (r[0] && r.slice(1).every(x => !x)) { html += `<div class="bulan">${esc(r[0])}</div>`; continue; }
+    const acara = kepala.map((k, i) => i > 1 && r[i] ? `<li><span class="chip">${esc(k)}</span> ${esc(r[i])}</li>` : "").join("");
+    html += `<div class="kad hari"><div class="tarikh">${esc(r[0])}<small>${esc(r[1] || "")}</small></div>
+      <ul>${acara || `<li class="muted">—</li>`}</ul></div>`;
+  }
+  document.getElementById("senaraiTakwim").innerHTML = html || `<div class="muted">Tiada data takwim lagi.</div>`;
+}).catch(() => ralat(document.getElementById("senaraiTakwim"), SHEET.takwim));
+
+// ---------- Jadual guru bertugas (dari bertugas.js) ----------
+const BULAN = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
+const tarikh = s => new Date(s + "T00:00:00Z");
+const tambahHari = (d, n) => new Date(d.getTime() + n * 864e5);
+const labelTarikh = (a, b) => `${a.getUTCDate()}${a.getUTCMonth() === b.getUTCMonth() ? "" : " " + BULAN[a.getUTCMonth()]} – ${b.getUTCDate()} ${BULAN[b.getUTCMonth()]}`;
+const minggu = (() => {
+  const B = BERTUGAS, cuti = B.cuti.map(([a, b]) => [tarikh(a), tarikh(b)]);
+  const dalamCuti = d => cuti.some(([a, b]) => d >= a && d <= b);
+  const out = [];
+  let isnin = tarikh(B.mula); isnin = tambahHari(isnin, -((isnin.getUTCDay() + 6) % 7));
+  for (; isnin <= tarikh(B.tamat); isnin = tambahHari(isnin, 7)) {
+    const hari = [0,1,2,3,4].map(i => tambahHari(isnin, i)).filter(d => d >= tarikh(B.mula) && d <= tarikh(B.tamat) && !dalamCuti(d));
+    if (!hari.length) continue; // minggu cuti penuh tidak dikira
+    out.push({ no: out.length + 1, dari: hari[0], hingga: hari[hari.length - 1], k: out.length % B.kumpulan.length });
+  }
+  return out;
+})();
+console.assert(minggu.length > 30 && minggu[0].k === 0 && minggu[4].k === 0, "pengiraan minggu bertugas");
+
+function paparBertugas() {
+  const K = BERTUGAS.kumpulan, k3 = n => kunciNama(n, 3);
+  const q = document.getElementById("cariBertugas").value.trim().toUpperCase();
+  const kumpulanSaya = q ? K.map((ahli, i) => ahli.some(n => n.includes(q)) ? i : -1).filter(i => i >= 0) : [];
+  const hariIni = new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
+  const semasa = minggu.find(m => tambahHari(m.hingga, 2) >= hariIni); // minggu ini atau yang akan datang
+  const ada2027 = namaGuru2027();
+  const dalamKumpulan = new Set(K.flat().map(k3));
+  const baris = m => `<div class="baris hari" style="align-items:center"><div class="tarikh" style="font-size:15px">M${m.no}</div>
+    <div style="flex:1">${labelTarikh(m.dari, m.hingga)}</div><span class="chip ${m === semasa ? "emas" : ""}">Kumpulan ${m.k + 1}</span></div>`;
+  const kadKumpulan = i => `<div class="kad"><h3>Kumpulan ${i + 1}</h3><ul class="senarai">${K[i].map((n, j) => {
+    const tiada = guru.length && !ada2027.has(k3(n));
+    return `<li${q && n.includes(q) ? ' style="font-weight:700"' : ""}>${esc(n)}${j === 0 ? ' <span class="chip emas">Ketua</span>' : ""}${tiada ? ' <span class="chip" style="background:#fdecea;color:#8a1f11">tiada dalam senarai 2027</span>' : ""}</li>`;
+  }).join("")}</ul></div>`;
+  const baru = guru.filter(g => !dalamKumpulan.has(k3(g.nama)));
+
+  let html = "";
+  if (q) {
+    html = kumpulanSaya.length
+      ? kumpulanSaya.map(i => kadKumpulan(i) + `<div class="kad"><h3>Minggu bertugas Kumpulan ${i + 1}</h3>${minggu.filter(m => m.k === i).map(baris).join("")}</div>`).join("")
+      : `<div class="muted">Nama tiada dalam mana-mana kumpulan.</div>`;
+  } else {
+    if (semasa) html += `<div class="kad" style="border-color:var(--emas)"><span class="chip emas">${semasa.dari <= hariIni ? "Minggu ini" : "Minggu akan datang"}</span><div class="muted">Minggu ${semasa.no} · ${labelTarikh(semasa.dari, semasa.hingga)}</div>${kadKumpulan(semasa.k).replace('<div class="kad">', "<div>")}</div>`;
+    html += `<div class="kemaskini">⚠ Tarikh ikut takwim Kumpulan B 2027 (sumber tidak rasmi). Perlu disahkan dengan takwim KPM.</div>`;
+    if (baru.length) html += `<div class="kad"><h3>Guru 2027 belum dalam kumpulan (${baru.length})</h3><ul class="senarai">${baru.map(g => `<li>${esc(g.nama)}</li>`).join("")}</ul></div>`;
+    html += `<details><summary>Semua minggu (${minggu.length})</summary><div class="isi" style="white-space:normal">${minggu.map(baris).join("")}</div></details>`;
+    html += `<details><summary>Ahli kumpulan</summary><div class="isi" style="white-space:normal">${K.map((_, i) => kadKumpulan(i)).join("")}</div></details>`;
+  }
+  document.getElementById("isiBertugas").innerHTML = html;
+  if (semasa) document.getElementById("ringkasBertugas").textContent = `${semasa.dari <= hariIni ? "Minggu ini" : "Minggu depan"}: Kumpulan ${semasa.k + 1}`;
+}
+document.getElementById("cariBertugas").addEventListener("input", paparBertugas);
+paparBertugas();
+
+// ---------- Carta & AJK (dari ajk.js) ----------
+const BIDANG = { pentadbiran: "🏛️ Pentadbiran", kurikulum: "📚 Kurikulum", hem: "🎓 Hal Ehwal Murid", kokurikulum: "⚽ Kokurikulum" };
+function paparAjk() {
+  const q = document.getElementById("cariAjk").value.trim().toUpperCase();
+  const ada2027 = namaGuru2027();
+  const nm = n => {
+    const tiada = guru.length && !ada2027.has(kunciNama(n, 3));
+    const t = q && n.includes(q) ? `<mark>${esc(n)}</mark>` : esc(n);
+    return tiada ? `<span class="chip merah" title="Tiada dalam senarai guru 2027">${t}</span>` : t;
+  };
+  const su = b => (AJK.jk[b][0]?.ahli.find(([p]) => /setiausaha/i.test(p)) || ["", [""]])[1].join(", ");
+  const [gb, ...pk] = AJK.pentadbir;
+  const kotak = (b, n, kelas = "") => `<div class="kotak ${kelas}"><b>${esc(b)}</b>${n ? nm(n) : "—"}</div>`;
+  const carta = `<div class="kad"><h3>Carta Organisasi Induk</h3><div class="carta">
+    <div class="tahap">${kotak(gb[0], gb[1], "gb")}</div><div class="garis"></div>
+    <div class="tahap tiga">${pk.map(([b, n]) => kotak(b, n)).join("")}</div><div class="garis"></div>
+    <div class="tahap tiga">${[["kurikulum","SU Kurikulum"],["hem","SU HEM"],["kokurikulum","SU Kokurikulum"]].map(([b, l]) => kotak(l, su(b))).join("")}</div>
+  </div></div>`;
+
+  const padan = j => !q || j.nama.toUpperCase().includes(q) || j.ahli.some(([, ns]) => ns.some(n => n.includes(q)));
+  const kad = j => `<div class="kad"><h3>${esc(j.nama)}</h3><dl>${j.ahli.map(([p, ns]) =>
+    `<dt>${esc(p)}</dt><dd>${ns.map(nm).join("<br>")}</dd>`).join("")}</dl></div>`;
+  const bahagian = Object.entries(BIDANG).map(([b, label]) => {
+    const senarai = AJK.jk[b].filter(padan);
+    return senarai.length ? `<details${q ? " open" : ""}><summary>${label} (${senarai.length})</summary>
+      <div class="isi" style="white-space:normal">${senarai.map(kad).join("")}</div></details>` : "";
+  }).join("");
+
+  document.getElementById("isiAjk").innerHTML = (q ? "" : carta) +
+    `<div class="kemaskini">⚠ Data jawatankuasa 2026. Nama <span class="chip merah">merah</span> tiada dalam senarai guru 2027 dan perlu diganti.</div>` +
+    (bahagian || `<div class="muted">Tiada padanan.</div>`);
+}
+document.getElementById("cariAjk").addEventListener("input", paparAjk);
+paparAjk();
+
+// ---------- Profil sekolah (dari profil.js) ----------
+{
+  const P = PROFIL, tanda = '<div class="kemaskini">⚠ Maklumat 2026, perlu dikemas kini untuk 2027</div>';
+  const bahagian = (tajuk, isi, buka = false) => `<details${buka ? " open" : ""}><summary>${tajuk}</summary><div class="isi" style="white-space:normal">${isi}</div></details>`;
+  const senarai = a => `<ul class="senarai">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  document.getElementById("isiProfil").innerHTML =
+    bahagian("Maklumat Asas", `<dl>${P.maklumat.map(([k, v, lama]) => `<dt>${esc(k)}</dt><dd>${esc(v)}${lama ? " ⚠" : ""}</dd>`).join("")}</dl>
+      <p class="muted" style="margin-top:8px">⚠ = angka 2026, perlu dikemas kini.</p>`, true) +
+    bahagian("Visi, Misi & Hala Tuju", `<b>Visi</b><p>${esc(P.visi)}</p><b>Misi</b>${senarai(P.misi)}<br><b>Hala Tuju</b><p>${esc(P.halaTuju)}</p>`) +
+    bahagian("Piagam Pelanggan", senarai(P.piagam)) +
+    bahagian("Kata Aluan Guru Besar", (P.kataAluan.kemaskini ? tanda : "") + P.kataAluan.isi.map(p => `<p>${esc(p)}</p>`).join("") + `<p><b>${esc(P.kataAluan.penulis)}</b></p>`) +
+    bahagian("Sejarah Sekolah", P.sejarah.map(p => `<p>${esc(p)}</p>`).join("")) +
+    bahagian("Lagu Sekolah", `<div class="lagu">${esc(P.lagu)}</div>`);
+}
+
+// ---------- Rujukan (dari data.js) ----------
+document.getElementById("senaraiRujukan").innerHTML = DATA.kandungan.map(k => `
+  <details><summary>${esc(k.tajuk)}</summary>
+    <div class="isi">${k.isi.map(p => p.includes(" | ")
+      ? `<div class="baris">${p.split(" | ").map(esc).join("<br>")}</div>`
+      : `<p>${esc(p)}</p>`).join("")}</div>
+  </details>`).join("");
+</script>
+</body>
+</html>

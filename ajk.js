@@ -1,0 +1,2206 @@
+// Jawatankuasa 2027 - asal dari data 2026, EDIT di sini. Format: { nama, ahli: [[peranan, [nama guru...]]] }
+window.AJK={
+ "pentadbir": [
+  [
+   "Guru Besar",
+   "MAHATHIR BIN MD SAHAK"
+  ],
+  [
+   "PK Pentadbiran",
+   "MUHAIZAM BIN MD MOKHTAR"
+  ],
+  [
+   "PK HEM",
+   "SHARIMAH BINTI MD ZIN"
+  ],
+  [
+   "PK Kokurikulum",
+   "SANGARA NANDA A/L KARRUPPIAH"
+  ]
+ ],
+ "jk": {
+  "pentadbiran": [
+   {
+    "nama": "JK Pengurusan",
+    "ahli": [
+     [
+      "Pengerusi",
+      [
+       "MAHATHIR BIN MD SAHAK"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Pentadbiran",
+    "ahli": [
+     [
+      "Timbalan Pengerusi",
+      [
+       "MUHAIZAM BIN MD MOKHTAR"
+      ]
+     ],
+     [
+      "Naib Pengerusi",
+      [
+       "SHARIMAH BINTI MD ZIN",
+       "SANGARA NANDA A/L KARRUPPIAH"
+      ]
+     ],
+     [
+      "Penolong Kanan",
+      [
+       "MUHAIZAM BIN MD MOKHTAR"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Aset JKPAK",
+    "ahli": [
+     [
+      "Pegawai",
+      [
+       "NUR SYAFIQAH BINTI NIZAMDIN"
+      ]
+     ],
+     [
+      "Pegawai Stor",
+      [
+       "MUHAMAD IKHWAN FARHAN BIN MOHD SHUKRI"
+      ]
+     ],
+     [
+      "Pemeriksa",
+      [
+       "MUHAMMAD AMMAR BIN MUSTAFFA",
+       "SITI MAISARAH BINTI SAIPUDIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "BKGS",
+    "ahli": [
+     [
+      "Pengerusi",
+      [
+       "MAGALETCHUMI A/P VEERAPPEN"
+      ]
+     ],
+     [
+      "Naib Pengerusi",
+      [
+       "MUHAMMAD YASIN BIN ABDUL AZIZ"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "NUR IZZATI BINTI SAMSUDIN"
+      ]
+     ],
+     [
+      "Bendahari",
+      [
+       "NORLIZAM BIN IDROSE"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR HIDAYAH BINTI ABDUL JALIL",
+       "NUR IZZANY BINTI MOHD",
+       "PUNITHA A/P MUNUSAMY",
+       "RENUKHA A/P NALLASAMY",
+       "FARRAH AZREEN BT SAAD"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "HRMIS",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MUHAMAD IKHWAN FARHAN BIN MOHD SHUKRI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bilik Bahasa Cina",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NG SHI HUI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bilik Digital Studio",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR ZURAINIE BINTI MOHD FAUZI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bilik Gerakan",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "RADHIAH BINTI ZAINON"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bilik Guru",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "FATIN NUR SYASYA BINTI ABDUL KARIM"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bilik Kaunseling",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR IZZATI BINTI MOHD KHALIL"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bilik Makmal Komputer",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bilik Makmal Sains",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "ABDUL HAADI BIN M ROSLAN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bilik Mesyuarat",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NURFATIN AFIQAH BINTI HAMZAH"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bilik Muzik",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "VINEETA A/P SINGARAVELOO"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bilik PSV",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR ZUHAIRA BINTI MOHAMED SALIB"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bilik Pemulihan",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "SITI MAISARAH BINTI SAIPUDIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bilik Pentaksiran",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "CHIN YAN NING"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bilik RBT",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MUHAMMAD IHSAN BIN SHAIK ALI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Dewan Aman",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MUHAMMAD IHSAN BIN SHAIK ALI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK ICT",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "ABDUL HAADI BIN M ROSLAN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK ICT Sekolah",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "CHIN YAN NING"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK JKPAK/Aset",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR SYAFIQAH BINTI NIZAMDIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK JPMS/Data",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "MUHAIZAM BIN MD MOKHTAR",
+       "SANGARA NANDA A/L KARRUPPIAH",
+       "SHARIMAH BINTI MD ZIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Keceriaan Fizikal",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "SHARIMAH BINTI MD ZIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Mesyuarat Guru",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "NURFATIN AFIQAH BINTI HAMZAH"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Multimedia & Dashboard",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "MUHAMMAD IHSAN BIN SHAIK ALI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK PBPPP/Prestasi",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "MUHAIZAM BIN MD MOKHTAR"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "MAHATHIR BIN MD SAHAK",
+       "NUR HAZIERAH BINTI AZMI",
+       "RADHIAH BINTI ZAINON",
+       "SHARIMAH BINTI MD ZIN",
+       "SANGARA NANDA A/L KARRUPPIAH",
+       "MUHAMAD IKHWAN FARHAN BIN MOHD SHUKRI",
+       "NUR ZURAINIE BINTI MOHD FAUZI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK PDCA/ICU",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NORLIZAM BIN IDROSE"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Pemantau PKK & KBK",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "SHARIMAH BINTI MD ZIN",
+       "SANGARA NANDA A/L KARRUPPIAH"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Pembangunan & Penyelenggaraan",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "SITI MAISARAH BINTI SAIPUDIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Pusat Sumber Sekolah",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "PUNITHA A/P MUNUSAMY"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK SKPMg2",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR ELYIA BINTI MOHD ZIN",
+       "THANALETCHIMI A/P R. RAMA",
+       "AFFIQ NAQIUDDIN BIN ALIAS"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Stor PJK",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MOHAMAD SOLEHULHAFIZ BIN MOHD SUHAIMI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Sumber Manusia/LDP",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR IZZATI BINTI MOHD KHALIL"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "MUHAIZAM BIN MD MOKHTAR",
+       "NUR HAZIERAH BINTI AZMI",
+       "SITI AISHAH BINTI SULAIMAN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Surau",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR IZZATI BINTI SAMSUDIN"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR HIDAYAH BINTI ABDUL JALIL",
+       "AINA AMIRAH BINTI HALIM"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Tatatertib",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "MUHAIZAM BIN MD MOKHTAR"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "MAHATHIR BIN MD SAHAK",
+       "SHARIMAH BINTI MD ZIN",
+       "SANGARA NANDA A/L KARRUPPIAH",
+       "MUHAMAD IKHWAN FARHAN BIN MOHD SHUKRI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JPKAS",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MUHAMAD IKHWAN FARHAN BIN MOHD SHUKRI"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "PUNITHA A/P MUNUSAMY",
+       "THANALETCHIMI A/P R. RAMA",
+       "AFFIQ NAQIUDDIN BIN ALIAS",
+       "NUR IZZATI BINTI MOHD KHALIL",
+       "SHARWINTHIRAN A/L THAVARAJAH"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Pelupusan JKPAK",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "MOHAMAD SOLEHULHAFIZ BIN MOHD SUHAIMI",
+       "WAN AHMAD BIN WAN IBRAHIM"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Penolong Asset / Pelupusan",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "MUHAMMAD NABIL ALI BIN MOHD FAKHREY"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "TS25",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "NUR HAZIERAH BINTI AZMI"
+      ]
+     ],
+     [
+      "Penyelaras",
+      [
+       "RENUKHA A/P NALLASAMY",
+       "THANALETCHIMI A/P R. RAMA"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR ZURAINIE BINTI MOHD FAUZI",
+       "FATIN NUR SYASYA BINTI ABDUL KARIM",
+       "VINEETA A/P SINGARAVELOO",
+       "ABDUL HAADI BIN M ROSLAN",
+       "MOHAMAD SOLEHULHAFIZ BIN MOHD SUHAIMI",
+       "MUHAMMAD IHSAN BIN SHAIK ALI",
+       "NUR ZUHAIRA BINTI MOHAMED SALIB",
+       "NUR HIDAYAH BINTI ABDUL JALIL",
+       "NG SHI HUI"
+      ]
+     ],
+     [
+      "Penolong Penyelaras",
+      [
+       "RADHIAH BINTI ZAINON"
+      ]
+     ]
+    ]
+   }
+  ],
+  "kurikulum": [
+   {
+    "nama": "JK Kurikulum",
+    "ahli": [
+     [
+      "Pengerusi",
+      [
+       "MAHATHIR BIN MD SAHAK"
+      ]
+     ],
+     [
+      "Naib Pengerusi",
+      [
+       "MUHAIZAM BIN MD MOKHTAR"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "NUR IZZATI BINTI SAMSUDIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "AJK NILAM",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "UMMI SYAZA NABILAH BINTI MOHAMAD SUHAIMI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "AJK PSS",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "UMMI SYAZA NABILAH BINTI MOHAMAD SUHAIMI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "E-RPH",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "AFFIQ NAQIUDDIN BIN ALIAS"
+      ]
+     ],
+     [
+      "Penolong Setiausaha",
+      [
+       "NUR IZZATI BINTI SAMSUDIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "ICT Kurikulum",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR ZURAINIE BINTI MOHD FAUZI",
+       "MUHAMMAD IHSAN BIN SHAIK ALI",
+       "ABDUL HAADI BIN M ROSLAN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Intervensi Tahun 1 (BI)",
+    "ahli": [
+     [
+      "Pen. Setiausaha",
+      [
+       "NUR ZUHAIRA BINTI MOHAMED SALIB"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Intervensi Tahun 1 (MT)",
+    "ahli": [
+     [
+      "Pen. Setiausaha (MT)",
+      [
+       "MAGALETCHUMI A/P VEERAPPEN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK HIP",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "RENUKHA A/P NALLASAMY"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Intervensi Tahun 1",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "NUR ZURAINIE BINTI MOHD FAUZI"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR ZURAINIE BINTI MOHD FAUZI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK MBMMBI",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "NORLIZAM BIN IDROSE"
+      ]
+     ],
+     [
+      "Penyelaras",
+      [
+       "NORLIZAM BIN IDROSE"
+      ]
+     ],
+     [
+      "Naib Setiausaha",
+      [
+       "THANALETCHIMI A/P R. RAMA"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK PBS/PBD",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "MAGALETCHUMI A/P VEERAPPEN"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "MAGALETCHUMI A/P VEERAPPEN"
+      ]
+     ],
+     [
+      "Naib Setiausaha",
+      [
+       "CHIN YAN NING"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK PLC",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "NUR ZUHAIRA BINTI MOHAMED SALIB"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK PSS",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "PUNITHA A/P MUNUSAMY"
+      ]
+     ],
+     [
+      "Penyelaras",
+      [
+       "PUNITHA A/P MUNUSAMY"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR SYAFIQAH BINTI NIZAMDIN",
+       "WAN AHMAD BIN WAN IBRAHIM"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Peperiksaan",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "CHIN YAN NING"
+      ]
+     ],
+     [
+      "Naib Setiausaha",
+      [
+       "MAGALETCHUMI A/P VEERAPPEN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK j-QAF",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "AFIEYFAH BINTI MOHD ALIM"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Jadual Waktu",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "CHIN YAN NING"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "RADHIAH BINTI ZAINON",
+       "MOHAMAD SOLEHULHAFIZ BIN MOHD SUHAIMI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "KBAT",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "SITI AISHAH BINTI SULAIMAN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "NILAM",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "NUR SYAFIQAH BINTI NIZAMDIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Panitia B. Arab",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "NURFATIN AFIQAH BINTI HAMZAH"
+      ]
+     ],
+     [
+      "Ketua",
+      [
+       "NUR HIDAYAH BINTI ABDUL JALIL"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Panitia B. Cina",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "CHIN YAN NING"
+      ]
+     ],
+     [
+      "Ketua",
+      [
+       "NG SHI HUI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Panitia B. Inggeris",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "THANALETCHIMI A/P R. RAMA"
+      ]
+     ],
+     [
+      "Ketua",
+      [
+       "RENUKHA A/P NALLASAMY"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Panitia B. Melayu",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "NORLIZAM BIN IDROSE"
+      ]
+     ],
+     [
+      "Ketua",
+      [
+       "NUR ZURAINIE BINTI MOHD FAUZI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Panitia Matematik",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
+      ]
+     ],
+     [
+      "Ketua",
+      [
+       "NUR HAZIERAH BINTI AZMI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Panitia Muzik",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "MUHAMMAD YASIN BIN ABDUL AZIZ"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Panitia P. Islam",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "SITI AISHAH BINTI SULAIMAN"
+      ]
+     ],
+     [
+      "Ketua",
+      [
+       "RADHIAH BINTI ZAINON"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Panitia P. Moral",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "MAGALETCHUMI A/P VEERAPPEN"
+      ]
+     ],
+     [
+      "Ketua",
+      [
+       "PAMELA KHOO BEE LAY"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Panitia P. Muzik",
+    "ahli": [
+     [
+      "Ketua",
+      [
+       "VINEETA A/P SINGARAVELOO"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Panitia PJK",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "WAN AHMAD BIN WAN IBRAHIM"
+      ]
+     ],
+     [
+      "Ketua",
+      [
+       "MOHAMAD SOLEHULHAFIZ BIN MOHD SUHAIMI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Panitia PSV",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "MUHAMMAD YASIN BIN ABDUL AZIZ"
+      ]
+     ],
+     [
+      "Ketua",
+      [
+       "NUR ZUHAIRA BINTI MOHAMED SALIB"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Panitia RBT",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "MUHAMMAD IHSAN BIN SHAIK ALI"
+      ]
+     ],
+     [
+      "Ketua",
+      [
+       "MUHAMMAD IHSAN BIN SHAIK ALI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Panitia Sains",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "PUNITHA A/P MUNUSAMY"
+      ]
+     ],
+     [
+      "Ketua",
+      [
+       "CHIN YAN NING"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Panitia Sejarah",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "NUR ELYIA BINTI MOHD ZIN"
+      ]
+     ],
+     [
+      "Ketua",
+      [
+       "FATIN NUR SYASYA BINTI ABDUL KARIM"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Pemulihan Khas",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "SITI MAISARAH BINTI SAIPUDIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Penilaian & Peperiksaan",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "CHIN YAN NING"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Prasekolah",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "SITI NURRUZANNA BINTI MOHD MANSOR"
+      ]
+     ],
+     [
+      "Penyelaras",
+      [
+       "SHARWINTHIRAN A/L THAVARAJAH"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "FARRAH AZREEN BT SAAD",
+       "NUR AZLINA BT CHEK MAMSOR"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Program Peningkatan Akademik",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "THANALETCHIMI A/P R. RAMA"
+      ]
+     ],
+     [
+      "Naib Setiausaha",
+      [
+       "NORLIZAM BIN IDROSE"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "SU BA",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "MUHAMMAD NABIL ALI BIN MOHD FAKHREY"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "SU PSV",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "UMMI SYAZA NABILAH BINTI MOHAMAD SUHAIMI"
+      ]
+     ]
+    ]
+   }
+  ],
+  "hem": [
+   {
+    "nama": "JK HEM",
+    "ahli": [
+     [
+      "Pengerusi",
+      [
+       "MAHATHIR BIN MD SAHAK"
+      ]
+     ],
+     [
+      "Timbalan Pengerusi",
+      [
+       "SHARIMAH BINTI MD ZIN"
+      ]
+     ],
+     [
+      "Penolong Kanan",
+      [
+       "SHARIMAH BINTI MD ZIN"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "NUR ELYIA BINTI MOHD ZIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bantuan & Kebajikan",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR HIDAYAH BINTI ABDUL JALIL"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "AINA AMIRAH BINTI HALIM",
+       "NG SHI HUI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bantuan & Kebajikan (BUDIMAS)",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "NUR IZZANY BINTI MOHD"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bantuan & Kebajikan (RMT)",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "NURFATIN AFIQAH BINTI HAMZAH"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bimbingan & Kaunseling",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR IZZATI BINTI MOHD KHALIL"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Disiplin",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "AFIEYFAH BINTI MOHD ALIM"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "AFFIQ NAQIUDDIN BIN ALIAS",
+       "CHIN YAN NING",
+       "MAGALETCHUMI A/P VEERAPPEN",
+       "NUR ZUHAIRA BINTI MOHAMED SALIB",
+       "PUNITHA A/P MUNUSAMY"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK KPJ",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MUHAMMAD YASIN BIN ABDUL AZIZ"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "MUHAMMAD IHSAN BIN SHAIK ALI",
+       "PAMELA KHOO BEE LAY"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Kantin",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "SITI AISHAH BINTI SULAIMAN"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "RENUKHA A/P NALLASAMY",
+       "FATIN NUR SYASYA BINTI ABDUL KARIM"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK MOEIS",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Murid Cicir",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NOOR AINIE BT ABD MAJID"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR IZZATI BINTI MOHD KHALIL"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK PIBKS",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "WAN AHMAD BIN WAN IBRAHIM"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "VINEETA A/P SINGARAVELOO"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK PPDa",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR IZZATI BINTI SAMSUDIN"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "THANALETCHIMI A/P R. RAMA"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Pengawas & Disiplin",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "AFIEYFAH BINTI MOHD ALIM"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR HAZIERAH BINTI AZMI",
+       "ABDUL HAADI BIN M ROSLAN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK SPBT",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NORLIZAM BIN IDROSE"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR SYAFIQAH BINTI NIZAMDIN",
+       "UMMI SYAZA NABILAH BINTI MOHAMAD SUHAIMI",
+       "ABDUL HAADI BIN M ROSLAN"
+      ]
+     ]
+    ]
+   }
+  ],
+  "kokurikulum": [
+   {
+    "nama": "JK Kokurikulum",
+    "ahli": [
+     [
+      "Pengerusi",
+      [
+       "MAHATHIR BIN MD SAHAK"
+      ]
+     ],
+     [
+      "Timbalan Pengerusi",
+      [
+       "SANGARA NANDA A/L KARRUPPIAH"
+      ]
+     ],
+     [
+      "Naib Pengerusi",
+      [
+       "MUHAIZAM BIN MD MOKHTAR",
+       "SHARIMAH BINTI MD ZIN"
+      ]
+     ],
+     [
+      "Penolong Kanan",
+      [
+       "SANGARA NANDA A/L KARRUPPIAH"
+      ]
+     ],
+     [
+      "Setiausaha",
+      [
+       "THANALETCHIMI A/P R. RAMA"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Bola Baling (L)",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "WAN AHMAD BIN WAN IBRAHIM"
+      ]
+     ],
+     [
+      "Jurulatih",
+      [
+       "RADHIAH BINTI ZAINON"
+      ]
+     ],
+     [
+      "Pengurus",
+      [
+       "ABDUL HAADI BIN M ROSLAN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Bola Baling (P)",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR ELYIA BINTI MOHD ZIN"
+      ]
+     ],
+     [
+      "Jurulatih",
+      [
+       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
+      ]
+     ],
+     [
+      "Pengurus",
+      [
+       "NUR ELYIA BINTI MOHD ZIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Bola Jaring",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR ELYIA BINTI MOHD ZIN"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR HAZIERAH BINTI AZMI",
+       "NUR HIDAYAH BINTI ABDUL JALIL",
+       "VINEETA A/P SINGARAVELOO",
+       "UMMI SYAZA NABILAH BINTI MOHAMAD SUHAIMI"
+      ]
+     ],
+     [
+      "Jurulatih",
+      [
+       "NUR HAZIERAH BINTI AZMI"
+      ]
+     ],
+     [
+      "Pengurus",
+      [
+       "NUR ZUHAIRA BINTI MOHAMED SALIB"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Bola Keranjang",
+    "ahli": [
+     [
+      "Pengurus",
+      [
+       "CHIN YAN NING"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Data PAJSK",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "THANALETCHIMI A/P R. RAMA"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Badminton",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "RENUKHA A/P NALLASAMY"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "AFIEYFAH BINTI MOHD ALIM",
+       "MUHAMMAD AMMAR BIN MUSTAFFA",
+       "NURFATIN AFIQAH BINTI HAMZAH",
+       "PAMELA KHOO BEE LAY"
+      ]
+     ],
+     [
+      "Jurulatih",
+      [
+       "MUHAMMAD YASIN BIN ABDUL AZIZ"
+      ]
+     ],
+     [
+      "Pengurus",
+      [
+       "RENUKHA A/P NALLASAMY"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bola Baling",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "RADHIAH BINTI ZAINON"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "ABDUL HAADI BIN M ROSLAN",
+       "CHIN YAN NING",
+       "WAN AHMAD BIN WAN IBRAHIM",
+       "SITI AISHAH BINTI SULAIMAN"
+      ]
+     ],
+     [
+      "Jurulatih",
+      [
+       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Bola Sepak",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MUHAMMAD IHSAN BIN SHAIK ALI"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "SITI NURRUZANNA BINTI MOHD MANSOR",
+       "NUR IZZANY BINTI MOHD",
+       "NUR IZZATI BINTI SAMSUDIN",
+       "MUHAMMAD NABIL ALI BIN MOHD FAKHREY"
+      ]
+     ],
+     [
+      "Jurulatih",
+      [
+       "MOHAMAD SOLEHULHAFIZ BIN MOHD SUHAIMI"
+      ]
+     ],
+     [
+      "Pengurus",
+      [
+       "MUHAMMAD IHSAN BIN SHAIK ALI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "JK Catur",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR IZZATI BINTI MOHD KHALIL"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "AINA AMIRAH BINTI HALIM",
+       "MAGALETCHUMI A/P VEERAPPEN",
+       "NUR ZURAINIE BINTI MOHD FAUZI",
+       "FATIN NUR SYASYA BINTI ABDUL KARIM"
+      ]
+     ],
+     [
+      "Jurulatih",
+      [
+       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
+      ]
+     ],
+     [
+      "Pengurus",
+      [
+       "NUR IZZATI BINTI MOHD KHALIL"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Kelab & Persatuan",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR ZURAINIE BINTI MOHD FAUZI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Kelab Doktor Muda",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "AINA AMIRAH BINTI HALIM"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "CHIN YAN NING",
+       "NUR IZZANY BINTI MOHD",
+       "NUR IZZATI BINTI SAMSUDIN",
+       "ABDUL HAADI BIN M ROSLAN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Kelab Kitar Semula",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "MUHAMMAD AMMAR BIN MUSTAFFA"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "MAGALETCHUMI A/P VEERAPPEN",
+       "NUR IZZATI BINTI MOHD KHALIL",
+       "UMMI SYAZA NABILAH BINTI MOHAMAD SUHAIMI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Kelab Muzik",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "PAMELA KHOO BEE LAY"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "MUHAMMAD YASIN BIN ABDUL AZIZ",
+       "NG SHI HUI",
+       "NUR HAZIERAH BINTI AZMI",
+       "VINEETA A/P SINGARAVELOO"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Kelab TVPSS/Buku",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR SYAFIQAH BINTI NIZAMDIN"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NORLIZAM BIN IDROSE",
+       "PUNITHA A/P MUNUSAMY"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Kokurikulum 1",
+    "ahli": [
+     [
+      "Penolong Setiausaha",
+      [
+       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Kokurikulum 2",
+    "ahli": [
+     [
+      "Penolong Setiausaha",
+      [
+       "SITI MAISARAH BINTI SAIPUDIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Merentas Desa",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "AFFIQ NAQIUDDIN BIN ALIAS"
+      ]
+     ],
+     [
+      "Jurulatih",
+      [
+       "MUHAMMAD YASIN BIN ABDUL AZIZ"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Olahraga",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "PUNITHA A/P MUNUSAMY"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "MUHAMMAD YASIN BIN ABDUL AZIZ",
+       "NG SHI HUI",
+       "NORLIZAM BIN IDROSE",
+       "NUR SYAFIQAH BINTI NIZAMDIN",
+       "SHARWINTHIRAN A/L THAVARAJAH"
+      ]
+     ],
+     [
+      "Jurulatih",
+      [
+       "AFFIQ NAQIUDDIN BIN ALIAS"
+      ]
+     ],
+     [
+      "Pengurus",
+      [
+       "PUNITHA A/P MUNUSAMY"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Pandu Puteri Tunas",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NG SHI HUI"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "SITI NURRUZANNA BINTI MOHD MANSOR",
+       "NUR IZZANY BINTI MOHD",
+       "NUR SYAFIQAH BINTI NIZAMDIN",
+       "NUR ZURAINIE BINTI MOHD FAUZI",
+       "PAMELA KHOO BEE LAY",
+       "PUNITHA A/P MUNUSAMY",
+       "RENUKHA A/P NALLASAMY",
+       "FATIN NUR SYASYA BINTI ABDUL KARIM"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Pasukan Sekolah",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "MOHAMAD SOLEHULHAFIZ BIN MOHD SUHAIMI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Pengakap",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "ABDUL HAADI BIN M ROSLAN"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "MAGALETCHUMI A/P VEERAPPEN",
+       "MUHAMMAD IHSAN BIN SHAIK ALI",
+       "MUHAMMAD YASIN BIN ABDUL AZIZ",
+       "NUR ZUHAIRA BINTI MOHAMED SALIB",
+       "SHARWINTHIRAN A/L THAVARAJAH",
+       "VINEETA A/P SINGARAVELOO",
+       "WAN AHMAD BIN WAN IBRAHIM"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Persatuan Agama Islam",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "SITI AISHAH BINTI SULAIMAN"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "AFIEYFAH BINTI MOHD ALIM",
+       "NUR HIDAYAH BINTI ABDUL JALIL",
+       "RADHIAH BINTI ZAINON",
+       "NURFATIN AFIQAH BINTI HAMZAH"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Persatuan Bahasa",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "SITI NURRUZANNA BINTI MOHD MANSOR"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR ELYIA BINTI MOHD ZIN",
+       "RENUKHA A/P NALLASAMY",
+       "FATIN NUR SYASYA BINTI ABDUL KARIM",
+       "SHARWINTHIRAN A/L THAVARAJAH",
+       "THANALETCHIMI A/P R. RAMA"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Puteri Islam",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "NUR HIDAYAH BINTI ABDUL JALIL"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "AFIEYFAH BINTI MOHD ALIM",
+       "AINA AMIRAH BINTI HALIM",
+       "NURFATIN AFIQAH BINTI HAMZAH",
+       "NUR IZZATI BINTI SAMSUDIN",
+       "RADHIAH BINTI ZAINON",
+       "UMMI SYAZA NABILAH BINTI MOHAMAD SUHAIMI",
+       "SITI AISHAH BINTI SULAIMAN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Ragbi",
+    "ahli": [
+     [
+      "Jurulatih",
+      [
+       "WAN AHMAD BIN WAN IBRAHIM"
+      ]
+     ],
+     [
+      "Pengurus",
+      [
+       "SITI MAISARAH BINTI SAIPUDIN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Rumah Biru",
+    "ahli": [
+     [
+      "Ketua",
+      [
+       "VINEETA A/P SINGARAVELOO"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR ELYIA BINTI MOHD ZIN",
+       "NUR HIDAYAH BINTI ABDUL JALIL",
+       "NUR IZZATI BINTI MOHD KHALIL",
+       "NUR SYAFIQAH BINTI NIZAMDIN",
+       "FATIN NUR SYASYA BINTI ABDUL KARIM",
+       "WAN AHMAD BIN WAN IBRAHIM"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Rumah Hijau",
+    "ahli": [
+     [
+      "Ketua",
+      [
+       "NUR HAZIERAH BINTI AZMI"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "MAGALETCHUMI A/P VEERAPPEN",
+       "MUHAMMAD IHSAN BIN SHAIK ALI",
+       "NG SHI HUI",
+       "NURFATIN AFIQAH BINTI HAMZAH",
+       "NUR IZZANY BINTI MOHD",
+       "NUR ZURAINIE BINTI MOHD FAUZI",
+       "PAMELA KHOO BEE LAY",
+       "UMMI SYAZA NABILAH BINTI MOHAMAD SUHAIMI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Rumah Kuning",
+    "ahli": [
+     [
+      "Ketua",
+      [
+       "CHIN YAN NING"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "AFIEYFAH BINTI MOHD ALIM",
+       "AINA AMIRAH BINTI HALIM",
+       "ABDUL HAADI BIN M ROSLAN",
+       "MUHAMMAD YASIN BIN ABDUL AZIZ",
+       "PUNITHA A/P MUNUSAMY",
+       "RADHIAH BINTI ZAINON"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Rumah Merah",
+    "ahli": [
+     [
+      "Ketua",
+      [
+       "NUR IZZATI BINTI SAMSUDIN"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "MUHAMMAD AMMAR BIN MUSTAFFA",
+       "NORLIZAM BIN IDROSE",
+       "NUR ZUHAIRA BINTI MOHAMED SALIB",
+       "RENUKHA A/P NALLASAMY",
+       "MUHAMMAD NABIL ALI BIN MOHD FAKHREY",
+       "SITI AISHAH BINTI SULAIMAN"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Rumah Sukan Prasekolah",
+    "ahli": [
+     [
+      "Ahli",
+      [
+       "SITI NURRUZANNA BINTI MOHD MANSOR",
+       "SHARWINTHIRAN A/L THAVARAJAH"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "STEM & Robotik",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "WAN AHMAD BIN WAN IBRAHIM"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NUR ZUHAIRA BINTI MOHAMED SALIB",
+       "MUHAMMAD NABIL ALI BIN MOHD FAKHREY",
+       "MUHAMMAD IHSAN BIN SHAIK ALI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Sepak Takraw",
+    "ahli": [
+     [
+      "Jurulatih",
+      [
+       "MUHAMMAD NABIL ALI BIN MOHD FAKHREY"
+      ]
+     ],
+     [
+      "Pengurus",
+      [
+       "MUHAMMAD AMMAR BIN MUSTAFFA"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Sukan",
+    "ahli": [
+     [
+      "Setiausaha",
+      [
+       "AFFIQ NAQIUDDIN BIN ALIAS"
+      ]
+     ],
+     [
+      "Penolong Setiausaha",
+      [
+       "MOHAMAD SOLEHULHAFIZ BIN MOHD SUHAIMI"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Tunas Kadet Remaja",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "CHIN YAN NING"
+      ]
+     ],
+     [
+      "Ahli",
+      [
+       "NORLIZAM BIN IDROSE",
+       "NUR ELYIA BINTI MOHD ZIN",
+       "NUR HAZIERAH BINTI AZMI",
+       "NUR IZZATI BINTI MOHD KHALIL",
+       "MUHAMMAD NABIL ALI BIN MOHD FAKHREY",
+       "MUHAMMAD AMMAR BIN MUSTAFFA"
+      ]
+     ]
+    ]
+   },
+   {
+    "nama": "Unit Beruniform",
+    "ahli": [
+     [
+      "Penyelaras",
+      [
+       "SITI MAISARAH BINTI SAIPUDIN"
+      ]
+     ]
+    ]
+   }
+  ]
+ }
+};
+// Staf sokongan (bukan guru) yang masih bertugas - tidak ditanda merah.
+AJK.staf = [
+ ["MUHAMAD IKHWAN FARHAN BIN MOHD SHUKRI", "Kerani"],
+ ["FARRAH AZREEN BT SAAD", "Pembantu Prasekolah"],
+ ["NUR AZLINA BT CHEK MAMSOR", "Pembantu Prasekolah"]
+];
