@@ -288,7 +288,7 @@ export function sediakanKoyak(node,aktif,buka){
   async function koyakkan(gerakan){
     const id=versi, geo=gerakan?.geo||ukuran(node);
     const {w,h,kePek,keSkrin}=geo;
-    if(pegun()){cahaya.henti();bunyi("koyak");return;}
+    if(pegun()){cahaya.henti();bunyi("koyak");return null;}
     const laluan=gerakan?gerakan.laluan.map(kePek):
       [{x:0,y:h*.16},{x:w*.36,y:h*.23},{x:w*.72,y:h*.21},{x:w,y:h*.3}];
     const {retak,satu,dua,normal}=keratan(laluan,w,h);
@@ -302,11 +302,18 @@ export function sediakanKoyak(node,aktif,buka){
     const p=retak[Math.floor(retak.length/2)];
     sinar.style.left=(50+(p.x-w/2)/sinar.parentElement.offsetWidth*100)+"%";
     sinar.style.top=(p.y/h*100)+"%";
+    // Cebisan terbesar ialah badan pek: ia kekal supaya dek kad kelihatan di dalamnya.
+    const luas=g=>Math.abs(g.reduce((t,p,i)=>{const q=g[(i+1)%g.length];return t+p.x*q.y-q.x*p.y;},0));
+    const badan=luas(dua)>luas(satu)?1:0;
     const pecah=cebisan.map((el,i)=>{
       const poligon=i?dua:satu,s=i?-1:1;
       el.style.clipPath="polygon(evenodd,"+poligon.map(t=>t.x/w*100+"% "+t.y/h*100+"%").join(",")+")";
       kerajang(el,retak,w,h);
       const dx=normal.x*s,dy=normal.y*s;
+      if(i===badan)return gerak(el,[
+        {transform:"translate3d(0,0,0)"},
+        {transform:"translate3d("+dx*7+"px,"+dy*7+"px,0) rotate("+dx*-1.5+"deg)"}
+      ],420,{fill:"forwards"});
       const putar=(i?-1:1)*(12+Math.abs(dx)*9);
       return gerak(el,[
         {transform:"translate3d(0,0,0)"},
@@ -321,6 +328,7 @@ export function sediakanKoyak(node,aktif,buka){
       {opacity:0,transform:"translate(-50%,-50%) scale(2.9)"}
     ],720)]);
     if(id===versi)cahaya.henti();
+    return cebisan[badan];
   }
   return {reset,koyakkan};
 }

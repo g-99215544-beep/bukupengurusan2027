@@ -113,7 +113,8 @@ dialog .nota{font-size:13px;line-height:1.48;color:var(--lembut)}
 #pesan{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;
   color:#101431;font-weight:500;background:#fff7db;border-radius:16px;box-shadow:0 5px 22px #0006;
   text-align:center;font-size:15px;z-index:50;padding:13px 20px}
-#tabur{position:absolute;inset:0;z-index:3;pointer-events:none}
-.kad-tabur{position:absolute;inset:0;border-radius:5%/3.5%;overflow:hidden;box-shadow:0 6px 18px #0008}
+#tabur{position:fixed;inset:0;z-index:40;pointer-events:none}
+.kad-tabur{position:absolute;border-radius:5%/3.5%;overflow:hidden;box-shadow:0 6px 18px #0008}
 .kad-tabur canvas{width:100%;height:100%;display:block}
-.dek:has(#tabur:not(:empty))::before,.dek:has(#tabur:not(:empty))::after{display:none}
+body:has(#tabur:not(:empty)) .dek::before,body:has(#tabur:not(:empty)) .dek::after{display:none}
+.kad-tabur.dalam-pek{left:10%;width:80%;top:21%;aspect-ratio:70/100;box-shadow:0 2px 6px #0007}

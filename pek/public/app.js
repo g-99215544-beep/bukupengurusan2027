@@ -149,7 +149,7 @@ const pembalut=sediakanKoyak(koyak,bolehKoyak,buka);
 
 function sedia(){
   sibuk=false;giliran=0;terbuka=false;
-  hentiKesan();hentiSinar();pembalut.reset();
+  hentiKesan();hentiSinar();pembalut.reset();buangDalamPek();
   const paparan=new Map(pek.kad.map((k,i)=>[k,muka[i]]));
   pek.kad=kocok(pek.kad);
   muka=pek.kad.map(k=>paparan.get(k));
@@ -165,45 +165,71 @@ async function buka(gerakan){
   sibuk=true;
   sediaBunyi();
   koyak.disabled=$("buka").disabled=true;
-  await pembalut.koyakkan(gerakan);
-  if(s!==sesi)return;
-  skrin("dedah","kedudukan");
-  await tabur();
+  await tabur(pembalut.koyakkan(gerakan));
   if(s!==sesi||$("dedah").hidden)return;
-  await tunjukKad(0);
+  // Kad atas dek diganti dengan kad sebenar pada bingkai yang sama, tanpa lompatan.
+  const t=tunjukKad(0);
+  requestAnimationFrame(()=>$("tabur").replaceChildren());
+  await t;
 }
 
-// Semua kad keluar dari pek dalam keadaan tertutup (supaya jumlahnya kelihatan),
-// kemudian berkumpul semula menjadi satu dek untuk didedahkan satu persatu.
-async function tabur(){
+// Selepas pek dikoyak: dek kad tertutup kelihatan di dalam pek, berkembang menjadi
+// kipas (supaya jumlah kad kelihatan), kemudian berkumpul semula menjadi dek.
+// Kad berada dalam lapisan tetap supaya pertukaran skrin tidak memutuskan gerakan.
+const kotak=el=>{const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,w:r.width};};
+const peta=(dari,ke)=>`translate(${dari.x-ke.x}px,${dari.y-ke.y}px) scale(${dari.w/ke.w})`;
+function letak(el,k){
+  Object.assign(el.style,{left:k.x-k.w/2+"px",top:k.y-k.w/.7/2+"px",width:k.w+"px",height:k.w/.7+"px"});
+}
+const buangDalamPek=()=>koyak.querySelectorAll(".kad-tabur").forEach(e=>e.remove());
+async function tabur(koyakan){
   const s=sesi,n=muka.length,wadah=$("tabur"),kad=[];
-  kunciKad(true);
-  $("kad-semasa").replaceChildren();$("kad-bawah").hidden=true;
-  isi("kedudukan",n+" kad tugasan");
-  isi("pengumuman","Cikgu menerima "+n+" kad tugasan.");
+  // Dek tersembunyi di dalam pek, di belakang pembalut.
   for(let j=0;j<n;j++){
     const el=document.createElement("span"),c=belakang.cloneNode(false);
     c.getContext("2d").drawImage(belakang,0,0);
-    el.className="kad-tabur";el.append(c);wadah.append(el);kad.push(el);
+    el.className="kad-tabur dalam-pek";el.append(c);koyak.prepend(el);kad.push(el);
   }
-  const lebar=Math.min(innerWidth*.3,260),langkah=Math.min(9,80/Math.max(n-1,1));
+  const lapis=j=>`translate(0,${-(n-1-j)*.6}px)`;
+  const keluarPek=j=>`translateY(-44%) ${lapis(j)}`;
+  const badan=await koyakan;
+  if(s!==sesi)return buangDalamPek();
+  // Dek naik keluar dari pek yang terkoyak.
+  await Promise.all(kad.map((el,j)=>gerak(el,[{transform:lapis(j)},{transform:keluarPek(j)}],
+    620,{fill:"forwards",easing:"cubic-bezier(.25,.9,.3,1.12)"})));
+  await tunggu(380);
+  if(s!==sesi)return buangDalamPek();
+  // Pindahkan dek ke lapisan tetap tanpa perubahan visual, lalu badan pek gugur.
+  const dalam=kotak(kad.at(-1));
+  for(const [j,el] of kad.entries()){
+    el.getAnimations().forEach(a=>a.cancel());
+    el.classList.remove("dalam-pek");letak(el,dalam);el.style.transform=lapis(j);wadah.append(el);
+  }
+  if(badan)await gerak(badan,[{opacity:1},{transform:"translateY(18%)",opacity:0}],260,{fill:"forwards"});
+  if(s!==sesi)return wadah.replaceChildren();
+  kunciKad(true);
+  $("kad-semasa").replaceChildren();$("kad-bawah").hidden=true;
+  skrin("dedah","kedudukan");
+  isi("kedudukan",n+" kad tugasan");
+  isi("pengumuman","Cikgu menerima "+n+" kad tugasan.");
+  arahanKad("Menyusun kad","tukar","");
+  // Pindahkan asas kad ke kedudukan dek tanpa perubahan visual.
+  const dek=kotak($("dek")),asal=kad.map((el,j)=>peta(dalam,dek)+" "+lapis(j));
+  kad.forEach((el,j)=>{letak(el,dek);el.style.transform=asal[j];});
+  const luas=Math.min(innerWidth*.3,260),langkah=Math.min(9,80/Math.max(n-1,1));
   const kipas=kad.map((el,j)=>{
     const t=n>1?j/(n-1)*2-1:0;
-    return `translate(${t*lebar}px,${t*t*9-4}%) rotate(${t*langkah*(n-1)/2}deg) scale(.6)`;
+    return `translate(${t*luas}px,${t*t*9-4}%) rotate(${t*langkah*(n-1)/2}deg) scale(.6)`;
   });
-  // Keluar dari pek satu demi satu, mengembang menjadi kipas.
-  await Promise.all(kad.map((el,j)=>gerak(el,[
-    {transform:"translateY(55%) scale(.45)",opacity:0},
-    {transform:kipas[j],opacity:1}
-  ],520,{delay:j*45,fill:"both"})));
+  await Promise.all(kad.map((el,j)=>gerak(el,[{transform:asal[j]},{transform:kipas[j]}],
+    620,{delay:j*22,fill:"forwards",easing:"cubic-bezier(.3,.8,.25,1)"})));
   await tunggu(900);
   if(s!==sesi)return wadah.replaceChildren();
-  // Berkumpul semula menjadi dek di tengah.
+  // Masuk semula menjadi dek; kad atas betul-betul di tempat kad semasa.
   await Promise.all(kad.map((el,j)=>gerak(el,[
     {transform:kipas[j]},
-    {transform:`rotate(${(j%3-1)*1.2}deg)`}
-  ],460,{delay:(n-1-j)*30,fill:"both"})));
-  wadah.replaceChildren();
+    {transform:j===n-1?"none":`rotate(${(j%3-1)*1.2}deg)`}
+  ],520,{delay:(n-1-j)*22,fill:"forwards",easing:"cubic-bezier(.55,0,.25,1)"})));
 }
 klik("koyak",()=>buka());klik("buka",()=>buka());
 
@@ -481,7 +507,7 @@ function kosongkan(){
   for(const c of [...muka,belakang]) if(c)c.width=c.height=0;
   kosongkanImej();
   sibuk=false;pek=null;muka=[];belakang=null;giliran=pilihan=0;
-  hentiKesan();hentiSinar();pembalut.reset();
+  hentiKesan();hentiSinar();pembalut.reset();buangDalamPek();
   for (const d of document.querySelectorAll("dialog[open]"))d.close();
   for(const id of ["nama-koleksi","stat","tapis","album","pemilik","asal-ajk","kad-besar","kad-semasa","kad-bawah","tabur","kedudukan","pengumuman"])$(id).replaceChildren();
   $("butiran").setAttribute("aria-label","Butiran kad");
