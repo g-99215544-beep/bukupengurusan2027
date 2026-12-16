@@ -34,6 +34,17 @@
   .dlg { padding:18px 16px calc(18px + env(safe-area-inset-bottom)); overflow:auto; max-height:85vh; position:relative; }
   .dlg h4 { margin:16px 0 4px; font-size:14px; color:var(--hijau); }
   .tutup { position:absolute; top:10px; right:10px; border:0; background:var(--hijau2); color:var(--hijau); width:36px; height:36px; border-radius:50%; font-size:16px; cursor:pointer; }
+  .ikon-cari { margin-left:auto; border:0; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.15); color:#fff; cursor:pointer; display:grid; place-items:center; }
+  .ikon-cari:focus-visible { outline:2px solid #fff; }
+  dialog.atas { margin:0 auto auto; border-radius:0 0 18px 18px; max-height:92vh; }
+  dialog.atas .dlg { max-height:92vh; padding-top:12px; }
+  @media (min-width:600px) { dialog.atas { margin:5vh auto auto; border-radius:18px; } }
+  .baris-cari { display:flex; gap:8px; align-items:center; position:sticky; top:-12px; background:#fff; padding:4px 0 8px; z-index:1; }
+  .baris-cari input { margin:0; flex:1; }
+  .baris-cari .tutup { position:static; flex:none; }
+  #hasilCari h4 { margin:14px 0 6px; font-size:13px; color:var(--hijau); text-transform:uppercase; letter-spacing:.04em; }
+  #hasilCari .hasil { padding:8px 0; border-bottom:1px solid var(--garis); font-size:14px; }
+  .kilat { animation:kilat 1.6s; } @keyframes kilat { 0%,40% { background:#fff4d6; } }
   .merah { background:#fdecea !important; color:#8a1f11 !important; }
   mark { background:#ffe58a; border-radius:3px; }
   .lagu { white-space:pre-line; font-style:italic; font-size:14px; text-align:center; }
@@ -85,6 +96,9 @@
 <header>
   <img src="assets/logo-sksa.png" alt="" width="40" height="40">
   <div><small>Buku Pengurusan 2027</small><h1>SK Sri Aman</h1></div>
+  <button type="button" id="bukaCari" class="ikon-cari" aria-label="Cari">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+  </button>
 </header>
 
 <main>
@@ -123,6 +137,7 @@
 
   <section id="takwim" hidden>
     <h2>Perancangan Takwim 2027</h2>
+    <input type="search" id="cariTakwim" placeholder="Cari tarikh (15 disember, 15/12) atau aktiviti" aria-label="Cari takwim">
     <div id="senaraiTakwim" class="muted">Memuatkan…</div>
   </section>
 
@@ -144,6 +159,14 @@
   <button data-tab="takwim"><span class="ikon">📅</span>Takwim</button>
   <button data-tab="rujukan"><span class="ikon">📘</span>Rujukan</button>
 </nav>
+
+<dialog id="dlgCari" class="atas" aria-label="Carian">
+  <div class="dlg">
+    <div class="baris-cari"><input type="search" id="cariSemua" placeholder="Cari apa sahaja: 15 disember, sufian, disiplin…" aria-label="Carian menyeluruh" autofocus>
+      <button type="button" class="tutup" aria-label="Tutup">✕</button></div>
+    <div id="hasilCari"><div class="muted">Taip tarikh, nama guru, tugas, JK atau aktiviti.</div></div>
+  </div>
+</dialog>
 
 <dialog id="dlgProfil" aria-label="Profil guru">
   <div class="dlg"><button type="button" class="tutup" aria-label="Tutup">✕</button><div id="isiProfilGuru"></div></div>
@@ -181,15 +204,22 @@ const muat = id => fetch(csvUrl(id)).then(r => { if (!r.ok) throw new Error(r.st
 const ralat = (el, id) => el.innerHTML = `<div class="ralat">Gagal memuatkan data. Semak sambungan internet, atau pastikan Google Sheet dikongsi "Anyone with the link".<br><a class="pautan" href="${editUrl(id)}" target="_blank" rel="noopener">Buka Google Sheet ↗</a></div>`;
 
 // ---------- Navigasi tab ----------
+// Alamat: #tab atau #ajk/<nama JK>. Kedudukan skrol disimpan dalam history supaya butang Back kembali ke tempat asal.
+history.scrollRestoration = "manual";
 function tunjuk() {
-  const tab = (location.hash || "#utama").slice(1);
+  const [tab, ...jk] = (location.hash || "#utama").slice(1).split("/");
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== tab);
   document.querySelectorAll("nav button").forEach(b => b.dataset.tab === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  window.scrollTo(0, 0);
+  if (tab === "ajk") { fokusJk = SEMUA_JK.find(j => j.nama === decodeURIComponent(jk.join("/"))) || null; paparAjk(); }
+  window.scrollTo(0, history.state?.y || 0);
 }
+let simpanSkrol;
+addEventListener("scroll", () => { clearTimeout(simpanSkrol); simpanSkrol = setTimeout(() => history.replaceState({ y: scrollY }, ""), 150); });
+// Simpan sebelum sebarang tekanan menukar halaman (fasa capture = sebelum hash bertukar).
+document.addEventListener("click", () => { clearTimeout(simpanSkrol); history.replaceState({ y: scrollY }, ""); }, true);
+addEventListener("hashchange", () => clearTimeout(simpanSkrol));
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => location.hash = b.dataset.tab);
 addEventListener("hashchange", tunjuk);
-tunjuk();
 
 // ---------- Guru & bidang tugas ----------
 // shortcut: padan nama guru ikut 2 perkataan pertama (tanpa BIN/BINTI/A/L/A/P); naik taraf ke ID guru jika ada nama berulang.
@@ -263,18 +293,53 @@ function paparGuru() {
 document.getElementById("cari").addEventListener("input", paparGuru);
 
 // ---------- Takwim ----------
+const NAMA_BULAN = ["JANUARI","FEBRUARI","MAC","APRIL","MEI","JUN","JULAI","OGOS","SEPTEMBER","OKTOBER","NOVEMBER","DISEMBER"];
+let TAKWIM = []; // { id, d, m, y, bulan, hari, acara: [[bidang, teks]] }
 muat(SHEET.takwim).then(rows => {
-  let kepala = [], html = "";
+  let kepala = [], bulan = "", m = -1, y = 0;
   for (const r of rows) {
     if (!r.some(Boolean)) continue;
     if (r[0] === "Tarikh") { kepala = r; continue; }
-    if (r[0] && r.slice(1).every(x => !x)) { html += `<div class="bulan">${esc(r[0])}</div>`; continue; }
-    const acara = kepala.map((k, i) => i > 1 && r[i] ? `<li><span class="chip">${esc(k)}</span> ${esc(r[i])}</li>` : "").join("");
-    html += `<div class="kad hari"><div class="tarikh">${esc(r[0])}<small>${esc(r[1] || "")}</small></div>
-      <ul>${acara || `<li class="muted">—</li>`}</ul></div>`;
+    if (r[0] && r.slice(1).every(x => !x)) { // baris tajuk bulan, cth "DISEMBER 2026"
+      bulan = r[0]; const b = bulan.toUpperCase().match(/([A-Z]+)\s+(\d{4})/);
+      [m, y] = b ? [NAMA_BULAN.indexOf(b[1]), +b[2]] : [-1, 0];
+      continue;
+    }
+    const d = parseInt(r[0]);
+    TAKWIM.push({ id: `hari-${y}-${m + 1}-${d}`, d, m, y, bulan, hari: r[1] || "",
+      acara: kepala.map((k, i) => i > 1 && r[i] ? [k, r[i]] : null).filter(Boolean) });
   }
-  document.getElementById("senaraiTakwim").innerHTML = html || `<div class="muted">Tiada data takwim lagi.</div>`;
+  paparTakwim();
 }).catch(() => ralat(document.getElementById("senaraiTakwim"), SHEET.takwim));
+
+// "15 disember", "15 dis 2026", "15/12", "15-12-2026" -> { d, m, y }
+const BLN3 = NAMA_BULAN.map(b => b.slice(0, 3));
+function tarikhDariTeks(q) {
+  q = q.toUpperCase().trim();
+  let t = q.match(/^(\d{1,2})\s*([A-Z]{3})[A-Z]*\.?(?:\s+(\d{4}))?$/);
+  if (t && BLN3.includes(t[2])) return { d: +t[1], m: BLN3.indexOf(t[2]), y: t[3] ? +t[3] : null };
+  t = q.match(/^(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?$/);
+  if (t && +t[2] >= 1 && +t[2] <= 12) return { d: +t[1], m: +t[2] - 1, y: t[3] ? (t[3].length === 2 ? 2000 + +t[3] : +t[3]) : null };
+  return null;
+}
+const samaTarikh = (h, t) => h.d === t.d && h.m === t.m && (t.y === null || h.y === t.y);
+const labelTarikhPenuh = t => `${t.d} ${NAMA_BULAN[t.m][0] + NAMA_BULAN[t.m].slice(1).toLowerCase()}${t.y ? " " + t.y : ""}`;
+const padanTakwim = (h, q) => [h.bulan, h.hari, ...h.acara.flat()].join(" ").toUpperCase().includes(q);
+const kadHari = (h, tanda = "") => `<div class="kad hari" id="${h.id}"><div class="tarikh">${esc(h.d)}<small>${esc(h.hari)}</small></div>
+  <ul>${h.acara.map(([k, v]) => `<li><span class="chip">${esc(k)}</span> ${tanda ? esc(v).replace(new RegExp(tanda.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), x => `<mark>${x}</mark>`) : esc(v)}</li>`).join("") || `<li class="muted">—</li>`}</ul></div>`;
+
+function paparTakwim() {
+  const q = document.getElementById("cariTakwim").value.trim(), t = q && tarikhDariTeks(q);
+  const senarai = !q ? TAKWIM : t ? TAKWIM.filter(h => samaTarikh(h, t)) : TAKWIM.filter(h => padanTakwim(h, q.toUpperCase()));
+  let html = "", bulan = null;
+  for (const h of senarai) {
+    if (h.bulan !== bulan) { bulan = h.bulan; html += `<div class="bulan">${esc(bulan)}</div>`; }
+    html += kadHari(h, t ? "" : q);
+  }
+  document.getElementById("senaraiTakwim").innerHTML = html ||
+    `<div class="kad muted">${t ? `Tiada aktiviti dirancang pada <b>${labelTarikhPenuh(t)}</b>. Tarikh ini masih kosong.` : q ? "Tiada padanan." : "Tiada data takwim lagi."}</div>`;
+}
+document.getElementById("cariTakwim").addEventListener("input", paparTakwim);
 
 // ---------- Jadual guru bertugas (dari bertugas.js) ----------
 const BULAN = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
@@ -359,7 +424,7 @@ function paparAjk() {
 
   if (fokusJk) { // paparan carta satu JK (dibuka dari tugas atau profil guru)
     const j = fokusJk;
-    document.getElementById("isiAjk").innerHTML = `<button type="button" class="tugas" id="semuaJk">← Semua JK</button>
+    document.getElementById("isiAjk").innerHTML = `<button type="button" class="tugas" id="semuaJk">← Kembali</button>
       <div class="kad" style="margin-top:10px"><div class="muted">${BIDANG[j.bidang]}</div><h3>${esc(j.nama)}</h3><div class="carta" style="margin-top:10px">
       ${j.ahli.map(([p, ns], i) => (i ? '<div class="garis"></div>' : "") +
         `<div class="tahap ${ns.length > 1 ? "dua" : ""}">${ns.map(n => kotak(p, n, i === 0 ? "gb" : "")).join("")}</div>`).join("")}
@@ -370,13 +435,15 @@ function paparAjk() {
     `<div class="kemaskini">⚠ Data jawatankuasa 2026. Nama <span class="chip merah">merah</span> tiada dalam senarai guru 2027 dan perlu diganti.</div>` +
     (bahagian || `<div class="muted">Tiada padanan.</div>`);
 }
-let fokusJk = null;
-document.getElementById("cariAjk").addEventListener("input", () => { fokusJk = null; paparAjk(); });
-function bukaJk(nama) {
-  fokusJk = SEMUA_JK.find(j => j.nama === nama) || null;
-  document.getElementById("cariAjk").value = "";
-  if (location.hash === "#ajk") tunjuk(); else location.hash = "ajk";
+let fokusJk = null, bolehKembali = false;
+document.getElementById("cariAjk").addEventListener("input", () => {
+  if (fokusJk) { fokusJk = null; history.replaceState(null, "", "#ajk"); }
   paparAjk();
+});
+function bukaJk(nama) {
+  bolehKembali = true; // dibuka dari dalam app, jadi "Kembali" = history.back()
+  document.getElementById("cariAjk").value = "";
+  location.hash = "ajk/" + encodeURIComponent(nama); // hashchange -> tunjuk() papar carta JK
 }
 
 // ---------- Profil guru (dialog bila nama ditekan) ----------
@@ -406,16 +473,92 @@ function bukaProfil(nama) {
   d.querySelector(".dlg").scrollTop = 0;
 }
 
+// ---------- Carian menyeluruh (butang 🔍 di header) ----------
+function bukaCari() {
+  const d = document.getElementById("dlgCari"), i = document.getElementById("cariSemua");
+  d.showModal(); i.focus(); i.select();
+}
+function cariSemua() {
+  const q = document.getElementById("cariSemua").value.trim(), Q = q.toUpperCase();
+  const el = document.getElementById("hasilCari");
+  if (q.length < 2) return el.innerHTML = `<div class="muted">Taip tarikh, nama guru, tugas, JK atau aktiviti.</div>`;
+  const out = [];
+  const bhg = (tajuk, items) => items.length && out.push(`<h4>${tajuk} (${items.length})</h4>` +
+    items.slice(0, 30).map(x => `<div class="hasil">${x}</div>`).join("") + (items.length > 30 ? `<div class="muted">+${items.length - 30} lagi</div>` : ""));
+  const pautHari = h => `<button type="button" class="tugas" data-hari="${h.id}">${h.d} ${esc(h.bulan)}${h.hari ? ` (${esc(h.hari)})` : ""}</button>`;
+  const t = tarikhDariTeks(q);
+
+  if (t) {
+    const hari = TAKWIM.filter(h => samaTarikh(h, t));
+    out.push(`<h4>Takwim ${labelTarikhPenuh(t)}</h4>` + (hari.length ? hari.map(h => `<div class="hasil">${pautHari(h)}<ul class="senarai">${
+      h.acara.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join("") || "<li>Tiada aktiviti.</li>"}</ul></div>`).join("")
+      : `<div class="hasil muted">Tiada aktiviti dirancang pada tarikh ini.</div>`));
+    if (t.y === null || t.y === 2027) { // jadual bertugas hanya untuk 2027
+      const dt = new Date(Date.UTC(2027, t.m, t.d)), w = minggu.find(m => dt >= m.dari && dt <= m.hingga);
+      out.push(`<h4>Guru Bertugas</h4><div class="hasil">${w ? `Minggu ${w.no} · <b>Kumpulan ${w.k + 1}</b> (Ketua: ${namaBtn(BERTUGAS.kumpulan[w.k][0])})`
+        : `<span class="muted">Bukan hari persekolahan 2027 (hujung minggu/cuti).</span>`}</div>`);
+    }
+  } else {
+    bhg("Takwim", TAKWIM.filter(h => padanTakwim(h, Q)).map(h => `${pautHari(h)}<ul class="senarai">${
+      h.acara.filter(a => a.join(" ").toUpperCase().includes(Q)).map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join("")}</ul>`));
+  }
+
+  // Guru & staf: padan nama, kelas atau tugas
+  const orang = new Map();
+  guru.forEach(g => orang.set(k3(g.nama), { nama: g.nama, cari: [g.kelas && "Guru Kelas " + g.kelas, g.penolong && "Penolong " + g.penolong, ...g.tugas.flatMap(([, v]) => v.split("/"))] }));
+  [...AJK.pentadbir.map(([j, n]) => [n, j]), ...AJK.staf].forEach(([n, j]) => n && !orang.has(k3(n)) && orang.set(k3(n), { nama: n, cari: [j] }));
+  bhg("Guru & Staf", [...orang.values()].map(o => {
+    const kena = o.cari.filter(Boolean).map(s => s.trim()).filter(s => s.toUpperCase().includes(Q));
+    return o.nama.includes(Q) || kena.length ? namaBtn(o.nama) + (kena.length ? ` — ${kena.map(s => tugasHtml(s)).join(" / ")}` : "") : null;
+  }).filter(Boolean));
+
+  bhg("Jawatankuasa", SEMUA_JK.map(j => {
+    const ahli = j.ahli.flatMap(([p, ns]) => ns.filter(n => n.includes(Q)).map(n => `${esc(p)}: ${namaBtn(n)}`));
+    return j.nama.toUpperCase().includes(Q) || ahli.length ? `<button type="button" class="tugas" data-jk="${esc(j.nama)}">${esc(j.nama)}</button>${ahli.length ? " — " + ahli.join(", ") : ""}` : null;
+  }).filter(Boolean));
+
+  bhg("Guru Bertugas", BERTUGAS.kumpulan.flatMap((a, i) => a.filter(n => n.includes(Q)).map(n =>
+    `${namaBtn(n)} — <b>Kumpulan ${i + 1}</b>${a[0] === n ? " (Ketua)" : ""}`)));
+
+  // Rujukan & profil: cari terus dalam teks yang sudah dipapar
+  bhg("Rujukan & Profil", [...document.querySelectorAll("#senaraiRujukan details, #isiProfil details")].map((d, i) =>
+    d.textContent.toUpperCase().includes(Q) ? `<button type="button" class="tugas" data-buka="${i}">${esc(d.querySelector("summary").textContent)}</button>` : null).filter(Boolean));
+
+  el.innerHTML = out.join("") || `<div class="muted">Tiada padanan untuk "${esc(q)}".</div>`;
+}
+document.getElementById("cariSemua").addEventListener("input", cariSemua);
+
+const pergiKe = (tab, el) => { // tukar tab, kemudian skrol & kilatkan elemen
+  if (location.hash !== "#" + tab) location.hash = tab;
+  setTimeout(() => { if (!el) return; el.scrollIntoView({ block: "center" }); el.classList.remove("kilat"); void el.offsetWidth; el.classList.add("kilat"); }, 80);
+};
+function keHari(id) {
+  document.getElementById("cariTakwim").value = ""; paparTakwim();
+  pergiKe("takwim", document.getElementById(id));
+}
+function keBahagian(i) {
+  const d = document.querySelectorAll("#senaraiRujukan details, #isiProfil details")[i];
+  d.open = true; pergiKe(d.closest("section").id, d);
+}
+
+const tutupSemua = () => document.querySelectorAll("dialog[open]").forEach(x => x.close());
 document.addEventListener("click", e => {
-  const d = document.getElementById("dlgProfil");
   const n = e.target.closest(".nama");
   if (n) return bukaProfil(n.dataset.nama);
   const t = e.target.closest("[data-jk]");
-  if (t) { if (d.open) d.close(); return bukaJk(t.dataset.jk); }
-  if (e.target.id === "semuaJk") { fokusJk = null; return paparAjk(); }
-  if (e.target.closest(".tutup") || e.target === d) d.close(); // butang ✕ atau tekan luar kotak
+  if (t) { tutupSemua(); return bukaJk(t.dataset.jk); }
+  const h = e.target.closest("[data-hari]");
+  if (h) { tutupSemua(); return keHari(h.dataset.hari); }
+  const b = e.target.closest("[data-buka]");
+  if (b) { tutupSemua(); return keBahagian(+b.dataset.buka); }
+  if (e.target.closest("#bukaCari")) return bukaCari();
+  if (e.target.id === "semuaJk") return bolehKembali ? history.back() : (location.hash = "ajk");
+  const x = e.target.closest(".tutup");
+  if (x) return x.closest("dialog").close();
+  if (e.target.tagName === "DIALOG") e.target.close(); // tekan di luar kotak
 });
 paparAjk();
+tunjuk();
 
 // ---------- Profil sekolah (dari profil.js) ----------
 {
