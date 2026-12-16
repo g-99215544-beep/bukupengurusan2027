@@ -9,9 +9,12 @@ from pathlib import Path
 
 import pdfplumber
 from nama import kunci
-from tugasan import ROOT
+from tugasan import PENTADBIR, ROOT
 
 PDF_ASAL = Path.home() / "Downloads" / "Telegram Desktop" / "senarai nama guru akp SKSA (no. ic).pdf"
+
+
+POTRET = {v[2] for v in PENTADBIR.values()}
 
 
 def pilih_babak(pek):
@@ -28,7 +31,11 @@ def pilih_babak(pek):
         else:
             raise ValueError("Semak avatar guru baharu dalam rekod sekolah.")
         for rekod in senarai:
-            rekod["gambar"] = f"seni/babak/{versi}-{rekod.pop('seni'):02}.webp"
+            no = rekod.pop("seni")
+            # Kad pentadbir (GB, PKP, PK HEM, PK Koko) memakai potret kartun pemegangnya sendiri.
+            khas = f"seni/babak/k-{no:02}.webp"
+            potret = rekod["tajuk"] in POTRET and (ROOT / "pek/public" / khas).exists()
+            rekod["gambar"] = khas if potret else f"seni/babak/{versi}-{no:02}.webp"
     return pek
 
 

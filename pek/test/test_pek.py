@@ -165,7 +165,10 @@ class SenaraiSekolah(unittest.TestCase):
             self.assertTrue(kad)
             self.assertEqual(len(kad),len({k["gambar"] for k in kad}))
             # Susunan paparan dikocok secara berasingan untuk setiap pembukaan.
-            versi={k["gambar"].split("/")[-1][0] for k in kad}
+            # Potret kartun pentadbir (k-) dikecualikan daripada versi l/p/r.
+            versi={k["gambar"].split("/")[-1][0] for k in kad}-{"k"}
+            potret=[k["tajuk"] for k in kad if "/k-" in k["gambar"]]
+            self.assertTrue(set(potret)<={"Guru Besar","PK Pentadbiran","PK Hal Ehwal Murid","PK Kokurikulum"})
             self.assertEqual(len(versi),1)
             ilustrasi.update(versi)
             for k in kad:
@@ -173,7 +176,7 @@ class SenaraiSekolah(unittest.TestCase):
                 self.assertEqual(k["tahap"]==6, k["tajuk"]=="Guru Besar")
                 self.assertTrue(k["tajuk"] and k["ringkasan"])
                 self.assertNotIn("Tugasan dalam bidang",k["ringkasan"])
-                self.assertRegex(k["gambar"],r"^seni/babak/[lpr]-\d{2,3}\.webp$")
+                self.assertRegex(k["gambar"],r"^seni/babak/[lprk]-\d{2,3}\.webp$")
                 self.assertTrue((AWAM/k["gambar"]).is_file(), k["gambar"])
                 if k["tahap"]==5 and k["bidang"]!="Kepimpinan":
                     legenda.add(k["tajuk"])
