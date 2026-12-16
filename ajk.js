@@ -2300,5 +2300,13 @@ window.AJK={
 window.AJK.staf = [
  ["MUHAMAD IKHWAN FARHAN BIN MOHD SHUKRI", "Kerani"],
  ["FARRAH AZREEN BT SAAD", "Pembantu Prasekolah"],
- ["NUR AZLINA BT CHEK MAMSOR", "Pembantu Prasekolah"]
+ ["NUR AZLINA BT CHEK MAMSOR", "Pembantu Prasekolah"],
+ // Senarai Guru & AKP daripada PK1 (16/12/2026)
+ ["HIDAYAH BINTI AZRA'IN", "PKA"],
+ ["NURUL SYAZWANI BINTI ISMAIL", "PPM (PPKI)"],
+ ["NAGARAJAN A/L KUMARASAMY", "Pekerja Am (Swasta)"],
+ ["NANTHA KUMAR", "Pekerja Am (Swasta)"],
+ ["ROSLAN BIN HAMID KALANJIYAM", "Pekerja Am (Swasta)"],
+ ["THANAPAKIAM A/P ANIMUTHU", "Pekerja Am (Swasta)"],
+ ["SUNDARI A/P ARUMUGAM", "Pekerja Am (Swasta)"]
 ];
