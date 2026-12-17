@@ -1475,7 +1475,7 @@ window.AJK={
      ]
     ],
     [
-     "Laman Minda Sihat",
+     "Laman Minda Sihat / Duta Sahsiah",
      [
       "NG SHI HUI"
      ]
