@@ -95,7 +95,7 @@ class Carta(unittest.TestCase):
             "b":[kad("Penolong Setiausaha Kokurikulum 2",2),kad("Naib Setiausaha Peperiksaan",2,"Kurikulum")],
             "c":[kad("Ketua Kelab Bahasa",3),kad("Ketua Panitia Sains",4,"Kurikulum"),kad("Naib Setiausaha Lain",2,"Kurikulum")]})
         self.assertEqual([k["tahap"] for k in pek["b"]],[4,4])
-        self.assertEqual([k["tahap"] for k in pek["c"]],[4,4,2])
+        self.assertEqual([k["tahap"] for k in pek["c"]],[4,5,2])
 
 
 class Kod(unittest.TestCase):
@@ -200,7 +200,9 @@ class SenaraiSekolah(unittest.TestCase):
                                   ("Jurulatih Catur", 4)})
                 self.assertIn(("Penyelaras SK@S", 5), [(k["tajuk"], k["tahap"]) for k in kad])
         self.assertEqual(legenda,{r[2] for r in LEGENDA.values()}
-                         | {"Setiausaha PBS/PBD"})
+                         | {"Setiausaha PBS/PBD"}
+                         | {t for t in legenda if t.startswith("Ketua Panitia ")})
+        self.assertGreaterEqual(sum(t.startswith("Ketua Panitia ") for t in legenda),12)
         self.assertEqual(dict(ilustrasi),{"p":20, "r":8, "l":14})
 
     def test_tiga_versi(self):

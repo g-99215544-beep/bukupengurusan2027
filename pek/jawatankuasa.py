@@ -405,7 +405,14 @@ def kunci_su(tajuk):
 
 
 def laras_tahap(pek):
-    """Naib/Penolong SU satu tahap di bawah SU unitnya; ketua unit kokurikulum Epic."""
+    """KP Legendary, SU panitia Rare; Naib/Penolong SU satu tahap di bawah SU; ketua unit koko Epic."""
+    # Ketua Panitia memikul banyak kerja: Legendary. SU panitia kekal Rare.
+    for kad in pek.values():
+        for k in kad:
+            if k["tajuk"].startswith("Ketua Panitia "):
+                k["tahap"] = 5
+            elif k["tajuk"].startswith("Setiausaha Panitia "):
+                k["tahap"] = 3
     su = {}
     for kad in pek.values():
         for k in kad:
