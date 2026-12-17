@@ -391,4 +391,30 @@ def gabung_ajk(pek, carta):
                          tahap=tahap, ringkasan=huraian)
             pek[n].append(rekod)
         rekod["ajk"] = {"jk": jk, "jawatan": per, "bidang": bidang}
-    return buang_tindih(pek)
+    return laras_tahap(buang_tindih(pek))
+
+
+PEMBANTU_SU = re.compile(r"^(?:Naib Setiausaha|Penolong Setiausaha|Penolong SU) ")
+KETUA_SU = re.compile(r"^(?:Setiausaha|SU) ")
+SAMA_SU = {"peperiksaan": "pentaksiran"}
+
+
+def kunci_su(tajuk):
+    # Nombor siri (Penolong Setiausaha Kokurikulum 1) bukan sebahagian unit.
+    return frozenset(SAMA_SU.get(w, w) for w in unit(tajuk) if not w.isdigit())
+
+
+def laras_tahap(pek):
+    """Naib/Penolong SU satu tahap di bawah SU unitnya; ketua unit kokurikulum Epic."""
+    su = {}
+    for kad in pek.values():
+        for k in kad:
+            if KETUA_SU.match(k["tajuk"]):
+                su[kunci_su(k["tajuk"])] = max(su.get(kunci_su(k["tajuk"]), 0), k["tahap"])
+    for kad in pek.values():
+        for k in kad:
+            if PEMBANTU_SU.match(k["tajuk"]) and kunci_su(k["tajuk"]) in su:
+                k["tahap"] = max(1, su[kunci_su(k["tajuk"])] - 1)
+            elif k["bidang"] == "Kokurikulum" and re.match(r"^(?:Ketua |Penyelaras Unit )", k["tajuk"]):
+                k["tahap"] = 4
+    return pek

@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from padanan import PDF_ASAL, Padanan, baca_guru, kunci, pilih_babak
 from pelayan import AWAM, Had, pelayan
 from tugasan import LEGENDA, ROOT, muat_pek, pecah_teks, peranan
-from jawatankuasa import PASUKAN, baca_carta, gabung_ajk, lantikan, peranan_jk, unit, SEPADAN
+from jawatankuasa import PASUKAN, baca_carta, gabung_ajk, lantikan, peranan_jk, unit, SEPADAN, laras_tahap
 
 SUMBER = Path(os.environ.get("SKSA_PDF", PDF_ASAL))
 
@@ -87,6 +87,15 @@ class Carta(unittest.TestCase):
                          [("Pengurus Catur",3), ("Jurulatih Catur",4)])
         with self.assertRaises(ValueError):
             gabung_ajk({"GURU LAIN":[]}, carta)
+
+
+    def test_pembantu_su_dan_ketua_unit(self):
+        kad=lambda t,h,b="Kokurikulum":dict(tajuk=t,tahap=h,bidang=b)
+        pek=laras_tahap({"a":[kad("Setiausaha Kokurikulum",5),kad("Setiausaha Pentaksiran",5,"Kurikulum")],
+            "b":[kad("Penolong Setiausaha Kokurikulum 2",2),kad("Naib Setiausaha Peperiksaan",2,"Kurikulum")],
+            "c":[kad("Ketua Kelab Bahasa",3),kad("Ketua Panitia Sains",4,"Kurikulum"),kad("Naib Setiausaha Lain",2,"Kurikulum")]})
+        self.assertEqual([k["tahap"] for k in pek["b"]],[4,4])
+        self.assertEqual([k["tahap"] for k in pek["c"]],[4,4,2])
 
 
 class Kod(unittest.TestCase):
