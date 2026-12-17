@@ -144,8 +144,8 @@ def peranan(lajur, teks):
     if lajur in ("GURU KELAS", "PENOLONG GURU KELAS"):
         kelas = k.title() if k != "PPKI" else k
         if lajur == "GURU KELAS":
-            return 3, 1, f"Guru Kelas {kelas}", "Urus rekod, kehadiran dan kebajikan murid serta hubungan dengan ibu bapa."
-        return 2, 2, f"Penolong Guru Kelas {kelas}", "Bantu guru kelas mengurus kehadiran, rekod dan kebajikan murid."
+            return 4, 1, f"Guru Kelas {kelas}", "Urus rekod, kehadiran dan kebajikan murid serta hubungan dengan ibu bapa."
+        return 3, 2, f"Penolong Guru Kelas {kelas}", "Bantu guru kelas mengurus kehadiran, rekod dan kebajikan murid."
     k = re.sub(r"^(?:SETIAUSAHA|S/U|S\.U\.)\s+", "SU ", k)
     if k.startswith("JURULATIH "):
         jenis = re.sub(r"^JURULATIH (?:PASUKAN )?(?:JK )?", "", k)
