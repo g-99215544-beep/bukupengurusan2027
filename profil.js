@@ -18,8 +18,8 @@ window.PROFIL = {
     ["Bilangan Guru", "42 orang (termasuk GB & 3 PK)"],
     ["Anggota Kumpulan Pelaksana (AKP)", "5 orang"],
     ["Pekerja Swasta", "5 orang"],
-    ["Enrolmen Murid", "400 (Arus Perdana), 50 (Prasekolah)", true],
-    ["Bilangan Kelas", "16 (Arus Perdana), 2 (Prasekolah)", true],
+    ["Enrolmen Murid", "517 orang: 466 Arus Perdana (236 L, 230 P), 5 PPKI, 46 Prasekolah (data 16.12.2026)"],
+    ["Bilangan Kelas", "21 kelas: 18 Arus Perdana, 1 PPKI, 2 Prasekolah"],
   ],
   visi: "Meningkatkan prestasi dalam semua bidang secara berterusan",
   misi: [
