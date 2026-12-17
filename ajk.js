@@ -1278,264 +1278,335 @@ window.AJK={
     ]
    }
   ],
-  "hem": [
-   {
-    "nama": "JK HEM",
-    "ahli": [
+  "hem": // HEM: dikemas kini dari fail Cg Sharimah (17.12.2026)
+  [
+  {
+   "nama": "JK Induk HEM",
+   "ahli": [
+    [
+     "Pengerusi",
      [
-      "Pengerusi",
-      [
-       "MAHATHIR BIN MD SAHAK"
-      ]
-     ],
+      "MAHATHIR BIN MD SAHAK"
+     ]
+    ],
+    [
+     "Timbalan Pengerusi",
      [
-      "Timbalan Pengerusi",
-      [
-       "SHARIMAH BINTI MD ZIN"
-      ]
-     ],
+      "SHARIMAH BINTI MD ZIN"
+     ]
+    ],
+    [
+     "Naib Pengerusi",
      [
-      "Penolong Kanan",
-      [
-       "SHARIMAH BINTI MD ZIN"
-      ]
-     ],
+      "MUHAIZAM BIN MD MOKHTAR",
+      "SANGARA NANDA A/L KARRUPPIAH"
+     ]
+    ],
+    [
+     "Setiausaha",
      [
-      "Setiausaha",
-      [
-       "NUR ELYIA BINTI MOHD ZIN"
-      ]
+      "NUR ELYIA BINTI MOHD ZIN"
+     ]
+    ],
+    [
+     "Pengurusan Kelas",
+     [
+      "NUR ELYIA BINTI MOHD ZIN"
+     ]
+    ],
+    [
+     "Amalan Guru Penyayang",
+     [
+      "NUR ZUHAIRA BINTI MOHAMED SALIB"
+     ]
+    ],
+    [
+     "Bantuan & Kebajikan",
+     [
+      "NUR HIDAYAH BINTI ABDUL JALIL"
+     ]
+    ],
+    [
+     "Kantin",
+     [
+      "UMMI SYAZA NABILAH BINTI MOHAMAD SUHAIMI"
+     ]
+    ],
+    [
+     "SPBT",
+     [
+      "NORLIZAM BIN IDROSE"
+     ]
+    ],
+    [
+     "EMK",
+     [
+      "NOOR AINIE BINTI ABD MAJID"
+     ]
+    ],
+    [
+     "RMT / PS1M",
+     [
+      "NURFATIN AFIQAH BINTI HAMZAH"
+     ]
+    ],
+    [
+     "PPDa",
+     [
+      "NUR IZZATI BINTI SAMSUDIN"
+     ]
+    ],
+    [
+     "BUDIMAS",
+     [
+      "NUR IZZANY BINTI MOHD"
+     ]
+    ],
+    [
+     "Ketua Disiplin & Pengawas",
+     [
+      "NUR HAZIERAH BINTI AZMI"
+     ]
+    ],
+    [
+     "Penolong Ketua Disiplin",
+     [
+      "WAN AHMAD BIN WAN IBRAHIM"
+     ]
+    ],
+    [
+     "Kelab Pencegahan Jenayah",
+     [
+      "SITI AISHAH BINTI SULAIMAN"
+     ]
+    ],
+    [
+     "Penyelaras 3K (Kebersihan & Keceriaan)",
+     [
+      "MUHAMMAD AMMAR BIN MUSTAFFA"
+     ]
+    ],
+    [
+     "Keselamatan",
+     [
+      "MUHAMMAD NABIL ALI BIN MOHD FAKHREY"
+     ]
+    ],
+    [
+     "Kesihatan",
+     [
+      "RADHIAH BINTI ZAINON"
+     ]
+    ],
+    [
+     "Bimbingan & Kaunseling",
+     [
+      "NUR IZZATI BINTI MOHD KHALIL"
      ]
     ]
-   },
-   {
-    "nama": "JK 3K/Bencana",
-    "ahli": [
+   ]
+  },
+  {
+   "nama": "JK Disiplin Murid",
+   "ahli": [
+    [
+     "Ketua (Disiplin & Pengawas)",
      [
-      "Penyelaras",
-      [
-       "MUHAMMAD AMMAR BIN MUSTAFFA"
-      ]
-     ],
+      "NUR HAZIERAH BINTI AZMI"
+     ]
+    ],
+    [
+     "Naib Ketua",
      [
-      "Ahli",
-      [
-       "MOHAMAD SOLEHULHAFIZ BIN MOHD SUHAIMI",
-       "NUR ZURAINIE BINTI MOHD FAUZI",
-       "MUHAMMAD NABIL ALI BIN MOHD FAKHREY",
-       "SITI MAISARAH BINTI SAIPUDIN"
-      ]
+      "WAN AHMAD BIN WAN IBRAHIM"
+     ]
+    ],
+    [
+     "Ketua KPJ",
+     [
+      "SITI AISHAH BINTI SULAIMAN"
+     ]
+    ],
+    [
+     "Guru Penyiasat",
+     [
+      "AFIEYFAH BINTI MOHD ALIM"
+     ]
+    ],
+    [
+     "Ahli",
+     [
+      "MAGALETCHUMI A/P VEERAPPEN",
+      "AFFIQ NAQIUDDIN BIN ALIAS",
+      "MOHAMAD SOLEHULHAFIZ BIN MOHD SUHAIMI",
+      "RENUKHA A/P NALLASAMY",
+      "CHIN YAN NING",
+      "THANALETCHIMI A/P R. RAMA",
+      "SITI MAISARAH BINTI SAIPUDIN"
      ]
     ]
-   },
-   {
-    "nama": "JK Bantuan & Kebajikan",
-    "ahli": [
+   ]
+  },
+  {
+   "nama": "JK Bimbingan & Kaunseling",
+   "ahli": [
+    [
+     "Penyelaras",
      [
-      "Penyelaras",
-      [
-       "NUR HIDAYAH BINTI ABDUL JALIL"
-      ]
-     ],
+      "NUR IZZATI BINTI MOHD KHALIL"
+     ]
+    ],
+    [
+     "Murid Cicir",
      [
-      "Ahli",
-      [
-       "AINA AMIRAH BINTI HALIM",
-       "NG SHI HUI"
-      ]
+      "NUR ZURAINIE BINTI MOHD FAUZI"
+     ]
+    ],
+    [
+     "Amalan Guru Penyayang",
+     [
+      "NUR ZUHAIRA BINTI MOHAMED SALIB"
+     ]
+    ],
+    [
+     "Mentor Mentee",
+     [
+      "MUHAMMAD IHSAN BIN SHAIK ALI"
+     ]
+    ],
+    [
+     "Laman Minda Sihat",
+     [
+      "NG SHI HUI"
+     ]
+    ],
+    [
+     "PPDa",
+     [
+      "NUR IZZATI BINTI SAMSUDIN"
      ]
     ]
-   },
-   {
-    "nama": "JK Bantuan & Kebajikan (BUDIMAS)",
-    "ahli": [
+   ]
+  },
+  {
+   "nama": "JK Bantuan & Kebajikan / PIBKS",
+   "ahli": [
+    [
+     "Penyelaras",
      [
-      "Ahli",
-      [
-       "NUR IZZANY BINTI MOHD"
-      ]
+      "NUR HIDAYAH BINTI ABDUL JALIL"
+     ]
+    ],
+    [
+     "RMT / PS1M",
+     [
+      "NURFATIN AFIQAH BINTI HAMZAH"
+     ]
+    ],
+    [
+     "EMK",
+     [
+      "NOOR AINIE BINTI ABD MAJID"
+     ]
+    ],
+    [
+     "BUDIMAS",
+     [
+      "NUR IZZANY BINTI MOHD"
+     ]
+    ],
+    [
+     "PIBKS",
+     [
+      "FATIN NUR SYASYA BINTI ABDUL KARIM"
+     ]
+    ],
+    [
+     "Ahli",
+     [
+      "VINEETA A/P SINGARAVELOO",
+      "PAMELA KHOO BEE LAY"
      ]
     ]
-   },
-   {
-    "nama": "JK Bantuan & Kebajikan (RMT)",
-    "ahli": [
+   ]
+  },
+  {
+   "nama": "JK Kantin",
+   "ahli": [
+    [
+     "Penyelaras",
      [
-      "Ahli",
-      [
-       "NURFATIN AFIQAH BINTI HAMZAH"
-      ]
+      "UMMI SYAZA NABILAH BINTI MOHAMAD SUHAIMI"
+     ]
+    ],
+    [
+     "Ahli",
+     [
+      "AINA AMIRAH BINTI HALIM",
+      "PUNITHA A/P MUNUSAMY"
      ]
     ]
-   },
-   {
-    "nama": "JK Bimbingan & Kaunseling",
-    "ahli": [
+   ]
+  },
+  {
+   "nama": "JK SPBT",
+   "ahli": [
+    [
+     "Penyelaras",
      [
-      "Penyelaras",
-      [
-       "NUR IZZATI BINTI MOHD KHALIL"
-      ]
+      "NORLIZAM BIN IDROSE"
+     ]
+    ],
+    [
+     "Ahli (bersama semua guru kelas)",
+     [
+      "ABDUL HAADI BIN M ROSLAN",
+      "NUR SYAFIQAH BINTI NIZAMDIN"
      ]
     ]
-   },
-   {
-    "nama": "JK Disiplin",
-    "ahli": [
+   ]
+  },
+  {
+   "nama": "JK 3K",
+   "ahli": [
+    [
+     "Penyelaras (Kebersihan & Keceriaan)",
      [
-      "Penyelaras",
-      [
-       "AFIEYFAH BINTI MOHD ALIM"
-      ]
-     ],
+      "MUHAMMAD AMMAR BIN MUSTAFFA"
+     ]
+    ],
+    [
+     "Keselamatan",
      [
-      "Ahli",
-      [
-       "AFFIQ NAQIUDDIN BIN ALIAS",
-       "CHIN YAN NING",
-       "MAGALETCHUMI A/P VEERAPPEN",
-       "NUR ZUHAIRA BINTI MOHAMED SALIB",
-       "PUNITHA A/P MUNUSAMY"
-      ]
+      "MUHAMMAD NABIL ALI BIN MOHD FAKHREY"
+     ]
+    ],
+    [
+     "Kesihatan",
+     [
+      "RADHIAH BINTI ZAINON"
+     ]
+    ],
+    [
+     "Skuad Denggi",
+     [
+      "MUHAMMAD YASIN BIN ABDUL AZIZ"
      ]
     ]
-   },
-   {
-    "nama": "JK KPJ",
-    "ahli": [
+   ]
+  },
+  {
+   "nama": "JK MOEIS",
+   "ahli": [
+    [
+     "Penyelaras",
      [
-      "Penyelaras",
-      [
-       "MUHAMMAD YASIN BIN ABDUL AZIZ"
-      ]
-     ],
-     [
-      "Ahli",
-      [
-       "MUHAMMAD IHSAN BIN SHAIK ALI",
-       "PAMELA KHOO BEE LAY"
-      ]
+      "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
      ]
     ]
-   },
-   {
-    "nama": "JK Kantin",
-    "ahli": [
-     [
-      "Penyelaras",
-      [
-       "SITI AISHAH BINTI SULAIMAN"
-      ]
-     ],
-     [
-      "Ahli",
-      [
-       "RENUKHA A/P NALLASAMY",
-       "FATIN NUR SYASYA BINTI ABDUL KARIM"
-      ]
-     ]
-    ]
-   },
-   {
-    "nama": "JK MOEIS",
-    "ahli": [
-     [
-      "Penyelaras",
-      [
-       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
-      ]
-     ]
-    ]
-   },
-   {
-    "nama": "JK Murid Cicir",
-    "ahli": [
-     [
-      "Penyelaras",
-      [
-       "NOOR AINIE BT ABD MAJID"
-      ]
-     ],
-     [
-      "Ahli",
-      [
-       "NUR IZZATI BINTI MOHD KHALIL"
-      ]
-     ]
-    ]
-   },
-   {
-    "nama": "JK PIBKS",
-    "ahli": [
-     [
-      "Penyelaras",
-      [
-       "WAN AHMAD BIN WAN IBRAHIM"
-      ]
-     ],
-     [
-      "Ahli",
-      [
-       "VINEETA A/P SINGARAVELOO"
-      ]
-     ]
-    ]
-   },
-   {
-    "nama": "JK PPDa",
-    "ahli": [
-     [
-      "Penyelaras",
-      [
-       "NUR IZZATI BINTI SAMSUDIN"
-      ]
-     ],
-     [
-      "Ahli",
-      [
-       "THANALETCHIMI A/P R. RAMA"
-      ]
-     ]
-    ]
-   },
-   {
-    "nama": "JK Pengawas & Disiplin",
-    "ahli": [
-     [
-      "Penyelaras",
-      [
-       "AFIEYFAH BINTI MOHD ALIM"
-      ]
-     ],
-     [
-      "Ahli",
-      [
-       "NUR HAZIERAH BINTI AZMI",
-       "ABDUL HAADI BIN M ROSLAN"
-      ]
-     ]
-    ]
-   },
-   {
-    "nama": "JK SPBT",
-    "ahli": [
-     [
-      "Penyelaras",
-      [
-       "NORLIZAM BIN IDROSE"
-      ]
-     ],
-     [
-      "Ahli",
-      [
-       "NUR SYAFIQAH BINTI NIZAMDIN",
-       "UMMI SYAZA NABILAH BINTI MOHAMAD SUHAIMI",
-       "ABDUL HAADI BIN M ROSLAN"
-      ]
-     ]
-    ]
-   }
-  ],
+   ]
+  }
+ ],
   "kokurikulum": [
    {
     "nama": "JK Kokurikulum",
@@ -2309,4 +2380,33 @@ window.AJK.staf = [
  ["ROSLAN BIN HAMID KALANJIYAM", "Pekerja Am (Swasta)"],
  ["THANAPAKIAM A/P ANIMUTHU", "Pekerja Am (Swasta)"],
  ["SUNDARI A/P ARUMUGAM", "Pekerja Am (Swasta)"]
+];
+
+// Takwim HEM 2027 (fail Cg Sharimah, 17.12.2026): [tarikh, acara]. Digabung ke takwim sheet; tarikh Dis 2026 sudah ada dalam sheet.
+window.TAKWIM_HEM = [
+ ["4/1/2027", "Program Jom ke Sekolah"],
+ ["15/1/2027", "Agihan BAP 2027"],
+ ["18/1/2027", "Peluncuran Mentor-Mentee"],
+ ["1/2/2027", "Watikah Pelantikan Pemimpin Cilik"],
+ ["1/3/2027", "Peluncuran Program TASKAL"],
+ ["1/4/2027", "Mesyuarat Induk HEM Bil. 2"],
+ ["5/4/2027", "Peluncuran iSAFE"],
+ ["10/4/2027", "Kem Kepimpinan Pemimpin Cilik"],
+ ["13/5/2027", "Latihan Kebakaran"],
+ ["14/5/2027", "Gotong-royong"],
+ ["15/6/2027", "Program Pemakanan Sihat"],
+ ["21/6/2027", "Rawatan / Suntikan Tahun 1 & Tahun 6 (21–23 Jun)"],
+ ["8/7/2027", "Mesyuarat Induk HEM Bil. 3"],
+ ["4/8/2027", "Ceramah & Pameran PPDa"],
+ ["27/8/2027", "Gotong-royong"],
+ ["14/9/2027", "Ceramah Cakna Remaja"],
+ ["21/9/2027", "Ceramah Anti Buli & Gangguan Seksual"],
+ ["13/10/2027", "Mesyuarat Induk HEM Bil. 4"],
+ ["19/10/2027", "Latihan Kebakaran"],
+ ["22/10/2027", "Sambutan Hari Kanak-Kanak"],
+ ["5/11/2027", "Selangkah ke Sekolah Menengah"],
+ ["9/11/2027", "Kutipan & Agihan Buku Teks (9–16 Nov)"],
+ ["10/11/2027", "Lawatan Kehadiran Penuh"],
+ ["1/12/2027", "Gotong-royong"],
+ ["2/12/2027", "Naik Kelas 2028"],
 ];

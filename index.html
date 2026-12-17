@@ -262,9 +262,9 @@ const SEMUA_JK = Object.entries(AJK.jk).flatMap(([b, js]) => js.map(j => ({ ...j
 const PANITIA = { SN:"SAINS", PJPK:"PJK", BM:"B MELAYU", BI:"B INGGERIS", MT:"MATEMATIK", SEJ:"SEJARAH", PAI:"P ISLAM",
   PSV:"PSV", RBT:"RBT", BA:"B ARAB", BC:"B CINA", PM:"P MORAL", MZ:"MUZIK" };
 // Teks tugas dalam sheet -> nama JK dalam ajk.js (bila ejaan/singkatan berbeza).
-const ALIAS = { "B&K":"BIMBINGAN & KAUNSELING", "JPAK":"JKPAK ASET", "DISIPLIN & PENGAWAS":"PENGAWAS & DISIPLIN", "HIP & RI":"HIP",
-  "MPDCA":"PDCA ICU", "JQAF":"J QAF", "BANTUAN":"BANTUAN & KEBAJIKAN", "BANTUAN BUDIMAS":"BANTUAN & KEBAJIKAN BUDIMAS",
-  "BANTUAN RMT":"BANTUAN & KEBAJIKAN RMT", "B BERUNIFORM":"UNIT BERUNIFORM", "KELAB":"KELAB & PERSATUAN", "PERSATUAN":"KELAB & PERSATUAN",
+const ALIAS = { "B&K":"BIMBINGAN & KAUNSELING", "JPAK":"JKPAK ASET", "DISIPLIN & PENGAWAS":"DISIPLIN MURID", "KPJ":"DISIPLIN MURID", "HIP & RI":"HIP",
+  "MPDCA":"PDCA ICU", "JQAF":"J QAF", "BANTUAN":"BANTUAN & KEBAJIKAN PIBKS", "BANTUAN BUDIMAS":"BANTUAN & KEBAJIKAN PIBKS",
+  "BANTUAN RMT":"BANTUAN & KEBAJIKAN PIBKS", "PPDa":"BIMBINGAN & KAUNSELING", "PPDA":"BIMBINGAN & KAUNSELING", "CICIR":"BIMBINGAN & KAUNSELING", "B BERUNIFORM":"UNIT BERUNIFORM", "KELAB":"KELAB & PERSATUAN", "PERSATUAN":"KELAB & PERSATUAN",
   "KELAB BAHASA":"PERSATUAN BAHASA", "PEMBANGUNAN & PENYELENGARAAN":"PEMBANGUNAN & PENYELENGGARAAN", "TUNAS PUTERI":"PANDU PUTERI TUNAS",
   "RAKET":"BADMINTON", "PENOLONG ASET":"PENOLONG ASSET PELUPUSAN", "JW":"JADUAL WAKTU", "PENTAKSIRAN":"PBS PBD",
   "MERSYUARAT GURU":"MESYUARAT GURU", "DATA":"JPMS DATA" };
@@ -345,6 +345,17 @@ muat(SHEET.takwim).then(rows => {
     TAKWIM.push({ id: `hari-${y}-${m + 1}-${d}`, d, m, y, bulan, hari: r[1] || "",
       acara: kepala.map((k, i) => i > 1 && r[i] ? [k, r[i]] : null).filter(Boolean) });
   }
+  // Takwim HEM 2027 dari ajk.js: tambah hari yang belum ada dalam sheet
+  const HARI3 = ["Ahd", "Isn", "Sel", "Rab", "Kha", "Jum", "Sab"];
+  for (const [tarikh, teks] of window.TAKWIM_HEM || []) {
+    const [d, bl, y] = tarikh.split("/").map(Number), m = bl - 1;
+    let h = TAKWIM.find(x => x.d === d && x.m === m && x.y === y);
+    if (!h) TAKWIM.push(h = { id: `hari-${y}-${bl}-${d}`, d, m, y, bulan: `${NAMA_BULAN[m]} ${y}`, hari: HARI3[new Date(y, m, d).getDay()], acara: [] });
+    const hem = h.acara.find(a => /hal ehwal/i.test(a[0]));
+    if (!hem) h.acara.push(["Hal Ehwal Murid", teks]);
+    else if (!hem[1].includes(teks)) hem[1] += " / " + teks;
+  }
+  TAKWIM.sort((a, b) => a.y - b.y || a.m - b.m || a.d - b.d);
   paparTakwim();
 }).catch(() => ralat(document.getElementById("senaraiTakwim"), SHEET.takwim));
 
