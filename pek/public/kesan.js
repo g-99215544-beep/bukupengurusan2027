@@ -89,7 +89,8 @@ let riak=0;
 export function hentiKesan() {
   cancelAnimationFrame(riak);
   const el = document.querySelector("#kesan");
-  el.getContext("2d").clearRect(0,0,el.width,el.height);
+  const c=el.getContext("2d");
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,el.width,el.height);
 }
 export function letup(node, warna, bil=70, dariAtas=false) {
   hentiKesan();
@@ -105,9 +106,10 @@ export function letup(node, warna, bil=70, dariAtas=false) {
       awal:Math.random()*.15, masa:.7+Math.random()*(banyak?1.25:.72), arah:Math.random()*10-5,
       warna:[warna,"#fff4cb",warna,"#ffcb55","#ffffff"][i%5]};
   });
-  let mula=performance.now();
+  let mula=performance.now();const sk=c.getTransform().a;
   function bingkai(now) {
-    const t=(now-mula)/1000;c.clearRect(0,0,w,h);
+    const t=(now-mula)/1000;
+    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);c.setTransform(sk,0,0,sk,0,0);
     for(const [i,p] of serpihan.entries()) {
       const a=t-p.awal;
       if(a<0||a>p.masa) continue;

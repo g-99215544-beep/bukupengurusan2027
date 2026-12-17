@@ -13,8 +13,8 @@ export function hentiSinar(){
     for(const a of el.getAnimations())if(!a.animationName)a.cancel();
   }
   for(const id of ["kesan","pancar"]){
-    const c=lapisan(id);
-    c.getContext("2d").clearRect(0,0,c.width,c.height);
+    const c=lapisan(id).getContext("2d");
+    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);
   }
 }
 
@@ -91,10 +91,15 @@ function tabur(node,t,n){
   const sinar=Array.from({length:[0,0,8,16,30,49,72][n]},(_,i)=>({
     sudut:i*2.399964,panjang:jejari*(1.13+Math.random()*(agung?1.66:1.1)),lebar:.008+Math.random()*.038
   }));
-  const mula=performance.now();
+  const mula=performance.now(),skala=lat.getTransform().a;
   function pancar(now){
     const u=Math.max(0,(now-mula)*.001),f=u/tempoh;
-    for(const c of [lat,depan])c.clearRect(0,0,innerWidth,innerHeight);
+    // Set semula transform setiap bingkai: konteks GPU yang dipulihkan (PC) kembali ke identiti,
+    // lalu clearRect hanya memadam sebahagian kiri atas dan sinaran lama tertinggal.
+    for(const c of [lat,depan]){
+      c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);
+      c.setTransform(skala,0,0,skala,0,0);
+    }
     if(u>tempoh)return;
     if(n>1){
       lat.save();lat.translate(px,py);lat.globalCompositeOperation="lighter";
