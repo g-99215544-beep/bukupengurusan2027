@@ -20,6 +20,7 @@ BIDANG = {
 # 1 Common, 2 Uncommon, 3 Rare, 4 Epic, 5 Legendary, 6 Mythic (Guru Besar sahaja).
 # Format setiap rekod ialah (tahap, nombor ilustrasi, tajuk, ringkasan).
 LEGENDA = {
+    "SU SUKAN": (5, 13, "Setiausaha Sukan", "Rancang kejohanan dan urus penyertaan pasukan sekolah dalam pertandingan."),
     "SU KOKURIKULUM": (5, 12, "Setiausaha Kokurikulum",
         "Selaraskan takwim, penyertaan dan laporan aktiviti kokurikulum sekolah."),
     "SU HEM": (5, 11, "Setiausaha HEM",
@@ -44,7 +45,6 @@ ALIAS = {
 
 PERANAN = {
     **LEGENDA,
-    "SU SUKAN": (4, 13, "Setiausaha Sukan", "Rancang kejohanan dan urus penyertaan pasukan sekolah dalam pertandingan."),
     "SU JKPS": (4, 92, "Setiausaha JKPS", "Sediakan agenda dan minit mesyuarat JKPS serta pantau tindakan susulan."),
     "SU MESYUARAT GURU": (4, 49, "Setiausaha Mesyuarat Guru", "Sediakan agenda, rekod keputusan dan edarkan minit kepada guru."),
     "PENOLONG SU SUKAN": (2, 14, "Penolong SU Sukan", "Bantu setiausaha sukan mengurus jadual acara, peserta dan keputusan."),
