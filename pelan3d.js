@@ -1,0 +1,231 @@
+// Pelan Sekolah 3D SK Sri Aman: model boleh pusing, zum dan tekan bilik.
+// Kedudukan diambil dari Pelan Kecemasan 2026 (piksel pelan -> unit 3D). EDIT data BLOK/LAIN di bawah untuk ubah bilik.
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const S = 0.1, CX = 460, CY = 350;            // skala & pusat pelan (piksel)
+const X = px => (px - CX) * S, Z = py => (py - CY) * S;
+const H = 3.3, DALAM = 7, KORIDOR = 2.4;       // tinggi aras, dalam bilik, lebar koridor (unit ~ meter)
+
+// Setiap blok: aras dari bawah (Aras 1) ke atas. Bilik: [nama, x0, x1] dalam piksel pelan.
+const BLOK = [
+  { nama: "Blok A", y: 174, bumbung: "#2f6fb7", aras: [
+    [["Bilik Muzik",35,105],["Studio",140,190],["Stor Sukan",190,228],["Bilik Guru",228,396],["TL",440,480],["TP",480,510],["Stor Sukan",510,560]],
+    [["Bilik j-QAF",35,105],["1 Bestari",140,228],["1 Cemerlang",228,313],["1 Gemilang",313,396],["Stor",440,480],["Tandas",480,590]],
+    [["Kelas Pemulihan",35,105],["2 Bestari",140,228],["2 Cemerlang",228,313],["2 Gemilang",313,396],["Bilik Bahasa Cina",440,590]],
+  ]},
+  { nama: "Blok B", y: 365, bumbung: "#e07b39", aras: [
+    [["TL",35,65],["Stor",65,105],["Ruang Persediaan",105,180],["Kantin Sekolah",180,440]],
+    [["TP",35,65],["3 Bestari",80,180],["Bilik Mesyuarat",180,268],["Pejabat Sekolah & Bilik GB",268,368],["Bilik PK",368,440]],
+    [["TL",35,65],["3 Cemerlang",80,180],["3 Gemilang",180,268],["6 Cemerlang",268,368],["6 Bestari",368,440]],
+    [["TP",35,65],["War Room",80,212],["Maker Lab",212,316],["Bilik Aktiviti PAK21",316,440]],
+  ]},
+  { nama: "Blok C", y: 525, bumbung: "#2e9e6a", aras: [
+    [["Prasekolah Nur Iman",35,200],["Bilik Kesihatan & Kedai Buku",262,378],["Bilik SPBT",378,438]],
+    [["Tandas Guru (P)",35,80],["Tandas Guru (L)",80,125],["Pusat Sumber Sekolah",125,262],["Bilik Gerakan",262,312],["Bimbingan & Kaunseling",312,378],["Dewan Aman",378,493]],
+    [["Tandas Murid (P)",35,80],["Tandas Murid (L)",80,125],["4 Cemerlang",125,200],["4 Gemilang",200,262],["Makmal Sains 2",262,378],["Makmal Sains 1",378,493]],
+    [["Tandas Murid (P)",35,125],["4 Bestari",125,200],["5 Gemilang",200,262],["5 Cemerlang",262,378],["5 Bestari",378,438],["Bilik Seni",438,493]],
+  ]},
+];
+// Bangunan lain (satu aras): [nama, x0, y0, x1, y1, tinggi, warna dinding, warna bumbung, jenis]
+const LAIN = [
+  ["Surau", 600, 180, 660, 230, 3.5, "#f3ead0", "#2e9e6a"],
+  ["Makmal Komputer", 668, 180, 735, 230, 3.5, "#f3ead0", "#2f6fb7"],
+  ["Pos Pengawal", 608, 324, 692, 344, 2.6, "#f3ead0", "#c0392b"],
+  ["Pentas Persembahan", 463, 320, 505, 410, 1.2, "#8d6e63", "#c0392b"],
+  ["Prasekolah Az-Zahra", 537, 463, 652, 510, 3.2, "#fde2ec", "#e91e63"],
+  ["Bengkel Reka Bentuk & Teknologi", 515, 556, 647, 612, 3.5, "#f3ead0", "#2f6fb7"],
+  ["Tangga", 396, 248, 440, 288, H * 4, "#cfd8dc", "#90a4ae"],
+  ["Anjung Santai", 160, 245, 345, 290, 3, null, "#e07b39", "terbuka"],
+  ["Dewan Terbuka Sri Aman (Tempat Berkumpul)", 748, 95, 880, 380, 7, null, "#5d7fa3", "terbuka"],
+];
+
+const WARNA_TAHUN = { 1: "#f6c945", 2: "#f39c4a", 3: "#e86a5c", 4: "#a77bd8", 5: "#5aa9e6", 6: "#4cc38a" };
+function jenis(n) {
+  const t = n.match(/^(\d) /);
+  if (t) return ["Kelas Tahun " + t[1], WARNA_TAHUN[t[1]]];
+  if (/^T[LP]$|Tandas/.test(n)) return ["Tandas", "#b0bec5"];
+  if (/Stor/.test(n)) return ["Stor", "#c8b79a"];
+  if (/Prasekolah/.test(n)) return ["Prasekolah", "#f48fb1"];
+  if (/Pejabat|PK|Mesyuarat|Bilik Guru|Persediaan/.test(n)) return ["Pentadbiran", "#3aa6a0"];
+  if (/Makmal|Maker|War Room|PAK21/.test(n)) return ["Makmal / STEM", "#26c6da"];
+  if (/Kantin/.test(n)) return ["Kantin", "#ffb74d"];
+  return ["Bilik Khas", "#90caf9"];
+}
+const namaPenuh = n => ({ TL: "Tandas Lelaki", TP: "Tandas Perempuan" })[n] || n;
+
+// Label teks pada dinding / papan tanda
+function teksTekstur(teks, latar, lebar = 256, tinggi = 128, fon = 30) {
+  const c = document.createElement("canvas"); c.width = lebar; c.height = tinggi;
+  const g = c.getContext("2d");
+  if (latar) { g.fillStyle = latar; g.fillRect(0, 0, lebar, tinggi); }
+  g.fillStyle = latar ? "#1d2622" : "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.font = `bold ${fon}px system-ui, sans-serif`;
+  const baris = [], kata = teks.split(" ");
+  let b = "";
+  for (const k of kata) { const cuba = b ? b + " " + k : k; if (g.measureText(cuba).width > lebar - 12 && b) { baris.push(b); b = k; } else b = cuba; }
+  baris.push(b);
+  baris.forEach((s, i) => g.fillText(s, lebar / 2, tinggi / 2 + (i - (baris.length - 1) / 2) * fon * 1.1));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
+function papan(teks, warna = "#0f4c3a") {
+  const c = document.createElement("canvas"), g = c.getContext("2d"), fon = 44;
+  g.font = `bold ${fon}px system-ui, sans-serif`;
+  c.width = Math.ceil(g.measureText(teks).width) + 40; c.height = 72;
+  g.font = `bold ${fon}px system-ui, sans-serif`;
+  g.fillStyle = warna; g.beginPath(); g.roundRect(0, 0, c.width, c.height, 18); g.fill();
+  g.fillStyle = "#fff"; g.textBaseline = "middle"; g.fillText(teks, 20, c.height / 2 + 2);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false }));
+  s.scale.set(c.width / c.height * 3.4, 3.4, 1); s.renderOrder = 10;
+  return s;
+}
+const kotak = (w, h, d, warna, x, y, z) => {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: warna }));
+  m.position.set(x, y, z); return m;
+};
+function bumbung(w, d, warna) { // bumbung pelana memanjang paksi x
+  const bentuk = new THREE.Shape([new THREE.Vector2(-d / 2 - 0.6, 0), new THREE.Vector2(d / 2 + 0.6, 0), new THREE.Vector2(0, Math.min(2.2, d * 0.28))]);
+  const g = new THREE.ExtrudeGeometry(bentuk, { depth: w + 1.2, bevelEnabled: false });
+  g.rotateY(Math.PI / 2); g.translate(-(w + 1.2) / 2, 0, 0);
+  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: warna }));
+}
+
+export function mula(bekas, panel, cari, butangAras) {
+  const pemapar = new THREE.WebGLRenderer({ antialias: true });
+  pemapar.setPixelRatio(Math.min(devicePixelRatio, 2));
+  bekas.appendChild(pemapar.domElement);
+  const adegan = new THREE.Scene();
+  adegan.background = new THREE.Color("#cfe8f5");
+  const kamera = new THREE.PerspectiveCamera(45, 1, 0.5, 600);
+  const kawal = new OrbitControls(kamera, pemapar.domElement);
+  kawal.target.set(2, 0, 0); kawal.enableDamping = true; kawal.maxPolarAngle = Math.PI / 2.1;
+  kawal.minDistance = 10; kawal.maxDistance = 220;
+  adegan.add(new THREE.HemisphereLight("#ffffff", "#7a8f6a", 1.6));
+  const mentari = new THREE.DirectionalLight("#ffffff", 1.4); mentari.position.set(40, 80, 30); adegan.add(mentari);
+
+  // Tanah, kawasan sekolah, laluan
+  const tanah = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ color: "#9ccc65" }));
+  tanah.rotation.x = -Math.PI / 2; tanah.position.y = -0.05; adegan.add(tanah);
+  const kawasan = kotak(X(885) - X(15), 0.1, Z(620) - Z(80), "#d7dcd3", (X(15) + X(885)) / 2, 0, (Z(80) + Z(620)) / 2); adegan.add(kawasan);
+  for (const [x, z] of [[-48, -30], [-48, 30], [20, -30], [38, 32], [52, -25], [-30, 30], [10, 30], [55, 12]]) {
+    adegan.add(kotak(0.5, 2, 0.5, "#6d4c41", x, 1, z));
+    const daun = new THREE.Mesh(new THREE.SphereGeometry(1.8, 12, 10), new THREE.MeshLambertMaterial({ color: "#43a047" }));
+    daun.position.set(x, 3.4, z); adegan.add(daun);
+  }
+
+  const bilik = [], arasObj = [], bumbungObj = [];
+  for (const blok of BLOK) {
+    const z0 = Z(blok.y), zBilik = z0 - KORIDOR / 2, zKor = z0 + DALAM / 2;
+    const xMin = Math.min(...blok.aras.flat().map(b => X(b[1]))), xMax = Math.max(...blok.aras.flat().map(b => X(b[2])));
+    const lebar = xMax - xMin, xm = (xMin + xMax) / 2;
+    blok.aras.forEach((senarai, i) => {
+      const kump = new THREE.Group(); kump.userData.aras = i + 1; kump.position.y = i * H;
+      kump.add(kotak(lebar + 0.4, 0.3, DALAM + KORIDOR + 0.4, "#eceff1", xm, 0.15, z0));                  // lantai
+      const pagar = kotak(lebar, 1, 0.15, "#2f6fb7", xm, 0.8, zKor + KORIDOR / 2 + 0.1); kump.add(pagar);  // pagar koridor
+      for (const [nama, a, b] of senarai) {
+        const w = X(b) - X(a) - 0.15, [jn, warna] = jenis(nama), penuh = namaPenuh(nama);
+        const lbl = new THREE.MeshLambertMaterial({ map: teksTekstur(penuh, warna, Math.max(128, Math.round(w * 40)), 120, 26) });
+        const dinding = new THREE.MeshLambertMaterial({ color: "#f3ead0" });
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, H - 0.4, DALAM), [dinding, dinding, new THREE.MeshLambertMaterial({ map: teksTekstur(penuh, warna, Math.max(128, Math.round(w * 40)), Math.round(DALAM * 40), 26) }), dinding, lbl, lbl.clone()]);
+        m.position.set((X(a) + X(b)) / 2, 0.3 + (H - 0.4) / 2, zBilik);
+        m.userData = { nama: penuh, blok: blok.nama, aras: i + 1, jenis: jn };
+        kump.add(m); bilik.push(m);
+      }
+      adegan.add(kump); arasObj.push({ kump, blok: blok.nama });
+    });
+    const atap = bumbung(lebar, DALAM + KORIDOR, blok.bumbung);
+    atap.position.set(xm, blok.aras.length * H + 0.1, z0); atap.userData.lantai = blok.aras.length;
+    const tanda = papan(blok.nama, blok.bumbung); tanda.position.set(xm, blok.aras.length * H + 4.2, z0);
+    adegan.add(atap, tanda); bumbungObj.push(atap, tanda); tanda.userData.lantai = blok.aras.length;
+  }
+  for (const [nama, x0, y0, x1, y1, h, dinding, atap, jn] of LAIN) {
+    const w = X(x1) - X(x0), d = Z(y1) - Z(y0), x = (X(x0) + X(x1)) / 2, z = (Z(y0) + Z(y1)) / 2;
+    let m;
+    if (jn === "terbuka") { // tiang + bumbung, lantai gelanggang
+      m = kotak(w, 0.2, d, nama.startsWith("Dewan") ? "#3f7fbf" : "#bcaaa4", x, 0.1, z);
+      for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1]]) adegan.add(kotak(0.4, h, 0.4, "#78909c", x + sx * (w / 2 - 0.3), h / 2, z + sz * (d / 2 - 0.3)));
+      const r = w > d ? bumbung(w, d, atap) : bumbung(d, w, atap);
+      if (w <= d) r.rotation.y = Math.PI / 2;
+      r.position.set(x, h, z); adegan.add(r);
+    } else {
+      m = kotak(w, h, d, dinding, x, h / 2, z);
+      const r = w >= d ? bumbung(w, d, atap) : bumbung(d, w, atap);
+      if (w < d) r.rotation.y = Math.PI / 2;
+      r.position.set(x, h, z); adegan.add(r);
+    }
+    m.userData = { nama, blok: "", aras: 1, jenis: jn === "terbuka" ? "Kawasan terbuka" : "Bangunan" };
+    adegan.add(m); bilik.push(m);
+    if (nama !== "Tangga") { const p = papan(nama.replace(/ \(.*/, ""), "#37474f"); p.scale.multiplyScalar(0.6); p.position.set(x, h + 3, z); adegan.add(p); }
+  }
+
+  // Aras: sorok aras di atas aras dipilih supaya bilik di dalam boleh dilihat
+  let arasMaks = 9;
+  function tetapAras(n) {
+    arasMaks = n;
+    arasObj.forEach(o => o.kump.visible = o.kump.userData.aras <= n);
+    bumbungObj.forEach(o => o.visible = n === 9); // bumbung & papan blok hanya pada paparan Semua
+    butangAras.querySelectorAll("button").forEach(b => b.toggleAttribute("aria-pressed", +b.dataset.aras === n));
+  }
+  butangAras.innerHTML = [["Semua", 9], ["Aras 1", 1], ["Aras 2", 2], ["Aras 3", 3], ["Aras 4", 4]]
+    .map(([t, n]) => `<button type="button" data-aras="${n}">${t}</button>`).join("");
+  butangAras.onclick = e => { const b = e.target.closest("button"); if (b) tetapAras(+b.dataset.aras); };
+  tetapAras(9);
+
+  // Pilih bilik
+  let dipilih = null;
+  const kelip = new THREE.Color("#ffeb3b");
+  function pilih(m, fokus) {
+    if (dipilih) [].concat(dipilih.material).forEach(x => x.emissive.set(0));
+    dipilih = m;
+    if (!m) { panel.hidden = true; return; }
+    [].concat(m.material).forEach(x => x.emissive.copy(kelip).multiplyScalar(0.35));
+    const u = m.userData, kls = u.jenis.startsWith("Kelas") && typeof guru !== "undefined"
+      ? guru.filter(g => g.kelas && g.kelas.toUpperCase() === u.nama.toUpperCase()) : [];
+    panel.innerHTML = `<button type="button" class="tutup" aria-label="Tutup">✕</button><b>${u.nama}</b>
+      <div class="muted">${[u.blok, u.blok && "Aras " + u.aras, u.jenis].filter(Boolean).join(" · ")}</div>
+      ${kls.length ? `<div>Guru kelas: ${kls.map(g => namaBtn(g.nama)).join(", ")}</div>` : ""}`;
+    panel.hidden = false;
+    panel.querySelector(".tutup").onclick = () => pilih(null);
+    if (fokus) {
+      if (u.blok) tetapAras(u.aras); // buka bumbung & aras atas supaya bilik kelihatan
+      const p = m.getWorldPosition(new THREE.Vector3());
+      kawal.target.copy(p); kamera.position.copy(p).add(new THREE.Vector3(10, 22, 26));
+    }
+  }
+  const sinar = new THREE.Raycaster(), tetikus = new THREE.Vector2();
+  let mula0 = null;
+  pemapar.domElement.addEventListener("pointerdown", e => mula0 = [e.clientX, e.clientY]);
+  pemapar.domElement.addEventListener("pointerup", e => {
+    if (!mula0 || Math.hypot(e.clientX - mula0[0], e.clientY - mula0[1]) > 6) return;
+    const r = pemapar.domElement.getBoundingClientRect();
+    tetikus.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    sinar.setFromCamera(tetikus, kamera);
+    const kena = sinar.intersectObjects(bilik.filter(m => m.parent.visible), false)[0];
+    pilih(kena ? kena.object : null);
+  });
+
+  // Carian bilik
+  cari.addEventListener("input", () => {
+    const q = cari.value.trim().toLowerCase();
+    const m = q && bilik.find(b => b.userData.nama.toLowerCase().includes(q));
+    if (m) pilih(m, true);
+  });
+
+  function saiz() {
+    const w = bekas.clientWidth, h = bekas.clientHeight;
+    if (!w || !h) return;
+    pemapar.setSize(w, h); kamera.aspect = w / h; kamera.updateProjectionMatrix();
+    if (!saiz.siap) { saiz.siap = true; pandangAwal(); }
+  }
+  // Muatkan seluruh kawasan sekolah (~95 unit lebar) dalam skrin, termasuk telefon menegak
+  function pandangAwal() {
+    const jarak = 62 / Math.tan(THREE.MathUtils.degToRad(22.5)) / Math.min(1.3, kamera.aspect) * 0.75;
+    kawal.target.set(-1, 0, 0);
+    kamera.position.set(-1, 0, 0).add(new THREE.Vector3(0.35, 0.75, 0.56).normalize().multiplyScalar(jarak));
+  }
+  new ResizeObserver(saiz).observe(bekas); saiz();
+  pemapar.setAnimationLoop(() => { if (!bekas.offsetParent) return; kawal.update(); pemapar.render(adegan, kamera); }); // henti bila halaman tersorok
+  return { senaraiBilik: bilik.map(b => b.userData) };
+}

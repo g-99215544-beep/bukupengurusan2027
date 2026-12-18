@@ -8,6 +8,15 @@
 <style>
   :root { --hijau:#0f4c3a; --hijau2:#e7f2ee; --emas:#c99a2e; --teks:#1d2622; --kelabu:#66736d; --garis:#dde5e1; --bg:#f6f8f7; }
   * { box-sizing:border-box; }
+  .pelan3d { position:relative; height:clamp(320px, calc(100dvh - 360px), 620px); border-radius:14px; overflow:hidden; background:#cfe8f5; border:1px solid var(--garis); touch-action:none; }
+  .pelan3d > .muted { padding:16px; }
+  .pelan3d canvas { display:block; width:100%; height:100%; }
+  .aras-pelan { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
+  .aras-pelan button { border:1px solid var(--garis); background:#fff; border-radius:999px; padding:6px 12px; font:inherit; font-size:14px; }
+  .aras-pelan button[aria-pressed] { background:var(--hijau); color:#fff; border-color:var(--hijau); }
+  .info-bilik { position:absolute; left:10px; right:10px; bottom:10px; background:#fff; border-radius:12px; padding:10px 40px 10px 12px; box-shadow:0 4px 16px rgba(0,0,0,.18); }
+  .info-bilik .tutup { position:absolute; top:6px; right:6px; border:0; background:none; font-size:18px; }
+  .nota-pelan { font-size:13px; margin-top:6px; }
   body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--teks); background:var(--bg);
          padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
   header { background:var(--hijau); color:#fff; padding:calc(14px + env(safe-area-inset-top)) 16px 14px; position:sticky; top:0; z-index:5; }
@@ -116,6 +125,8 @@
   .pautan { display:inline-block; margin-top:6px; color:var(--hijau); font-weight:600; font-size:14px; }
   @media (min-width:700px) { .grid { grid-template-columns:repeat(4,1fr); } #senaraiGuru { display:grid; grid-template-columns:1fr 1fr; gap:12px; } #senaraiGuru .kad { margin:0; } }
 </style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
 <header>
@@ -138,6 +149,7 @@
       <a class="menu" href="#takwim"><i class="ikon" style="--i:url(assets/ikon/takwim.png)"></i><i class="tera" style="--i:url(assets/ikon/takwim.png)"></i><b>Takwim</b><span>Perancangan 2027</span></a>
       <a class="menu" href="#rujukan"><i class="ikon" style="--i:url(assets/ikon/rujukan.png)"></i><i class="tera" style="--i:url(assets/ikon/rujukan.png)"></i><b>Rujukan</b><span>Prosedur & tatacara</span></a>
       <a class="menu" href="#profil"><i class="ikon" style="--i:url(assets/ikon/sekolah.png)"></i><i class="tera" style="--i:url(assets/ikon/sekolah.png)"></i><b>Profil Sekolah</b><span>Visi, misi, maklumat</span></a>
+      <a class="menu" href="#pelan"><i class="ikon" style="--i:url(assets/ikon/sekolah.png)"></i><i class="tera" style="--i:url(assets/ikon/sekolah.png)"></i><b>Pelan Sekolah 3D</b><span>Pusing, zum & tekan bilik</span></a>
     </div>
   </section>
 
@@ -168,6 +180,14 @@
   <section id="rujukan" hidden>
     <h2>Rujukan</h2>
     <div id="senaraiRujukan"></div>
+  </section>
+
+  <section id="pelan" hidden>
+    <h2>Pelan Sekolah 3D</h2>
+    <input type="search" id="cariBilik" placeholder="Cari bilik, cth: 4 Bestari, Kantin, Surau" aria-label="Cari bilik">
+    <div id="arasPelan" class="aras-pelan" role="group" aria-label="Pilih aras"></div>
+    <div id="pelan3d" class="pelan3d"><div class="muted">Memuatkan model 3D…</div><div id="infoBilik" class="info-bilik" hidden></div></div>
+    <div class="muted nota-pelan">Seret untuk pusing · cubit/roda untuk zum · dua jari untuk alih · tekan bilik untuk butiran. Pilih aras untuk lihat ke dalam bangunan.</div>
   </section>
 
   <section id="profil" hidden>
@@ -234,6 +254,13 @@ function tunjuk() {
   const [tab, ...jk] = (location.hash || "#utama").slice(1).split("/");
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== tab);
   document.querySelectorAll("nav button").forEach(b => b.dataset.tab === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if (tab === "pelan" && !window.pelanDimulakan) {
+    window.pelanDimulakan = true;
+    const bekas = document.getElementById("pelan3d");
+    import("./pelan3d.js").then(m => { bekas.querySelector(".muted").remove();
+      m.mula(bekas, document.getElementById("infoBilik"), document.getElementById("cariBilik"), document.getElementById("arasPelan")); })
+      .catch(() => { bekas.querySelector(".muted").textContent = "Model 3D gagal dimuatkan. Semak sambungan internet."; window.pelanDimulakan = false; });
+  }
   if (tab === "ajk") { fokusJk = SEMUA_JK.find(j => j.nama === decodeURIComponent(jk.join("/"))) || null; paparAjk(); }
   window.scrollTo(0, history.state?.y || 0);
 }
