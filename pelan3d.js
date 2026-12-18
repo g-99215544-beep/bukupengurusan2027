@@ -33,7 +33,7 @@ const LAIN = [
   ["Surau", 600, 180, 660, 230, 3.5, "#f3ead0", "#2e9e6a"],
   ["Makmal Komputer", 668, 180, 735, 230, 3.5, "#f3ead0", "#2f6fb7"],
   ["Pos Pengawal", 608, 324, 692, 344, 2.6, "#f3ead0", "#c0392b"],
-  ["Pentas Persembahan", 463, 320, 505, 410, 1.2, "#8d6e63", "#c0392b"],
+  ["Pentas Persembahan", 463, 320, 505, 410, 1.2, "#8d6e63", null], // pentas sahaja, tiada bumbung
   ["Prasekolah Az-Zahra", 537, 463, 652, 510, 3.2, "#fde2ec", "#e91e63"],
   ["Bengkel Reka Bentuk & Teknologi", 515, 556, 647, 612, 3.5, "#f3ead0", "#2f6fb7"],
   ["Anjung Santai", 160, 245, 345, 290, 3, null, "#e07b39", "terbuka"],
@@ -177,11 +177,11 @@ export function mula(bekas, panel, cari, butangAras) {
       r.position.set(x, h, z); adegan.add(r);
     } else {
       m = kotak(w, h, d, dinding, x, h / 2, z);
-      const r = w >= d ? bumbung(w, d, atap) : bumbung(d, w, atap);
+      if (atap) { const r = w >= d ? bumbung(w, d, atap) : bumbung(d, w, atap);
       if (w < d) r.rotation.y = Math.PI / 2;
-      r.position.set(x, h, z); adegan.add(r);
+      r.position.set(x, h, z); adegan.add(r); }
     }
-    m.userData = { nama, blok: "", aras: 1, jenis: jn === "terbuka" ? "Kawasan terbuka" : "Bangunan" };
+    m.userData = { nama, blok: "", aras: 1, jenis: jn === "terbuka" ? "Kawasan terbuka" : atap ? "Bangunan" : "Pentas terbuka (tiada bumbung)" };
     adegan.add(m); bilik.push(m);
     { const p = papan(nama.replace(/ \(.*/, ""), "#37474f"); p.scale.multiplyScalar(0.6); p.position.set(x, h + 3, z); adegan.add(p); }
   }
