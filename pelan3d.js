@@ -33,13 +33,14 @@ const BLOK = [
 // Bangunan lain (satu aras): [nama, x0, y0, x1, y1, tinggi, warna dinding, warna bumbung, jenis]
 const LAIN = [
   ["Surau", 600, 180, 660, 230, 3.5, KRIM, "#2e8b57"],
-  ["Makmal Komputer", 668, 180, 735, 230, 3.5, KRIM, ATAP],
+  ["Makmal Komputer", 668, 180, 712, 230, 3.5, KRIM, ATAP],
   ["Pos Pengawal", 630, 356, 656, 382, 2.8, KRIM, "#c0392b"], // segi empat sama, sebelah pintu pagar utama
   ["Pentas Persembahan", 463, 320, 505, 410, 1.2, "#8d6e63", null], // pentas sahaja, tiada bumbung
   ["Prasekolah Az-Zahra", 537, 463, 652, 510, 3.2, "#fde2ec", "#e91e63"],
   ["Bengkel Reka Bentuk & Teknologi", 515, 556, 647, 612, 3.5, KRIM, ATAP],
   ["Anjung Santai", 160, 245, 345, 290, 3, null, MARUN, "terbuka"],
-  ["Laluan Berbumbung (Blok A – Dewan)", 556, 231, 750, 255, 2.8, null, MARUN, "terbuka"], // video korporat 4:13: bumbung marun, tiang besi kelabu
+  ["Laluan Berbumbung (Blok A – Dewan)", 556, 231, 742, 255, 2.8, null, MARUN, "terbuka"],
+  ["Laluan Berbumbung (ke Dewan)", 716, 196, 750, 231, 2.8, null, MARUN, "terbuka"], // lekuk di celah Makmal Komputer & Dewan // video korporat 4:13: bumbung marun, tiang besi kelabu
   ["Dewan Terbuka Sri Aman (Tempat Berkumpul)", 748, 95, 880, 380, 7, null, ATAP, "terbuka"],
 ];
 
