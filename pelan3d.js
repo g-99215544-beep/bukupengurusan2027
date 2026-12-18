@@ -10,21 +10,21 @@ const H = 3.3, DALAM = 7, KORIDOR = 2.4;       // tinggi aras, dalam bilik, leba
 // Setiap blok: aras dari bawah (Aras 1) ke atas. Bilik: [nama, x0, x1] dalam piksel pelan.
 const BLOK = [
   { nama: "Blok A", y: 174, bumbung: "#2f6fb7", aras: [
-    [["Bilik Muzik",35,105],["Studio",140,190],["Stor Sukan",190,228],["Bilik Guru",228,396],["TL",440,480],["TP",480,510],["Stor Sukan",510,560]],
-    [["Bilik j-QAF",35,105],["1 Bestari",140,228],["1 Cemerlang",228,313],["1 Gemilang",313,396],["Stor",440,480],["Tandas",480,590]],
-    [["Kelas Pemulihan",35,105],["2 Bestari",140,228],["2 Cemerlang",228,313],["2 Gemilang",313,396],["Bilik Bahasa Cina",440,590]],
+    [["Bilik Muzik",35,105],["Tangga",105,140],["Studio",140,190],["Stor Sukan",190,228],["Bilik Guru",228,396],["Tangga",396,440],["TL",440,480],["TP",480,510],["Stor Sukan",510,560]],
+    [["Bilik j-QAF",35,105],["Tangga",105,140],["1 Bestari",140,228],["1 Cemerlang",228,313],["1 Gemilang",313,396],["Tangga",396,440],["Stor",440,480],["Tandas",480,590]],
+    [["Kelas Pemulihan",35,105],["Tangga",105,140],["2 Bestari",140,228],["2 Cemerlang",228,313],["2 Gemilang",313,396],["Tangga",396,440],["Bilik Bahasa Cina",440,590]],
   ]},
   { nama: "Blok B", y: 365, bumbung: "#e07b39", aras: [
-    [["TL",35,65],["Stor",65,105],["Ruang Persediaan",105,180],["Kantin Sekolah",180,440]],
-    [["TP",35,65],["3 Bestari",80,180],["Bilik Mesyuarat",180,268],["Pejabat Sekolah & Bilik GB",268,368],["Bilik PK",368,440]],
-    [["TL",35,65],["3 Cemerlang",80,180],["3 Gemilang",180,268],["6 Cemerlang",268,368],["6 Bestari",368,440]],
-    [["TP",35,65],["War Room",80,212],["Maker Lab",212,316],["Bilik Aktiviti PAK21",316,440]],
+    [["TL",35,65],["Tangga",65,80],["Stor",80,105],["Ruang Persediaan",105,180],["Kantin Sekolah",180,440]],
+    [["TP",35,65],["Tangga",65,80],["3 Bestari",80,180],["Bilik Mesyuarat",180,268],["Pejabat Sekolah & Bilik GB",268,368],["Bilik PK",368,440]],
+    [["TL",35,65],["Tangga",65,80],["3 Cemerlang",80,180],["3 Gemilang",180,268],["6 Cemerlang",268,368],["6 Bestari",368,440]],
+    [["TP",35,65],["Tangga",65,80],["War Room",80,212],["Maker Lab",212,316],["Bilik Aktiviti PAK21",316,440]],
   ]},
   { nama: "Blok C", y: 525, bumbung: "#2e9e6a", aras: [
-    [["Prasekolah Nur Iman",35,200],["Bilik Kesihatan & Kedai Buku",262,378],["Bilik SPBT",378,438]],
-    [["Tandas Guru (P)",35,80],["Tandas Guru (L)",80,125],["Pusat Sumber Sekolah",125,262],["Bilik Gerakan",262,312],["Bimbingan & Kaunseling",312,378],["Dewan Aman",378,493]],
-    [["Tandas Murid (P)",35,80],["Tandas Murid (L)",80,125],["4 Cemerlang",125,200],["4 Gemilang",200,262],["Makmal Sains 2",262,378],["Makmal Sains 1",378,493]],
-    [["Tandas Murid (P)",35,125],["4 Bestari",125,200],["5 Gemilang",200,262],["5 Cemerlang",262,378],["5 Bestari",378,438],["Bilik Seni",438,493]],
+    [["Tangga",15,35],["Prasekolah Nur Iman",35,200],["Bilik Kesihatan & Kedai Buku",262,378],["Bilik SPBT",378,438],["Tangga",493,513]],
+    [["Tangga",15,35],["Tandas Guru (P)",35,80],["Tandas Guru (L)",80,125],["Pusat Sumber Sekolah",125,262],["Bilik Gerakan",262,312],["Bimbingan & Kaunseling",312,378],["Dewan Aman",378,493],["Tangga",493,513]],
+    [["Tangga",15,35],["Tandas Murid (P)",35,80],["Tandas Murid (L)",80,125],["4 Cemerlang",125,200],["4 Gemilang",200,262],["Makmal Sains 2",262,378],["Makmal Sains 1",378,493],["Tangga",493,513]],
+    [["Tangga",15,35],["Tandas Murid (P)",35,125],["4 Bestari",125,200],["5 Gemilang",200,262],["5 Cemerlang",262,378],["5 Bestari",378,438],["Bilik Seni",438,493],["Tangga",493,513]],
   ]},
 ];
 // Bangunan lain (satu aras): [nama, x0, y0, x1, y1, tinggi, warna dinding, warna bumbung, jenis]
@@ -35,7 +35,7 @@ const LAIN = [
   ["Pentas Persembahan", 463, 320, 505, 410, 1.2, "#8d6e63", "#c0392b"],
   ["Prasekolah Az-Zahra", 537, 463, 652, 510, 3.2, "#fde2ec", "#e91e63"],
   ["Bengkel Reka Bentuk & Teknologi", 515, 556, 647, 612, 3.5, "#f3ead0", "#2f6fb7"],
-  ["Tangga", 396, 248, 440, 288, H * 4, "#cfd8dc", "#90a4ae"],
+  ["Menara Tangga (Blok A–B)", 396, 248, 440, 288, H * 4, "#78909c", "#546e7a"],
   ["Anjung Santai", 160, 245, 345, 290, 3, null, "#e07b39", "terbuka"],
   ["Dewan Terbuka Sri Aman (Tempat Berkumpul)", 748, 95, 880, 380, 7, null, "#5d7fa3", "terbuka"],
 ];
@@ -44,6 +44,7 @@ const WARNA_TAHUN = { 1: "#f6c945", 2: "#f39c4a", 3: "#e86a5c", 4: "#a77bd8", 5:
 function jenis(n) {
   const t = n.match(/^(\d) /);
   if (t) return ["Kelas Tahun " + t[1], WARNA_TAHUN[t[1]]];
+  if (/Tangga/.test(n)) return ["Tangga", "#78909c"];
   if (/^T[LP]$|Tandas/.test(n)) return ["Tandas", "#b0bec5"];
   if (/Stor/.test(n)) return ["Stor", "#c8b79a"];
   if (/Prasekolah/.test(n)) return ["Prasekolah", "#f48fb1"];
@@ -59,6 +60,7 @@ function teksTekstur(teks, latar, lebar = 256, tinggi = 128, fon = 30) {
   const c = document.createElement("canvas"); c.width = lebar; c.height = tinggi;
   const g = c.getContext("2d");
   if (latar) { g.fillStyle = latar; g.fillRect(0, 0, lebar, tinggi); }
+  if (teks === "Tangga") { g.strokeStyle = "#cfd8dc"; g.lineWidth = 6; for (let i = 0; i < 9; i++) { const y = tinggi - i * tinggi / 8; g.beginPath(); g.moveTo(0, y); g.lineTo(lebar, y); g.stroke(); } }
   g.fillStyle = latar ? "#1d2622" : "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
   g.font = `bold ${fon}px system-ui, sans-serif`;
   const baris = [], kata = teks.split(" ");
@@ -157,7 +159,7 @@ export function mula(bekas, panel, cari, butangAras) {
     }
     m.userData = { nama, blok: "", aras: 1, jenis: jn === "terbuka" ? "Kawasan terbuka" : "Bangunan" };
     adegan.add(m); bilik.push(m);
-    if (nama !== "Tangga") { const p = papan(nama.replace(/ \(.*/, ""), "#37474f"); p.scale.multiplyScalar(0.6); p.position.set(x, h + 3, z); adegan.add(p); }
+    if (!nama.startsWith("Menara")) { const p = papan(nama.replace(/ \(.*/, ""), "#37474f"); p.scale.multiplyScalar(0.6); p.position.set(x, h + 3, z); adegan.add(p); }
   }
 
   // Aras: sorok aras di atas aras dipilih supaya bilik di dalam boleh dilihat
