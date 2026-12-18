@@ -7,14 +7,15 @@ const S = 0.1, CX = 460, CY = 350;            // skala & pusat pelan (piksel)
 const X = px => (px - CX) * S, Z = py => (py - CY) * S;
 const H = 3.3, DALAM = 7, KORIDOR = 2.4;       // tinggi aras, dalam bilik, lebar koridor (unit ~ meter)
 
+// koridor: 1 = koridor di sebelah selatan (+z), -1 = utara; Blok A & B menghadap menara tangga.
 // Setiap blok: aras dari bawah (Aras 1) ke atas. Bilik: [nama, x0, x1] dalam piksel pelan.
 const BLOK = [
-  { nama: "Blok A", y: 174, bumbung: "#2f6fb7", aras: [
+  { nama: "Blok A", y: 174, koridor: 1, bumbung: "#2f6fb7", aras: [
     [["Bilik Muzik",35,105],["Tangga",105,140],["Studio",140,190],["Stor Sukan",190,228],["Bilik Guru",228,396],["Tangga",396,440],["TL",440,480],["TP",480,510],["Stor Sukan",510,560]],
     [["Bilik j-QAF",35,105],["Tangga",105,140],["1 Bestari",140,228],["1 Cemerlang",228,313],["1 Gemilang",313,396],["Tangga",396,440],["Stor",440,480],["Tandas",480,590]],
     [["Kelas Pemulihan",35,105],["Tangga",105,140],["2 Bestari",140,228],["2 Cemerlang",228,313],["2 Gemilang",313,396],["Tangga",396,440],["Bilik Bahasa Cina",440,590]],
   ]},
-  { nama: "Blok B", y: 365, bumbung: "#e07b39", aras: [
+  { nama: "Blok B", y: 365, koridor: -1, bumbung: "#e07b39", aras: [
     [["TL",35,65],["Tangga",65,80],["Stor",80,105],["Ruang Persediaan",105,180],["Kantin Sekolah",180,440]],
     [["TP",35,65],["Tangga",65,80],["3 Bestari",80,180],["Bilik Mesyuarat",180,268],["Pejabat Sekolah & Bilik GB",268,368],["Bilik PK",368,440]],
     [["TL",35,65],["Tangga",65,80],["3 Cemerlang",80,180],["3 Gemilang",180,268],["6 Cemerlang",268,368],["6 Bestari",368,440]],
@@ -35,7 +36,6 @@ const LAIN = [
   ["Pentas Persembahan", 463, 320, 505, 410, 1.2, "#8d6e63", "#c0392b"],
   ["Prasekolah Az-Zahra", 537, 463, 652, 510, 3.2, "#fde2ec", "#e91e63"],
   ["Bengkel Reka Bentuk & Teknologi", 515, 556, 647, 612, 3.5, "#f3ead0", "#2f6fb7"],
-  ["Menara Tangga (Blok A–B)", 396, 248, 440, 288, H * 4, "#78909c", "#546e7a"],
   ["Anjung Santai", 160, 245, 345, 290, 3, null, "#e07b39", "terbuka"],
   ["Dewan Terbuka Sri Aman (Tempat Berkumpul)", 748, 95, 880, 380, 7, null, "#5d7fa3", "terbuka"],
 ];
@@ -119,13 +119,13 @@ export function mula(bekas, panel, cari, butangAras) {
 
   const bilik = [], arasObj = [], bumbungObj = [];
   for (const blok of BLOK) {
-    const z0 = Z(blok.y), zBilik = z0 - KORIDOR / 2, zKor = z0 + DALAM / 2;
+    const k = blok.koridor || 1, z0 = Z(blok.y), zBilik = z0 - k * KORIDOR / 2, zKor = z0 + k * DALAM / 2;
     const xMin = Math.min(...blok.aras.flat().map(b => X(b[1]))), xMax = Math.max(...blok.aras.flat().map(b => X(b[2])));
     const lebar = xMax - xMin, xm = (xMin + xMax) / 2;
     blok.aras.forEach((senarai, i) => {
       const kump = new THREE.Group(); kump.userData.aras = i + 1; kump.position.y = i * H;
       kump.add(kotak(lebar + 0.4, 0.3, DALAM + KORIDOR + 0.4, "#eceff1", xm, 0.15, z0));                  // lantai
-      const pagar = kotak(lebar, 1, 0.15, "#2f6fb7", xm, 0.8, zKor + KORIDOR / 2 + 0.1); kump.add(pagar);  // pagar koridor
+      const pagar = kotak(lebar, 1, 0.15, "#2f6fb7", xm, 0.8, zKor + k * (KORIDOR / 2 + 0.1)); kump.add(pagar);  // pagar koridor
       for (const [nama, a, b] of senarai) {
         const w = X(b) - X(a) - 0.15, [jn, warna] = jenis(nama), penuh = namaPenuh(nama);
         const lbl = new THREE.MeshLambertMaterial({ map: teksTekstur(penuh, warna, Math.max(128, Math.round(w * 40)), 120, 26) });
@@ -142,6 +142,23 @@ export function mula(bekas, panel, cari, butangAras) {
     const tanda = papan(blok.nama, blok.bumbung); tanda.position.set(xm, blok.aras.length * H + 4.2, z0);
     adegan.add(atap, tanda); bumbungObj.push(atap, tanda); tanda.userData.lantai = blok.aras.length;
   }
+  // Menara tangga di antara Blok A & B (Aras 1–4) + jejantas: Blok A <-> menara (Aras 2–3), menara <-> Blok B (Aras 2–4)
+  const mx0 = X(396), mx1 = X(440), mz0 = Z(248), mz1 = Z(288), mx = (mx0 + mx1) / 2, mzc = (mz0 + mz1) / 2;
+  const tepiA = Z(BLOK[0].y) + (DALAM + KORIDOR) / 2, tepiB = Z(BLOK[1].y) - (DALAM + KORIDOR) / 2;
+  for (let i = 0; i < 4; i++) {
+    const kump = new THREE.Group(); kump.userData.aras = i + 1; kump.position.y = i * H;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(mx1 - mx0, H, mz1 - mz0), new THREE.MeshLambertMaterial({ map: teksTekstur("Tangga", "#455a64", 160, 160, 26) }));
+    m.position.set(mx, H / 2, mzc);
+    m.userData = { nama: "Menara Tangga", blok: "Antara Blok A & B", aras: i + 1, jenis: "Jejantas ke Blok A (Aras 2–3) & Blok B (Aras 2–4)", pandang: [26, 9, 3] };
+    kump.add(m); bilik.push(m);
+    const jejantas = (za, zb) => { const d = zb - za, zc = (za + zb) / 2;
+      kump.add(kotak(2.4, 0.25, d, "#cfd8dc", mx, 0.15, zc), kotak(0.12, 1, d, "#2f6fb7", mx - 1.2, 0.75, zc), kotak(0.12, 1, d, "#2f6fb7", mx + 1.2, 0.75, zc)); };
+    if (i === 1 || i === 2) jejantas(tepiA, mz0);
+    if (i >= 1) jejantas(mz1, tepiB);
+    adegan.add(kump); arasObj.push({ kump });
+  }
+  { const atap = bumbung(mx1 - mx0, mz1 - mz0, "#263238"); atap.position.set(mx, 4 * H + 0.1, mzc); adegan.add(atap); bumbungObj.push(atap); }
+
   for (const [nama, x0, y0, x1, y1, h, dinding, atap, jn] of LAIN) {
     const w = X(x1) - X(x0), d = Z(y1) - Z(y0), x = (X(x0) + X(x1)) / 2, z = (Z(y0) + Z(y1)) / 2;
     let m;
@@ -159,7 +176,7 @@ export function mula(bekas, panel, cari, butangAras) {
     }
     m.userData = { nama, blok: "", aras: 1, jenis: jn === "terbuka" ? "Kawasan terbuka" : "Bangunan" };
     adegan.add(m); bilik.push(m);
-    if (!nama.startsWith("Menara")) { const p = papan(nama.replace(/ \(.*/, ""), "#37474f"); p.scale.multiplyScalar(0.6); p.position.set(x, h + 3, z); adegan.add(p); }
+    { const p = papan(nama.replace(/ \(.*/, ""), "#37474f"); p.scale.multiplyScalar(0.6); p.position.set(x, h + 3, z); adegan.add(p); }
   }
 
   // Aras: sorok aras di atas aras dipilih supaya bilik di dalam boleh dilihat
@@ -191,9 +208,9 @@ export function mula(bekas, panel, cari, butangAras) {
     panel.hidden = false;
     panel.querySelector(".tutup").onclick = () => pilih(null);
     if (fokus) {
-      if (u.blok) tetapAras(u.aras); // buka bumbung & aras atas supaya bilik kelihatan
+      if (u.pandang) tetapAras(9); else if (u.blok) tetapAras(u.aras); // buka bumbung & aras atas supaya bilik kelihatan
       const p = m.getWorldPosition(new THREE.Vector3());
-      kawal.target.copy(p); kamera.position.copy(p).add(new THREE.Vector3(10, 22, 26));
+      kawal.target.copy(p); kamera.position.copy(p).add(new THREE.Vector3(...(u.pandang || [10, 22, 26])));
     }
   }
   const sinar = new THREE.Raycaster(), tetikus = new THREE.Vector2();
