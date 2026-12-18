@@ -21,7 +21,7 @@ const BLOK = [
     [["TL",35,65],["Tangga",65,80],["3 Cemerlang",80,180],["3 Gemilang",180,268],["6 Cemerlang",268,368],["6 Bestari",368,440]],
     [["TP",35,65],["Tangga",65,80],["War Room",80,212],["Maker Lab",212,316],["Bilik Aktiviti PAK21",316,440]],
   ]},
-  { nama: "Blok C", y: 525, bumbung: "#2e9e6a", aras: [
+  { nama: "Blok C", y: 525, koridor: -1, bumbung: "#2e9e6a", aras: [
     [["Tangga",15,35],["Prasekolah Nur Iman",35,200],["Bilik Kesihatan & Kedai Buku",262,378],["Bilik SPBT",378,438],["Tangga",493,513]],
     [["Tangga",15,35],["Tandas Guru (P)",35,80],["Tandas Guru (L)",80,125],["Pusat Sumber Sekolah",125,262],["Bilik Gerakan",262,312],["Bimbingan & Kaunseling",312,378],["Dewan Aman",378,493],["Tangga",493,513]],
     [["Tangga",15,35],["Tandas Murid (P)",35,80],["Tandas Murid (L)",80,125],["4 Cemerlang",125,200],["4 Gemilang",200,262],["Makmal Sains 2",262,378],["Makmal Sains 1",378,493],["Tangga",493,513]],
