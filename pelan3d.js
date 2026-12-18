@@ -233,10 +233,33 @@ export function mula(bekas, panel, cari, butangAras) {
   });
 
   // Carian bilik
+  // Carian: semua padanan (nama atau jenis, cth "kelas", "komputer") diberi garis luar putih bercahaya
+  const garisMat = new THREE.LineBasicMaterial({ color: "#ffffff" });
+  const cahayaMat = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.3, depthTest: false });
+  const haloMat = new THREE.MeshBasicMaterial({ color: "#ffffff", side: THREE.BackSide, transparent: true, opacity: 0.9 }); // garis luar tebal
+  let sinaran = [];
+  function sinarkan(senarai) {
+    sinaran.forEach(o => o.removeFromParent()); sinaran = [];
+    for (const m of senarai) {
+      const garis = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), garisMat);
+      const cahaya = new THREE.Mesh(m.geometry, cahayaMat); cahaya.scale.set(1.08, m.userData.blok ? 1.08 : 1.8, 1.08); cahaya.position.y = m.userData.blok ? 0 : m.geometry.parameters.height * 0.4; // bangunan: liputi bumbung cahaya.renderOrder = 2;
+      const halo = new THREE.Mesh(m.geometry, haloMat); halo.scale.copy(cahaya.scale).multiplyScalar(1.1); halo.position.copy(cahaya.position);
+      garis.raycast = cahaya.raycast = halo.raycast = () => {}; // tidak menghalang tekan bilik
+      m.add(garis, cahaya, halo); sinaran.push(garis, cahaya, halo);
+    }
+  }
   cari.addEventListener("input", () => {
     const q = cari.value.trim().toLowerCase();
-    const m = q && bilik.find(b => b.userData.nama.toLowerCase().includes(q));
-    if (m) pilih(m, true);
+    const jumpa = q ? bilik.filter(b => (b.userData.nama + " " + b.userData.jenis).toLowerCase().includes(q)) : [];
+    sinarkan(jumpa);
+    if (jumpa.length === 1) { pilih(jumpa[0], true); kamera.position.sub(kawal.target).multiplyScalar(1.6).add(kawal.target); }
+    else if (jumpa.length > 1) {
+      pilih(null); tetapAras(9); pandangAwal();
+      const nama = [...new Set(jumpa.map(b => b.userData.nama))];
+      panel.innerHTML = `<button type="button" class="tutup" aria-label="Tutup">✕</button><b>${jumpa.length} tempat ditemui</b>
+        <div class="muted">${nama.slice(0, 8).join(", ")}${nama.length > 8 ? ", …" : ""}</div>`;
+      panel.hidden = false; panel.querySelector(".tutup").onclick = () => pilih(null);
+    }
   });
 
   function saiz() {
@@ -252,6 +275,6 @@ export function mula(bekas, panel, cari, butangAras) {
     kamera.position.set(-1, 0, 0).add(new THREE.Vector3(0.35, 0.75, 0.56).normalize().multiplyScalar(jarak));
   }
   new ResizeObserver(saiz).observe(bekas); saiz();
-  pemapar.setAnimationLoop(() => { if (!bekas.offsetParent) return; kawal.update(); pemapar.render(adegan, kamera); }); // henti bila halaman tersorok
+  pemapar.setAnimationLoop(t => { if (!bekas.offsetParent) return; cahayaMat.opacity = 0.4 + 0.2 * Math.sin(t / 250); haloMat.opacity = 0.75 + 0.25 * Math.sin(t / 250); kawal.update(); pemapar.render(adegan, kamera); }); // henti bila halaman tersorok
   return { senaraiBilik: bilik.map(b => b.userData) };
 }
