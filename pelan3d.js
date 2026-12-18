@@ -6,8 +6,8 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 const S = 0.1, CX = 460, CY = 350;            // skala & pusat pelan (piksel)
 const X = px => (px - CX) * S, Z = py => (py - CY) * S;
 const H = 3.3, DALAM = 7, KORIDOR = 2.4;       // tinggi aras, dalam bilik, lebar koridor (unit ~ meter)
-// Warna sebenar bangunan (video korporat): dinding krim, tiang & pagar biru, bumbung biru kelabu, laluan berbumbung marun
-const KRIM = "#f2dca0", BIRU = "#2f7fd0", ATAP = "#56769e", MARUN = "#a3433a";
+// Warna sebenar bangunan (foto sekolah): dinding & tembok koridor krim, garis kuning, rangka kelabu gelap, jalur & tiang biru langit, bumbung biru kelabu
+const KRIM = "#f5ecc9", BIRU = "#3a9ad9", GELAP = "#3d4856", KUNING = "#f0c33c", ATAP = "#56769e", MARUN = "#a3433a";
 
 // koridor: 1 = koridor di sebelah selatan (+z), -1 = utara; Blok A & B menghadap menara tangga.
 // Setiap blok: aras dari bawah (Aras 1) ke atas. Bilik: [nama, x0, x1] dalam piksel pelan.
@@ -63,7 +63,7 @@ function teksTekstur(teks, latar, lebar = 256, tinggi = 128, fon = 30, jalur) {
   const g = c.getContext("2d");
   if (latar) { g.fillStyle = latar; g.fillRect(0, 0, lebar, tinggi); }
   if (jalur) { g.fillStyle = jalur; g.fillRect(0, 0, lebar, tinggi * 0.16); }
-  if (teks === "Tangga") { g.strokeStyle = "#cfd8dc"; g.lineWidth = 6; for (let i = 0; i < 9; i++) { const y = tinggi - i * tinggi / 8; g.beginPath(); g.moveTo(0, y); g.lineTo(lebar, y); g.stroke(); } }
+  if (teks === "Tangga") { g.strokeStyle = "#a9b6c4"; g.lineWidth = 6; for (let i = 0; i < 9; i++) { const y = tinggi - i * tinggi / 8; g.beginPath(); g.moveTo(0, y); g.lineTo(lebar, y); g.stroke(); } }
   g.fillStyle = latar ? "#1d2622" : "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
   g.font = `bold ${fon}px system-ui, sans-serif`;
   const baris = [], kata = teks.split(" ");
@@ -130,13 +130,19 @@ export function mula(bekas, panel, cari, butangAras) {
     const lebar = xMax - xMin, xm = (xMin + xMax) / 2;
     blok.aras.forEach((senarai, i) => {
       const kump = new THREE.Group(); kump.userData.aras = i + 1; kump.position.y = i * H;
-      kump.add(kotak(lebar + 0.4, 0.3, DALAM + KORIDOR + 0.4, "#eceff1", xm, 0.15, z0));                  // lantai
+      { const tepi = new THREE.MeshLambertMaterial({ color: GELAP }), atas = new THREE.MeshLambertMaterial({ color: "#e6e2d6" });
+        const l = new THREE.Mesh(new THREE.BoxGeometry(lebar + 0.4, 0.3, DALAM + KORIDOR + 0.4), [tepi, tepi, atas, tepi, tepi, tepi]); l.position.set(xm, 0.15, z0); kump.add(l); } // lantai
       // Tembok pengadang koridor (dibuka di sambungan jejantas) + tembok di kedua-dua hujung koridor
       const zPagar = zKor + k * (KORIDOR / 2 + 0.1);
       const buka = (JEJANTAS[blok.nama] || []).includes(i) ? [[xMin, mx - LEBAR_J / 2], [mx + LEBAR_J / 2, xMax]] : [[xMin, xMax]];
-      for (const [a, b] of buka) kump.add(kotak(b - a, 1, 0.15, BIRU, (a + b) / 2, 0.8, zPagar));
-      for (const x of [xMin - 0.1, xMax + 0.1]) kump.add(kotak(0.15, 1, KORIDOR + 0.2, BIRU, x, 0.8, zKor + k * 0.1));
-      for (const x of new Set(senarai.flatMap(([, a, b]) => [X(a), X(b)]))) kump.add(kotak(0.35, H - 0.3, 0.35, BIRU, x, 0.3 + (H - 0.3) / 2, zPagar)); // tiang koridor
+      for (const [a, b] of buka) kump.add(kotak(b - a, 1, 0.2, KRIM, (a + b) / 2, 0.8, zPagar), kotak(b - a, 0.12, 0.26, KUNING, (a + b) / 2, 1.34, zPagar));
+      for (const x of [xMin - 0.1, xMax + 0.1]) kump.add(kotak(0.2, 1, KORIDOR + 0.2, KRIM, x, 0.8, zKor + k * 0.1));
+      // dinding hujung blok: jalur biru langit + bucu kelabu gelap (seperti foto)
+      for (const x of [xMin - 0.04, xMax + 0.04]) {
+        kump.add(kotak(0.06, 0.35, DALAM, BIRU, x, H * 0.62, zBilik));
+        for (const dz of [-DALAM / 2, DALAM / 2]) kump.add(kotak(0.4, H, 0.4, GELAP, x, H / 2, zBilik + dz));
+      }
+      for (const x of new Set(senarai.flatMap(([, a, b]) => [X(a), X(b)]))) kump.add(kotak(0.35, H - 0.3, 0.35, GELAP, x, 0.3 + (H - 0.3) / 2, zPagar)); // tiang koridor
       for (const [nama, a, b] of senarai) {
         const w = X(b) - X(a) - 0.15, [jn, warna] = jenis(nama), penuh = namaPenuh(nama);
         const lbl = new THREE.MeshLambertMaterial({ map: teksTekstur(penuh, KRIM, Math.max(128, Math.round(w * 40)), 120, 26, warna) }); // dinding krim + jalur warna kategori
@@ -157,18 +163,19 @@ export function mula(bekas, panel, cari, butangAras) {
   const tepiA = Z(BLOK[0].y) + (DALAM + KORIDOR) / 2, tepiB = Z(BLOK[1].y) - (DALAM + KORIDOR) / 2;
   for (let i = 0; i < 4; i++) {
     const kump = new THREE.Group(); kump.userData.aras = i + 1; kump.position.y = i * H;
-    const m = new THREE.Mesh(new THREE.BoxGeometry(mx1 - mx0, H, mz1 - mz0), new THREE.MeshLambertMaterial({ map: teksTekstur("Tangga", "#455a64", 160, 160, 26) }));
+    const m = new THREE.Mesh(new THREE.BoxGeometry(mx1 - mx0, H, mz1 - mz0), new THREE.MeshLambertMaterial({ map: teksTekstur("Tangga", KRIM, 160, 160, 26) }));
     m.position.set(mx, H / 2, mzc);
     m.userData = { nama: "Menara Tangga", blok: "Antara Blok A & B", aras: i + 1, jenis: "Jejantas ke Blok A (Aras 2–3) & Blok B (Aras 2–4)", pandang: [26, 9, 3] };
     kump.add(m); bilik.push(m);
+    for (const [cx, cz] of [[mx0, mz0], [mx1, mz0], [mx0, mz1], [mx1, mz1]]) kump.add(kotak(0.5, H, 0.5, BIRU, cx, H / 2, cz));
     const jejantas = (za, zb) => { const d = zb - za, zc = (za + zb) / 2, t = LEBAR_J / 2; // lantai + tembok di kedua-dua tepi
-      kump.add(kotak(LEBAR_J, 0.25, d, "#cfd8dc", mx, 0.15, zc), kotak(0.15, 1.1, d, BIRU, mx - t, 0.8, zc), kotak(0.15, 1.1, d, BIRU, mx + t, 0.8, zc)); };
+      kump.add(kotak(LEBAR_J, 0.25, d, "#cfd8dc", mx, 0.15, zc), kotak(0.2, 1.1, d, KRIM, mx - t, 0.8, zc), kotak(0.2, 1.1, d, KRIM, mx + t, 0.8, zc), kotak(0.26, 0.12, d, KUNING, mx - t, 1.4, zc), kotak(0.26, 0.12, d, KUNING, mx + t, 1.4, zc)); };
     const pintu = z => kump.add(kotak(1.8, 2.4, 0.1, "#1b2428", mx, 1.5, z));
     if (JEJANTAS["Blok A"].includes(i)) { jejantas(tepiA, mz0); pintu(mz0 - 0.05); }
     if (JEJANTAS["Blok B"].includes(i)) { jejantas(mz1, tepiB); pintu(mz1 + 0.05); }
     adegan.add(kump); arasObj.push({ kump });
   }
-  { const atap = bumbung(mx1 - mx0, mz1 - mz0, "#263238"); atap.position.set(mx, 4 * H + 0.1, mzc); adegan.add(atap); bumbungObj.push(atap); }
+  { const atap = bumbung(mx1 - mx0, mz1 - mz0, ATAP); atap.position.set(mx, 4 * H + 0.1, mzc); adegan.add(atap); bumbungObj.push(atap); }
 
   for (const [nama, x0, y0, x1, y1, h, dinding, atap, jn] of LAIN) {
     const w = X(x1) - X(x0), d = Z(y1) - Z(y0), x = (X(x0) + X(x1)) / 2, z = (Z(y0) + Z(y1)) / 2;
@@ -190,9 +197,9 @@ export function mula(bekas, panel, cari, butangAras) {
     { const p = papan(nama.replace(/ \(.*/, ""), "#37474f"); p.scale.multiplyScalar(0.6); p.position.set(x, h + 3, z); adegan.add(p); }
   }
 
-  // Pagar sempadan timur: bucu Dewan Terbuka -> pintu pagar utama -> bucu Bengkel RBT (ikut lakaran guru)
-  const PAGAR = [[[790, 384], [668, 384]], [[668, 448], [664, 556]]], PINTU = [[668, 384], [668, 448]];
-  const tiangPagar = (px, py) => adegan.add(kotak(0.5, 2.2, 0.5, "#90a4ae", X(px), 1.1, Z(py)));
+  // Pagar sempadan timur: bucu Dewan Terbuka -> pintu pagar utama -> papan tanda -> bucu Bengkel RBT (ikut lakaran & foto)
+  const PAGAR = [[[790, 384], [668, 384]], [[668, 480], [664, 556]]], PINTU = [[668, 384], [668, 448]], PAPAN = [[668, 450], [668, 480]];
+  const tiangPagar = (px, py) => { adegan.add(kotak(0.7, 2.8, 0.7, KUNING, X(px), 1.4, Z(py)), kotak(0.85, 0.2, 0.85, BIRU, X(px), 2.9, Z(py))); }; // tiang kuning, penutup biru
   for (const [[ax, ay], [bx, by]] of PAGAR) {
     const dx = X(bx) - X(ax), dz = Z(by) - Z(ay), pj = Math.hypot(dx, dz);
     const p = kotak(pj, 1.8, 0.15, "#b0bec5", (X(ax) + X(bx)) / 2, 0.9, (Z(ay) + Z(by)) / 2);
@@ -200,11 +207,29 @@ export function mula(bekas, panel, cari, butangAras) {
     p.userData = { nama: "Pagar Sekolah", blok: "", aras: 1, jenis: "Pagar sempadan" };
     adegan.add(p); bilik.push(p); tiangPagar(ax, ay); tiangPagar(bx, by);
   }
-  { const [[ax, ay], [, by]] = PINTU, pj = Z(by) - Z(ay);
-    const g = kotak(0.3, 2.6, pj, "#37474f", X(ax), 1.3, (Z(ay) + Z(by)) / 2);
-    g.userData = { nama: "Pintu Pagar Utama", blok: "", aras: 1, jenis: "Pintu masuk utama sekolah" };
-    adegan.add(g); bilik.push(g);
-    const t = papan("Pintu Pagar Utama", "#37474f"); t.scale.multiplyScalar(0.6); t.position.set(X(ax), 4.2, (Z(ay) + Z(by)) / 2); adegan.add(t); }
+  { // pintu gelangsar besi bergeriji (tekstur lutsinar)
+    const [[ax, ay], [, by]] = PINTU, pj = Z(by) - Z(ay), c = document.createElement("canvas"); c.width = 512; c.height = 128;
+    const g = c.getContext("2d"); g.fillStyle = "#c5ccd3";
+    g.fillRect(0, 0, 512, 10); g.fillRect(0, 60, 512, 8); g.fillRect(0, 118, 512, 10);
+    for (let x = 0; x < 512; x += 16) g.fillRect(x, 0, 5, 128);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(pj, 2.4), new THREE.MeshLambertMaterial({ map: t, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide }));
+    m.rotation.y = Math.PI / 2; m.position.set(X(ax), 1.25, (Z(ay) + Z(by)) / 2);
+    m.userData = { nama: "Pintu Pagar Utama", blok: "", aras: 1, jenis: "Pintu masuk utama sekolah", pandang: [16, 7, 6] }; // pandang dari luar pagar
+    adegan.add(m); bilik.push(m); tiangPagar(ax, ay); tiangPagar(ax, by);
+    const p = papan("Pintu Pagar Utama", "#37474f"); p.scale.multiplyScalar(0.6); p.position.set(X(ax), 4.6, (Z(ay) + Z(by)) / 2); adegan.add(p); }
+  { // dinding papan tanda sekolah: biru + putih, bingkai kuning (menghadap jalan, sebelah timur)
+    const [[ax, ay], [, by]] = PAPAN, pj = Z(by) - Z(ay), c = document.createElement("canvas"); c.width = 512; c.height = 200;
+    const g = c.getContext("2d");
+    g.fillStyle = KUNING; g.fillRect(0, 0, 512, 200); g.fillStyle = BIRU; g.fillRect(14, 14, 230, 186); g.fillStyle = "#fbfbf7"; g.fillRect(244, 14, 254, 186);
+    g.fillStyle = "#111"; g.textAlign = "center"; g.font = "bold 34px system-ui, sans-serif"; g.fillText("SEKOLAH KEBANGSAAN", 256, 92);
+    g.font = "bold 58px system-ui, sans-serif"; g.fillText("SRI AMAN", 256, 158);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const muka = new THREE.MeshLambertMaterial({ map: t }), lain = new THREE.MeshLambertMaterial({ color: KRIM });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.4, 2.4, pj), [muka, lain, lain, lain, lain, lain]);
+    m.position.set(X(ax), 1.2, (Z(ay) + Z(by)) / 2);
+    m.userData = { nama: "Papan Tanda Sekolah", blok: "", aras: 1, jenis: "Dinding nama sekolah di pintu pagar utama", pandang: [14, 5, 3] };
+    adegan.add(m); bilik.push(m); tiangPagar(ax, by); }
 
   // Aras: sorok aras di atas aras dipilih supaya bilik di dalam boleh dilihat
   let arasMaks = 9;
