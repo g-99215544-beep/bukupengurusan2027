@@ -64,6 +64,21 @@ const JK_BILIK = [[/^Bilik Muzik/, "JK Bilik Muzik"], [/^Studio/, "JK Bilik Digi
   [/Kaunseling/, "JK Bilik Kaunseling"], [/Makmal Sains/, "JK Bilik Makmal Sains"], [/Bilik Seni/, "JK Bilik PSV"],
   [/Makmal Komputer/, "JK Bilik Makmal Komputer"], [/^Surau/, "JK Surau"], [/Reka Bentuk/, "JK Bilik RBT"], [/SPBT/, "JK SPBT"],
   [/^Prasekolah/, "Prasekolah"]];
+// Laluan kecemasan (Pelan Kecemasan 2026): titik [x, y, aras] dalam piksel pelan; tamat di Tempat Berkumpul (Dewan Terbuka).
+// blok/aras/x = untuk tapis laluan ikut bilik dipilih. Koridor: Blok A y209, Blok B y330, Blok C y490; menara tangga (418,268).
+const KE_DEWAN_A = [[560, 243, 1], [745, 243, 1], [800, 243, 1]];                    // ikut laluan berbumbung ke Dewan
+const KE_DEWAN = [[590, 440, 1], [590, 300, 1], [745, 300, 1], [800, 300, 1]];      // ruang antara Blok B & C -> Dewan
+const BARAT_C = [[25, 490, 1], [25, 440, 1], ...KE_DEWAN];
+const LALUAN = [
+  { blok: "Blok A", aras: [1], pts: [[40, 232, 1], ...KE_DEWAN_A] },
+  { blok: "Blok A", aras: [2], pts: [[140, 209, 2], [418, 209, 2], [418, 209, 1], [418, 232, 1], [560, 232, 1], ...KE_DEWAN_A] },
+  { blok: "Blok A", aras: [3], pts: [[395, 209, 3], [122, 209, 3], [122, 209, 1], [122, 232, 1], [560, 232, 1], ...KE_DEWAN_A] },
+  { blok: "Blok B", aras: [4], pts: [[90, 330, 4], [418, 330, 4], [418, 268, 4], [418, 268, 1], [453, 268, 1], [453, 440, 1], ...KE_DEWAN] },
+  { blok: "Blok B", aras: [2, 3], pts: n => [[440, 330, n], [72, 330, n], [72, 330, 1], [25, 330, 1], [25, 440, 1], ...KE_DEWAN] },
+  { blok: "Blok B", aras: [1], pts: [[440, 305, 1], [453, 305, 1], [453, 440, 1], ...KE_DEWAN] },
+  { blok: "Blok C", aras: [1, 2, 3, 4], x: [0, 262], pts: n => [[262, 490, n], [25, 490, n], ...BARAT_C] },
+  { blok: "Blok C", aras: [1, 2, 3, 4], x: [262, 600], pts: n => [[270, 490, n], [503, 490, n], [503, 490, 1], [520, 490, 1], [520, 440, 1], ...KE_DEWAN] },
+].flatMap(l => typeof l.pts === "function" ? l.aras.map(n => ({ ...l, aras: [n], pts: l.pts(n) })) : [l]);
 const namaPenuh = n => ({ TL: "Tandas Lelaki", TP: "Tandas Perempuan" })[n] || n;
 
 // Label teks pada dinding / papan tanda
@@ -283,12 +298,66 @@ export function mula(bekas, panel, cari, butangAras) {
     arasMaks = n;
     arasObj.forEach(o => o.kump.visible = o.kump.userData.aras <= n);
     bumbungObj.forEach(o => o.visible = n === 9); // bumbung & papan blok hanya pada paparan Semua
-    butangAras.querySelectorAll("button").forEach(b => b.toggleAttribute("aria-pressed", +b.dataset.aras === n));
+    butangAras.querySelectorAll("button[data-aras]").forEach(b => b.toggleAttribute("aria-pressed", +b.dataset.aras === n));
   }
   butangAras.innerHTML = [["Semua", 9], ["Aras 1", 1], ["Aras 2", 2], ["Aras 3", 3], ["Aras 4", 4]]
     .map(([t, n]) => `<button type="button" data-aras="${n}">${t}</button>`).join("");
-  butangAras.onclick = e => { const b = e.target.closest("button"); if (b) tetapAras(+b.dataset.aras); };
+  butangAras.insertAdjacentHTML("beforeend", `<button type="button" class="kecemasan" data-kecemasan>🚨 Laluan Kecemasan</button>`);
+  butangAras.onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.aras) tetapAras(+b.dataset.aras); else togolKecemasan(); };
   tetapAras(9);
+
+  // Laluan kecemasan: anak panah merah bergerak (nampak tembus bangunan) ke Tempat Berkumpul
+  const P3 = ([px, py, a]) => new THREE.Vector3(X(px), a === 1 ? 0.6 : (a - 1) * H + 0.9, Z(py));
+  const panahMat = new THREE.MeshBasicMaterial({ color: "#ff1744", depthTest: false, transparent: true, opacity: 0.95 });
+  const garisMatK = new THREE.MeshBasicMaterial({ color: "#ff5252", depthTest: false, transparent: true, opacity: 0.45 });
+  const panahGeo = new THREE.ConeGeometry(0.55, 1.3, 12), atas = new THREE.Vector3(0, 1, 0);
+  const kecemasan = new THREE.Group(); kecemasan.visible = false; adegan.add(kecemasan);
+  const laluan = LALUAN.map(l => {
+    const g = new THREE.Group(), titik = l.pts.map(P3), seg = [];
+    let jum = 0;
+    for (let i = 1; i < titik.length; i++) {
+      const a = titik[i - 1], b = titik[i], pj = a.distanceTo(b); if (!pj) continue;
+      seg.push({ a, b, mula: jum, pj, arah: b.clone().sub(a).normalize() }); jum += pj;
+      const tiub = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, pj, 6), garisMatK);
+      tiub.position.copy(a).add(b).multiplyScalar(0.5); tiub.quaternion.setFromUnitVectors(atas, seg.at(-1).arah); tiub.renderOrder = 5; g.add(tiub);
+    }
+    const panah = Array.from({ length: Math.ceil(jum / 3) }, () => { const m = new THREE.Mesh(panahGeo, panahMat); m.renderOrder = 6; g.add(m); return m; });
+    kecemasan.add(g);
+    return { ...l, g, seg, jum, panah };
+  });
+  { // penanda Tempat Berkumpul (Dewan Terbuka)
+    const cincin = new THREE.Mesh(new THREE.RingGeometry(5, 6.2, 40), new THREE.MeshBasicMaterial({ color: "#00c853", side: THREE.DoubleSide, depthTest: false, transparent: true, opacity: 0.8 }));
+    cincin.rotation.x = -Math.PI / 2; cincin.position.set(X(814), 0.3, Z(240)); cincin.renderOrder = 6; kecemasan.add(cincin);
+    const t = papan("TEMPAT BERKUMPUL", "#00a043"); t.position.set(X(814), 12, Z(240)); kecemasan.add(t);
+  }
+  function gerakPanah(t) {
+    if (!kecemasan.visible) return;
+    const anjak = (t / 1000 * 2.5) % 3; // 2.5 unit/saat
+    for (const l of laluan) if (l.g.visible) l.panah.forEach((m, i) => {
+      const d = i * 3 + anjak; if (d > l.jum) { m.visible = false; return; }
+      const s = l.seg.find(s => d <= s.mula + s.pj) || l.seg.at(-1);
+      m.visible = true; m.position.copy(s.a).addScaledVector(s.arah, d - s.mula); m.quaternion.setFromUnitVectors(atas, s.arah);
+    });
+  }
+  function tapisLaluan(u) { // bilik dipilih -> tunjuk laluan dari bilik itu sahaja
+    const x = u && dipilih ? dipilih.getWorldPosition(new THREE.Vector3()).x / S + CX : 0;
+    const padan = l => u && u.blok === l.blok && l.aras.includes(u.aras) && (!l.x || (x >= l.x[0] && x < l.x[1]));
+    const ada = laluan.some(padan);
+    laluan.forEach(l => l.g.visible = !ada || padan(l));
+    return ada;
+  }
+  function togolKecemasan(paksa) {
+    kecemasan.visible = paksa ?? !kecemasan.visible;
+    butangAras.querySelector("[data-kecemasan]").toggleAttribute("aria-pressed", kecemasan.visible);
+    if (!kecemasan.visible) return;
+    tetapAras(9);
+    const ada = tapisLaluan(dipilih && dipilih.userData);
+    if (!ada) { pilih(null); pandangAwal(); }
+    panel.innerHTML = `<button type="button" class="tutup" aria-label="Tutup">✕</button><b>🚨 Laluan Kecemasan</b>
+      <div>${ada ? `Dari <b>${dipilih.userData.nama}</b> (${dipilih.userData.blok}, Aras ${dipilih.userData.aras}): ` : ""}Ikut anak panah merah. Turun ikut tangga terdekat dan berkumpul di <b>Tempat Berkumpul (Dewan Terbuka)</b>.</div>
+      <div class="muted">${ada ? "Tekan bilik lain untuk lihat laluannya." : "Tekan mana-mana bilik untuk lihat laluan dari bilik itu."} Jangan berlari, jangan berpatah balik.</div>`;
+    panel.hidden = false; panel.querySelector(".tutup").onclick = () => togolKecemasan(false);
+  }
 
   // Pilih bilik
   let dipilih = null;
@@ -302,7 +371,7 @@ export function mula(bekas, panel, cari, butangAras) {
   function pilih(m, fokus) {
     if (dipilih) [].concat(dipilih.material).forEach(x => x.emissive.set(0));
     dipilih = m;
-    if (!m) { panel.hidden = true; return; }
+    if (!m) { panel.hidden = true; if (typeof tapisLaluan === "function" && kecemasan.visible) tapisLaluan(null); return; }
     [].concat(m.material).forEach(x => x.emissive.copy(kelip).multiplyScalar(0.35));
     const u = m.userData, kls = u.jenis.startsWith("Kelas") && typeof guru !== "undefined"
       ? guru.filter(g => g.kelas && g.kelas.toUpperCase() === u.nama.toUpperCase()) : [];
@@ -311,6 +380,7 @@ export function mula(bekas, panel, cari, butangAras) {
       ${kls.length ? `<div>Guru kelas: ${kls.map(g => namaBtn(g.nama)).join(", ")}</div>` : ""}${penyelaras(u.nama)}`;
     panel.hidden = false;
     panel.querySelector(".tutup").onclick = () => pilih(null);
+    if (kecemasan.visible && m.userData.blok) { if (tapisLaluan(u)) return togolKecemasan(true); }
     if (fokus) {
       if (u.pandang) tetapAras(9); else if (u.blok) tetapAras(u.aras); // buka bumbung & aras atas supaya bilik kelihatan
       const p = m.getWorldPosition(new THREE.Vector3());
@@ -372,6 +442,6 @@ export function mula(bekas, panel, cari, butangAras) {
     kamera.position.set(-1, 0, 0).add(new THREE.Vector3(0.35, 0.75, 0.56).normalize().multiplyScalar(jarak));
   }
   new ResizeObserver(saiz).observe(bekas); saiz();
-  pemapar.setAnimationLoop(t => { if (!bekas.offsetParent) return; cahayaMat.opacity = 0.4 + 0.2 * Math.sin(t / 250); haloMat.opacity = 0.75 + 0.25 * Math.sin(t / 250); kawal.update(); pemapar.render(adegan, kamera); }); // henti bila halaman tersorok
+  pemapar.setAnimationLoop(t => { if (!bekas.offsetParent) return; gerakPanah(t); cahayaMat.opacity = 0.4 + 0.2 * Math.sin(t / 250); haloMat.opacity = 0.75 + 0.25 * Math.sin(t / 250); kawal.update(); pemapar.render(adegan, kamera); }); // henti bila halaman tersorok
   return { senaraiBilik: bilik.map(b => b.userData) };
 }
