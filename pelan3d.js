@@ -32,7 +32,7 @@ const BLOK = [
 const LAIN = [
   ["Surau", 600, 180, 660, 230, 3.5, "#f3ead0", "#2e9e6a"],
   ["Makmal Komputer", 668, 180, 735, 230, 3.5, "#f3ead0", "#2f6fb7"],
-  ["Pos Pengawal", 608, 324, 692, 344, 2.6, "#f3ead0", "#c0392b"],
+  ["Pos Pengawal", 630, 356, 656, 382, 2.8, "#f3ead0", "#c0392b"], // segi empat sama, sebelah pintu pagar utama
   ["Pentas Persembahan", 463, 320, 505, 410, 1.2, "#8d6e63", null], // pentas sahaja, tiada bumbung
   ["Prasekolah Az-Zahra", 537, 463, 652, 510, 3.2, "#fde2ec", "#e91e63"],
   ["Bengkel Reka Bentuk & Teknologi", 515, 556, 647, 612, 3.5, "#f3ead0", "#2f6fb7"],
@@ -185,6 +185,22 @@ export function mula(bekas, panel, cari, butangAras) {
     adegan.add(m); bilik.push(m);
     { const p = papan(nama.replace(/ \(.*/, ""), "#37474f"); p.scale.multiplyScalar(0.6); p.position.set(x, h + 3, z); adegan.add(p); }
   }
+
+  // Pagar sempadan timur: bucu Dewan Terbuka -> pintu pagar utama -> bucu Bengkel RBT (ikut lakaran guru)
+  const PAGAR = [[[790, 384], [668, 384]], [[668, 416], [664, 556]]], PINTU = [[668, 384], [668, 416]];
+  const tiangPagar = (px, py) => adegan.add(kotak(0.5, 2.2, 0.5, "#90a4ae", X(px), 1.1, Z(py)));
+  for (const [[ax, ay], [bx, by]] of PAGAR) {
+    const dx = X(bx) - X(ax), dz = Z(by) - Z(ay), pj = Math.hypot(dx, dz);
+    const p = kotak(pj, 1.8, 0.15, "#b0bec5", (X(ax) + X(bx)) / 2, 0.9, (Z(ay) + Z(by)) / 2);
+    p.rotation.y = -Math.atan2(dz, dx);
+    p.userData = { nama: "Pagar Sekolah", blok: "", aras: 1, jenis: "Pagar sempadan" };
+    adegan.add(p); bilik.push(p); tiangPagar(ax, ay); tiangPagar(bx, by);
+  }
+  { const [[ax, ay], [, by]] = PINTU, pj = Z(by) - Z(ay);
+    const g = kotak(0.25, 2, pj, "#37474f", X(ax), 1, (Z(ay) + Z(by)) / 2);
+    g.userData = { nama: "Pintu Pagar Utama", blok: "", aras: 1, jenis: "Pintu masuk utama sekolah" };
+    adegan.add(g); bilik.push(g);
+    const t = papan("Pintu Pagar Utama", "#37474f"); t.scale.multiplyScalar(0.6); t.position.set(X(ax), 4.2, (Z(ay) + Z(by)) / 2); adegan.add(t); }
 
   // Aras: sorok aras di atas aras dipilih supaya bilik di dalam boleh dilihat
   let arasMaks = 9;
