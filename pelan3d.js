@@ -25,7 +25,7 @@ const BLOK = [
   ]},
   { nama: "Blok C", y: 525, koridor: -1, tanda: "#2e9e6a", aras: [
     [["Tangga",15,35],["Prasekolah Nur Iman",35,200],["Bilik Kesihatan & Kedai Buku",262,378],["Bilik SPBT",378,438],["Tangga",493,513]],
-    [["Tangga",15,35],["Tandas Guru (P)",35,80],["Tandas Guru (L)",80,125],["Pusat Sumber Sekolah",125,262],["Bilik Gerakan",262,312],["Bimbingan & Kaunseling",312,378],["Dewan Aman",378,493],["Tangga",493,513]],
+    [["Tangga",15,35],["Tandas Guru (P)",35,80],["Tandas Guru (L)",80,125],["Pusat Sumber Sekolah",125,262],["Bilik Gerakan",262,312],["Bimbingan & Kaunseling",312,378],["Bengkel Reka Bentuk & Teknologi (RBT)",378,493],["Tangga",493,513]],
     [["Tangga",15,35],["Tandas Murid (P)",35,80],["Tandas Murid (L)",80,125],["4 Cemerlang",125,200],["4 Gemilang",200,262],["Makmal Sains 2",262,378],["Makmal Sains 1",378,493],["Tangga",493,513]],
     [["Tangga",15,35],["Tandas Murid (P)",35,125],["4 Bestari",125,200],["5 Gemilang",200,262],["5 Cemerlang",262,378],["5 Bestari",378,438],["Bilik Seni",438,493],["Tangga",493,513]],
   ]},
@@ -37,7 +37,7 @@ const LAIN = [
   ["Pos Pengawal", 630, 356, 656, 382, 2.8, KRIM, "#c0392b"], // segi empat sama, sebelah pintu pagar utama
   ["Pentas Persembahan", 463, 320, 505, 410, 1.2, "#8d6e63", null], // pentas sahaja, tiada bumbung
   ["Prasekolah Az-Zahra", 537, 463, 652, 510, 3.2, "#fde2ec", "#e91e63"],
-  ["Bengkel Reka Bentuk & Teknologi", 515, 556, 647, 612, 3.5, KRIM, ATAP],
+  ["Bangunan PPKI", 515, 556, 647, 612, 3.5, KRIM, ATAP],
   ["Anjung Santai", 160, 245, 345, 290, 3, null, MARUN, "terbuka"],
   ["Laluan Berbumbung (Blok A – Dewan)", 556, 231, 742, 255, 2.8, null, MARUN, "terbuka"],
   ["Laluan Berbumbung (ke Dewan)", 716, 196, 750, 231, 2.8, null, MARUN, "terbuka"], // lekuk di celah Makmal Komputer & Dewan // video korporat 4:13: bumbung marun, tiang besi kelabu
