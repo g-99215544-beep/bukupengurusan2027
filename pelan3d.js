@@ -41,7 +41,7 @@ const LAIN = [
   ["Anjung Santai", 160, 245, 345, 290, 3, null, MARUN, "terbuka"],
   ["Laluan Berbumbung (Blok A – Dewan)", 556, 231, 742, 255, 2.8, null, MARUN, "terbuka"],
   ["Laluan Berbumbung (ke Dewan)", 716, 196, 750, 231, 2.8, null, MARUN, "terbuka"], // lekuk di celah Makmal Komputer & Dewan // video korporat 4:13: bumbung marun, tiang besi kelabu
-  ["Dewan Terbuka Sri Aman (Tempat Berkumpul)", 748, 95, 880, 380, 7, null, ATAP, "terbuka"],
+  ["Dewan Terbuka Sri Aman (Tempat Berkumpul)", 748, 95, 880, 380, 8, null, ATAP, "terbuka"],
 ];
 
 const WARNA_TAHUN = { 1: "#f6c945", 2: "#f39c4a", 3: "#e86a5c", 4: "#a77bd8", 5: "#5aa9e6", 6: "#4cc38a" };
@@ -179,6 +179,29 @@ export function mula(bekas, panel, cari, butangAras) {
   }
   { const atap = bumbung(mx1 - mx0, mz1 - mz0, ATAP); atap.position.set(mx, 4 * H + 0.1, mzc); adegan.add(atap); bumbungObj.push(atap); }
 
+  // Dewan Sri Aman (video korporat 4:13): atas berdinding zink putih kelabu + banner, bumbung condong marun di tengah,
+  // bawah terbuka bertiang besi kelabu gelap, lantai gelanggang biru, dinding kuning di belakang (pentas)
+  function dewanSriAman(atap, w, d, x, z, h) {
+    const zink = new THREE.MeshLambertMaterial({ color: "#e4e7ea" });
+    atap.material = [zink, atap.material]; // muka pelana (hujung) zink, cerun bumbung biru kelabu
+    const bawah = 4.2, t = h - bawah, yc = bawah + t / 2;
+    adegan.add(kotak(w, t, 0.15, "#e4e7ea", x, yc, z - d / 2), kotak(w, t, 0.15, "#e4e7ea", x, yc, z + d / 2),
+      kotak(0.15, t, d, "#e4e7ea", x - w / 2, yc, z), kotak(0.15, t, d, "#e4e7ea", x + w / 2, yc, z));
+    for (const [sx, sz, pj, putar] of [[0, -1, w, false], [0, 1, w, false], [-1, 0, d, true], [1, 0, d, true]]) { // bumbung condong marun
+      const c = kotak(putar ? 2.4 : pj + 4.8, 0.12, putar ? pj : 2.4, MARUN, x + sx * (w / 2 + 1.1), bawah - 0.45, z + sz * (d / 2 + 1.1));
+      if (putar) c.rotation.z = -sx * 0.38; else c.rotation.x = sz * 0.38;
+      adegan.add(c);
+    }
+    adegan.add(kotak(w - 0.8, bawah, 0.25, KUNING, x, bawah / 2, z - d / 2 + 0.3)); // dinding kuning belakang pentas
+    const c = document.createElement("canvas"); c.width = 512; c.height = 128; const g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, 512, 128); g.fillStyle = "#c62828"; g.fillRect(0, 0, 70, 128); g.fillRect(442, 0, 70, 128);
+    g.fillStyle = "#b71c1c"; g.textAlign = "center"; g.font = "bold 30px system-ui, sans-serif"; g.fillText("DEWAN", 256, 44);
+    g.font = "bold 54px system-ui, sans-serif"; g.fillText("SRI AMAN", 256, 100);
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+    const ban = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w * 0.6, 8), Math.min(w * 0.6, 8) / 4), new THREE.MeshLambertMaterial({ map: tx }));
+    ban.position.set(x, yc + 0.2, z + d / 2 + 0.1); adegan.add(ban);
+  }
+
   for (const [nama, x0, y0, x1, y1, h, dinding, atap, jn] of LAIN) {
     const w = X(x1) - X(x0), d = Z(y1) - Z(y0), x = (X(x0) + X(x1)) / 2, z = (Z(y0) + Z(y1)) / 2;
     let m;
@@ -187,11 +210,12 @@ export function mula(bekas, panel, cari, butangAras) {
       const n = Math.max(2, Math.round(Math.max(w, d) / 4)); // tiang setiap ~4 unit
       for (let i = 0; i <= n; i++) for (const sz of [-1, 1]) {
         const f = i / n - 0.5, [px, pz] = w >= d ? [x + f * (w - 0.6), z + sz * (d / 2 - 0.3)] : [x + sz * (w / 2 - 0.3), z + f * (d - 0.6)];
-        adegan.add(kotak(0.4, h, 0.4, "#78909c", px, h / 2, pz));
+        adegan.add(kotak(0.4, h, 0.4, nama.startsWith("Dewan") ? "#4a5560" : "#78909c", px, h / 2, pz));
       }
       const r = w > d ? bumbung(w, d, atap) : bumbung(d, w, atap);
       if (w <= d) r.rotation.y = Math.PI / 2;
       r.position.set(x, h, z); adegan.add(r);
+      if (nama.startsWith("Dewan")) dewanSriAman(r, w, d, x, z, h);
     } else {
       m = kotak(w, h, d, dinding, x, h / 2, z);
       if (atap) { const r = w >= d ? bumbung(w, d, atap) : bumbung(d, w, atap);
