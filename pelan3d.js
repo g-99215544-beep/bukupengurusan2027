@@ -175,6 +175,15 @@ export function mula(bekas, panel, cari, butangAras) {
     const pintu = z => kump.add(kotak(1.8, 2.4, 0.1, "#1b2428", mx, 1.5, z));
     if (JEJANTAS["Blok A"].includes(i)) { jejantas(tepiA, mz0); pintu(mz0 - 0.05); }
     if (JEJANTAS["Blok B"].includes(i)) { jejantas(mz1, tepiB); pintu(mz1 + 0.05); }
+    if (i === 1) { // tulisan sebenar pada tembok jejantas Aras 2, menghadap pintu pagar (foto sekolah)
+      const c = document.createElement("canvas"); c.width = 1024; c.height = 128; const g = c.getContext("2d");
+      g.fillStyle = KRIM; g.fillRect(0, 0, 1024, 128); g.textAlign = "center"; g.textBaseline = "middle"; g.font = "bold 78px system-ui, sans-serif";
+      const kiri = "WE ", kanan = " SK SRI AMAN", jk = g.measureText(kiri).width, jh = g.measureText("♥").width, jn = g.measureText(kanan).width, x0 = 512 - (jk + jh + jn) / 2;
+      g.textAlign = "left"; g.fillStyle = "#1d2228"; g.fillText(kiri, x0, 68); g.fillText(kanan, x0 + jk + jh, 68); g.fillStyle = "#e53935"; g.fillText("♥", x0 + jk, 68);
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+      const pj = tepiB - mz1, lbl = new THREE.Mesh(new THREE.PlaneGeometry(pj, 1.05), new THREE.MeshLambertMaterial({ map: tx }));
+      lbl.rotation.y = Math.PI / 2; lbl.position.set(mx + LEBAR_J / 2 + 0.11, 0.8, (mz1 + tepiB) / 2); kump.add(lbl);
+    }
     adegan.add(kump); arasObj.push({ kump });
   }
   { const atap = bumbung(mx1 - mx0, mz1 - mz0, ATAP); atap.position.set(mx, 4 * H + 0.1, mzc); adegan.add(atap); bumbungObj.push(atap); }
@@ -198,8 +207,8 @@ export function mula(bekas, panel, cari, butangAras) {
     g.fillStyle = "#b71c1c"; g.textAlign = "center"; g.font = "bold 30px system-ui, sans-serif"; g.fillText("DEWAN", 256, 44);
     g.font = "bold 54px system-ui, sans-serif"; g.fillText("SRI AMAN", 256, 100);
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
-    const ban = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w * 0.6, 8), Math.min(w * 0.6, 8) / 4), new THREE.MeshLambertMaterial({ map: tx }));
-    ban.position.set(x, yc + 0.2, z + d / 2 + 0.1); adegan.add(ban);
+    const lb = Math.min(d * 0.45, 11), ban = new THREE.Mesh(new THREE.PlaneGeometry(lb, lb / 4), new THREE.MeshLambertMaterial({ map: tx }));
+    ban.rotation.y = -Math.PI / 2; ban.position.set(x - w / 2 - 0.1, yc + 0.1, z); adegan.add(ban); // dinding tepi menghadap sekolah
   }
 
   for (const [nama, x0, y0, x1, y1, h, dinding, atap, jn] of LAIN) {
@@ -222,7 +231,7 @@ export function mula(bekas, panel, cari, butangAras) {
       if (w < d) r.rotation.y = Math.PI / 2;
       r.position.set(x, h, z); adegan.add(r); }
     }
-    m.userData = { nama, blok: "", aras: 1, jenis: jn === "terbuka" ? (nama.startsWith("Laluan") ? "Laluan pejalan kaki berbumbung" : "Kawasan terbuka") : atap ? "Bangunan" : "Pentas terbuka (tiada bumbung)" };
+    m.userData = { nama, blok: "", aras: 1, ...(nama.startsWith("Dewan") && { pandang: [-22, 9, 4] }), jenis: jn === "terbuka" ? (nama.startsWith("Laluan") ? "Laluan pejalan kaki berbumbung" : "Kawasan terbuka") : atap ? "Bangunan" : "Pentas terbuka (tiada bumbung)" };
     adegan.add(m); bilik.push(m);
     { const p = papan(nama.replace(/ \(.*/, ""), "#37474f"); p.scale.multiplyScalar(0.6); p.position.set(x, h + 3, z); adegan.add(p); }
   }
