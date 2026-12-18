@@ -57,6 +57,13 @@ function jenis(n) {
   if (/Kantin/.test(n)) return ["Kantin", "#ffb74d"];
   return ["Bilik Khas", "#90caf9"];
 }
+// Bilik -> nama JK dalam ajk.js (untuk papar penyelaras bila bilik ditekan)
+const JK_BILIK = [[/^Bilik Muzik/, "JK Bilik Muzik"], [/^Studio/, "JK Bilik Digital Studio"], [/^Bilik Guru/, "JK Bilik Guru"],
+  [/j-QAF/i, "JK j-QAF"], [/Pemulihan/, "JK Bilik Pemulihan"], [/Bahasa Cina/, "JK Bilik Bahasa Cina"], [/Mesyuarat/, "JK Bilik Mesyuarat"],
+  [/Kantin/, "JK Kantin"], [/Pusat Sumber/, "JK Pusat Sumber Sekolah"], [/Bilik Gerakan/, "JK Bilik Gerakan"],
+  [/Kaunseling/, "JK Bilik Kaunseling"], [/Makmal Sains/, "JK Bilik Makmal Sains"], [/Bilik Seni/, "JK Bilik PSV"],
+  [/Makmal Komputer/, "JK Bilik Makmal Komputer"], [/^Surau/, "JK Surau"], [/Reka Bentuk/, "JK Bilik RBT"], [/SPBT/, "JK SPBT"],
+  [/^Prasekolah/, "Prasekolah"]];
 const namaPenuh = n => ({ TL: "Tandas Lelaki", TP: "Tandas Perempuan" })[n] || n;
 
 // Label teks pada dinding / papan tanda
@@ -286,6 +293,12 @@ export function mula(bekas, panel, cari, butangAras) {
   // Pilih bilik
   let dipilih = null;
   const kelip = new THREE.Color("#ffeb3b");
+  function penyelaras(nama) { // guna SEMUA_JK & namaBtn dari index.html
+    const k = JK_BILIK.find(([re]) => re.test(nama)), j = k && typeof SEMUA_JK !== "undefined" && SEMUA_JK.find(x => x.nama === k[1]);
+    if (!j) return "";
+    const ahli = j.ahli.slice(0, 2).map(([peranan, n]) => `<div>${peranan}: ${[].concat(n).map(x => namaBtn(x)).join(", ")}</div>`).join("");
+    return ahli + `<div><button type="button" class="tugas" data-jk="${j.nama}">${j.nama}</button></div>`;
+  }
   function pilih(m, fokus) {
     if (dipilih) [].concat(dipilih.material).forEach(x => x.emissive.set(0));
     dipilih = m;
@@ -295,7 +308,7 @@ export function mula(bekas, panel, cari, butangAras) {
       ? guru.filter(g => g.kelas && g.kelas.toUpperCase() === u.nama.toUpperCase()) : [];
     panel.innerHTML = `<button type="button" class="tutup" aria-label="Tutup">✕</button><b>${u.nama}</b>
       <div class="muted">${[u.blok, u.blok && "Aras " + u.aras, u.jenis].filter(Boolean).join(" · ")}</div>
-      ${kls.length ? `<div>Guru kelas: ${kls.map(g => namaBtn(g.nama)).join(", ")}</div>` : ""}`;
+      ${kls.length ? `<div>Guru kelas: ${kls.map(g => namaBtn(g.nama)).join(", ")}</div>` : ""}${penyelaras(u.nama)}`;
     panel.hidden = false;
     panel.querySelector(".tutup").onclick = () => pilih(null);
     if (fokus) {
