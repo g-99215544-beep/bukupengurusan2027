@@ -6,22 +6,24 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 const S = 0.1, CX = 460, CY = 350;            // skala & pusat pelan (piksel)
 const X = px => (px - CX) * S, Z = py => (py - CY) * S;
 const H = 3.3, DALAM = 7, KORIDOR = 2.4;       // tinggi aras, dalam bilik, lebar koridor (unit ~ meter)
+// Warna sebenar bangunan (video korporat): dinding krim, tiang & pagar biru, bumbung biru kelabu, laluan berbumbung marun
+const KRIM = "#f2dca0", BIRU = "#2f7fd0", ATAP = "#56769e", MARUN = "#a3433a";
 
 // koridor: 1 = koridor di sebelah selatan (+z), -1 = utara; Blok A & B menghadap menara tangga.
 // Setiap blok: aras dari bawah (Aras 1) ke atas. Bilik: [nama, x0, x1] dalam piksel pelan.
 const BLOK = [
-  { nama: "Blok A", y: 174, koridor: 1, bumbung: "#2f6fb7", aras: [
+  { nama: "Blok A", y: 174, koridor: 1, tanda: BIRU, aras: [
     [["Bilik Muzik",35,105],["Tangga",105,140],["Studio",140,190],["Stor Sukan",190,228],["Bilik Guru",228,396],["Tangga",396,440],["TL",440,480],["TP",480,510],["Stor Sukan",510,560]],
-    [["Bilik j-QAF",35,105],["Tangga",105,140],["1 Bestari",140,228],["1 Cemerlang",228,313],["1 Gemilang",313,396],["Tangga",396,440],["Stor",440,480],["Tandas",480,590]],
-    [["Kelas Pemulihan",35,105],["Tangga",105,140],["2 Bestari",140,228],["2 Cemerlang",228,313],["2 Gemilang",313,396],["Tangga",396,440],["Bilik Bahasa Cina",440,590]],
+    [["Bilik j-QAF",35,105],["Tangga",105,140],["1 Bestari",140,228],["1 Cemerlang",228,313],["1 Gemilang",313,396],["Tangga",396,440],["Stor",440,480],["Tandas",480,560]],
+    [["Kelas Pemulihan",35,105],["Tangga",105,140],["2 Bestari",140,228],["2 Cemerlang",228,313],["2 Gemilang",313,396],["Tangga",396,440],["Bilik Bahasa Cina",440,560]],
   ]},
-  { nama: "Blok B", y: 365, koridor: -1, bumbung: "#e07b39", aras: [
+  { nama: "Blok B", y: 365, koridor: -1, tanda: "#e07b39", aras: [
     [["TL",35,65],["Tangga",65,80],["Stor",80,105],["Ruang Persediaan",105,180],["Kantin Sekolah",180,440]],
     [["TP",35,65],["Tangga",65,80],["3 Bestari",80,180],["Bilik Mesyuarat",180,268],["Pejabat Sekolah & Bilik GB",268,368],["Bilik PK",368,440]],
     [["TL",35,65],["Tangga",65,80],["3 Cemerlang",80,180],["3 Gemilang",180,268],["6 Cemerlang",268,368],["6 Bestari",368,440]],
     [["TP",35,65],["Tangga",65,80],["War Room",80,212],["Maker Lab",212,316],["Bilik Aktiviti PAK21",316,440]],
   ]},
-  { nama: "Blok C", y: 525, koridor: -1, bumbung: "#2e9e6a", aras: [
+  { nama: "Blok C", y: 525, koridor: -1, tanda: "#2e9e6a", aras: [
     [["Tangga",15,35],["Prasekolah Nur Iman",35,200],["Bilik Kesihatan & Kedai Buku",262,378],["Bilik SPBT",378,438],["Tangga",493,513]],
     [["Tangga",15,35],["Tandas Guru (P)",35,80],["Tandas Guru (L)",80,125],["Pusat Sumber Sekolah",125,262],["Bilik Gerakan",262,312],["Bimbingan & Kaunseling",312,378],["Dewan Aman",378,493],["Tangga",493,513]],
     [["Tangga",15,35],["Tandas Murid (P)",35,80],["Tandas Murid (L)",80,125],["4 Cemerlang",125,200],["4 Gemilang",200,262],["Makmal Sains 2",262,378],["Makmal Sains 1",378,493],["Tangga",493,513]],
@@ -30,14 +32,14 @@ const BLOK = [
 ];
 // Bangunan lain (satu aras): [nama, x0, y0, x1, y1, tinggi, warna dinding, warna bumbung, jenis]
 const LAIN = [
-  ["Surau", 600, 180, 660, 230, 3.5, "#f3ead0", "#2e9e6a"],
-  ["Makmal Komputer", 668, 180, 735, 230, 3.5, "#f3ead0", "#2f6fb7"],
-  ["Pos Pengawal", 630, 356, 656, 382, 2.8, "#f3ead0", "#c0392b"], // segi empat sama, sebelah pintu pagar utama
+  ["Surau", 600, 180, 660, 230, 3.5, KRIM, "#2e8b57"],
+  ["Makmal Komputer", 668, 180, 735, 230, 3.5, KRIM, ATAP],
+  ["Pos Pengawal", 630, 356, 656, 382, 2.8, KRIM, "#c0392b"], // segi empat sama, sebelah pintu pagar utama
   ["Pentas Persembahan", 463, 320, 505, 410, 1.2, "#8d6e63", null], // pentas sahaja, tiada bumbung
   ["Prasekolah Az-Zahra", 537, 463, 652, 510, 3.2, "#fde2ec", "#e91e63"],
-  ["Bengkel Reka Bentuk & Teknologi", 515, 556, 647, 612, 3.5, "#f3ead0", "#2f6fb7"],
-  ["Anjung Santai", 160, 245, 345, 290, 3, null, "#e07b39", "terbuka"],
-  ["Dewan Terbuka Sri Aman (Tempat Berkumpul)", 748, 95, 880, 380, 7, null, "#5d7fa3", "terbuka"],
+  ["Bengkel Reka Bentuk & Teknologi", 515, 556, 647, 612, 3.5, KRIM, ATAP],
+  ["Anjung Santai", 160, 245, 345, 290, 3, null, MARUN, "terbuka"],
+  ["Dewan Terbuka Sri Aman (Tempat Berkumpul)", 748, 95, 880, 380, 7, null, ATAP, "terbuka"],
 ];
 
 const WARNA_TAHUN = { 1: "#f6c945", 2: "#f39c4a", 3: "#e86a5c", 4: "#a77bd8", 5: "#5aa9e6", 6: "#4cc38a" };
@@ -56,10 +58,11 @@ function jenis(n) {
 const namaPenuh = n => ({ TL: "Tandas Lelaki", TP: "Tandas Perempuan" })[n] || n;
 
 // Label teks pada dinding / papan tanda
-function teksTekstur(teks, latar, lebar = 256, tinggi = 128, fon = 30) {
+function teksTekstur(teks, latar, lebar = 256, tinggi = 128, fon = 30, jalur) {
   const c = document.createElement("canvas"); c.width = lebar; c.height = tinggi;
   const g = c.getContext("2d");
   if (latar) { g.fillStyle = latar; g.fillRect(0, 0, lebar, tinggi); }
+  if (jalur) { g.fillStyle = jalur; g.fillRect(0, 0, lebar, tinggi * 0.16); }
   if (teks === "Tangga") { g.strokeStyle = "#cfd8dc"; g.lineWidth = 6; for (let i = 0; i < 9; i++) { const y = tinggi - i * tinggi / 8; g.beginPath(); g.moveTo(0, y); g.lineTo(lebar, y); g.stroke(); } }
   g.fillStyle = latar ? "#1d2622" : "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
   g.font = `bold ${fon}px system-ui, sans-serif`;
@@ -131,12 +134,13 @@ export function mula(bekas, panel, cari, butangAras) {
       // Tembok pengadang koridor (dibuka di sambungan jejantas) + tembok di kedua-dua hujung koridor
       const zPagar = zKor + k * (KORIDOR / 2 + 0.1);
       const buka = (JEJANTAS[blok.nama] || []).includes(i) ? [[xMin, mx - LEBAR_J / 2], [mx + LEBAR_J / 2, xMax]] : [[xMin, xMax]];
-      for (const [a, b] of buka) kump.add(kotak(b - a, 1, 0.15, "#2f6fb7", (a + b) / 2, 0.8, zPagar));
-      for (const x of [xMin - 0.1, xMax + 0.1]) kump.add(kotak(0.15, 1, KORIDOR + 0.2, "#2f6fb7", x, 0.8, zKor + k * 0.1));
+      for (const [a, b] of buka) kump.add(kotak(b - a, 1, 0.15, BIRU, (a + b) / 2, 0.8, zPagar));
+      for (const x of [xMin - 0.1, xMax + 0.1]) kump.add(kotak(0.15, 1, KORIDOR + 0.2, BIRU, x, 0.8, zKor + k * 0.1));
+      for (const x of new Set(senarai.flatMap(([, a, b]) => [X(a), X(b)]))) kump.add(kotak(0.35, H - 0.3, 0.35, BIRU, x, 0.3 + (H - 0.3) / 2, zPagar)); // tiang koridor
       for (const [nama, a, b] of senarai) {
         const w = X(b) - X(a) - 0.15, [jn, warna] = jenis(nama), penuh = namaPenuh(nama);
-        const lbl = new THREE.MeshLambertMaterial({ map: teksTekstur(penuh, warna, Math.max(128, Math.round(w * 40)), 120, 26) });
-        const dinding = new THREE.MeshLambertMaterial({ color: "#f3ead0" });
+        const lbl = new THREE.MeshLambertMaterial({ map: teksTekstur(penuh, KRIM, Math.max(128, Math.round(w * 40)), 120, 26, warna) }); // dinding krim + jalur warna kategori
+        const dinding = new THREE.MeshLambertMaterial({ color: KRIM });
         const m = new THREE.Mesh(new THREE.BoxGeometry(w, H - 0.4, DALAM), [dinding, dinding, new THREE.MeshLambertMaterial({ map: teksTekstur(penuh, warna, Math.max(128, Math.round(w * 40)), Math.round(DALAM * 40), 26) }), dinding, lbl, lbl.clone()]);
         m.position.set((X(a) + X(b)) / 2, 0.3 + (H - 0.4) / 2, zBilik);
         m.userData = { nama: penuh, blok: blok.nama, aras: i + 1, jenis: jn };
@@ -144,9 +148,9 @@ export function mula(bekas, panel, cari, butangAras) {
       }
       adegan.add(kump); arasObj.push({ kump, blok: blok.nama });
     });
-    const atap = bumbung(lebar, DALAM + KORIDOR, blok.bumbung);
+    const atap = bumbung(lebar, DALAM + KORIDOR, ATAP);
     atap.position.set(xm, blok.aras.length * H + 0.1, z0); atap.userData.lantai = blok.aras.length;
-    const tanda = papan(blok.nama, blok.bumbung); tanda.position.set(xm, blok.aras.length * H + 4.2, z0);
+    const tanda = papan(blok.nama, blok.tanda); tanda.position.set(xm, blok.aras.length * H + 4.2, z0);
     adegan.add(atap, tanda); bumbungObj.push(atap, tanda); tanda.userData.lantai = blok.aras.length;
   }
   // Menara tangga di antara Blok A & B (Aras 1–4) + jejantas: Blok A <-> menara (Aras 2–3), menara <-> Blok B (Aras 2–4)
@@ -158,7 +162,7 @@ export function mula(bekas, panel, cari, butangAras) {
     m.userData = { nama: "Menara Tangga", blok: "Antara Blok A & B", aras: i + 1, jenis: "Jejantas ke Blok A (Aras 2–3) & Blok B (Aras 2–4)", pandang: [26, 9, 3] };
     kump.add(m); bilik.push(m);
     const jejantas = (za, zb) => { const d = zb - za, zc = (za + zb) / 2, t = LEBAR_J / 2; // lantai + tembok di kedua-dua tepi
-      kump.add(kotak(LEBAR_J, 0.25, d, "#cfd8dc", mx, 0.15, zc), kotak(0.15, 1.1, d, "#2f6fb7", mx - t, 0.8, zc), kotak(0.15, 1.1, d, "#2f6fb7", mx + t, 0.8, zc)); };
+      kump.add(kotak(LEBAR_J, 0.25, d, "#cfd8dc", mx, 0.15, zc), kotak(0.15, 1.1, d, BIRU, mx - t, 0.8, zc), kotak(0.15, 1.1, d, BIRU, mx + t, 0.8, zc)); };
     const pintu = z => kump.add(kotak(1.8, 2.4, 0.1, "#1b2428", mx, 1.5, z));
     if (JEJANTAS["Blok A"].includes(i)) { jejantas(tepiA, mz0); pintu(mz0 - 0.05); }
     if (JEJANTAS["Blok B"].includes(i)) { jejantas(mz1, tepiB); pintu(mz1 + 0.05); }
@@ -187,7 +191,7 @@ export function mula(bekas, panel, cari, butangAras) {
   }
 
   // Pagar sempadan timur: bucu Dewan Terbuka -> pintu pagar utama -> bucu Bengkel RBT (ikut lakaran guru)
-  const PAGAR = [[[790, 384], [668, 384]], [[668, 416], [664, 556]]], PINTU = [[668, 384], [668, 416]];
+  const PAGAR = [[[790, 384], [668, 384]], [[668, 448], [664, 556]]], PINTU = [[668, 384], [668, 448]];
   const tiangPagar = (px, py) => adegan.add(kotak(0.5, 2.2, 0.5, "#90a4ae", X(px), 1.1, Z(py)));
   for (const [[ax, ay], [bx, by]] of PAGAR) {
     const dx = X(bx) - X(ax), dz = Z(by) - Z(ay), pj = Math.hypot(dx, dz);
@@ -197,7 +201,7 @@ export function mula(bekas, panel, cari, butangAras) {
     adegan.add(p); bilik.push(p); tiangPagar(ax, ay); tiangPagar(bx, by);
   }
   { const [[ax, ay], [, by]] = PINTU, pj = Z(by) - Z(ay);
-    const g = kotak(0.25, 2, pj, "#37474f", X(ax), 1, (Z(ay) + Z(by)) / 2);
+    const g = kotak(0.3, 2.6, pj, "#37474f", X(ax), 1.3, (Z(ay) + Z(by)) / 2);
     g.userData = { nama: "Pintu Pagar Utama", blok: "", aras: 1, jenis: "Pintu masuk utama sekolah" };
     adegan.add(g); bilik.push(g);
     const t = papan("Pintu Pagar Utama", "#37474f"); t.scale.multiplyScalar(0.6); t.position.set(X(ax), 4.2, (Z(ay) + Z(by)) / 2); adegan.add(t); }
