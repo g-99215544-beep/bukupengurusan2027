@@ -39,6 +39,7 @@ const LAIN = [
   ["Prasekolah Az-Zahra", 537, 463, 652, 510, 3.2, "#fde2ec", "#e91e63"],
   ["Bengkel Reka Bentuk & Teknologi", 515, 556, 647, 612, 3.5, KRIM, ATAP],
   ["Anjung Santai", 160, 245, 345, 290, 3, null, MARUN, "terbuka"],
+  ["Laluan Berbumbung (Blok A – Dewan)", 556, 231, 750, 255, 2.8, null, MARUN, "terbuka"], // video korporat 4:13: bumbung marun, tiang besi kelabu
   ["Dewan Terbuka Sri Aman (Tempat Berkumpul)", 748, 95, 880, 380, 7, null, ATAP, "terbuka"],
 ];
 
@@ -182,7 +183,11 @@ export function mula(bekas, panel, cari, butangAras) {
     let m;
     if (jn === "terbuka") { // tiang + bumbung, lantai gelanggang
       m = kotak(w, 0.2, d, nama.startsWith("Dewan") ? "#3f7fbf" : "#bcaaa4", x, 0.1, z);
-      for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1]]) adegan.add(kotak(0.4, h, 0.4, "#78909c", x + sx * (w / 2 - 0.3), h / 2, z + sz * (d / 2 - 0.3)));
+      const n = Math.max(2, Math.round(Math.max(w, d) / 4)); // tiang setiap ~4 unit
+      for (let i = 0; i <= n; i++) for (const sz of [-1, 1]) {
+        const f = i / n - 0.5, [px, pz] = w >= d ? [x + f * (w - 0.6), z + sz * (d / 2 - 0.3)] : [x + sz * (w / 2 - 0.3), z + f * (d - 0.6)];
+        adegan.add(kotak(0.4, h, 0.4, "#78909c", px, h / 2, pz));
+      }
       const r = w > d ? bumbung(w, d, atap) : bumbung(d, w, atap);
       if (w <= d) r.rotation.y = Math.PI / 2;
       r.position.set(x, h, z); adegan.add(r);
@@ -192,7 +197,7 @@ export function mula(bekas, panel, cari, butangAras) {
       if (w < d) r.rotation.y = Math.PI / 2;
       r.position.set(x, h, z); adegan.add(r); }
     }
-    m.userData = { nama, blok: "", aras: 1, jenis: jn === "terbuka" ? "Kawasan terbuka" : atap ? "Bangunan" : "Pentas terbuka (tiada bumbung)" };
+    m.userData = { nama, blok: "", aras: 1, jenis: jn === "terbuka" ? (nama.startsWith("Laluan") ? "Laluan pejalan kaki berbumbung" : "Kawasan terbuka") : atap ? "Bangunan" : "Pentas terbuka (tiada bumbung)" };
     adegan.add(m); bilik.push(m);
     { const p = papan(nama.replace(/ \(.*/, ""), "#37474f"); p.scale.multiplyScalar(0.6); p.position.set(x, h + 3, z); adegan.add(p); }
   }
