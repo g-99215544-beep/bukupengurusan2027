@@ -118,6 +118,9 @@ export function mula(bekas, panel, cari, butangAras) {
   }
 
   const bilik = [], arasObj = [], bumbungObj = [];
+  const mx0 = X(396), mx1 = X(440), mz0 = Z(248), mz1 = Z(288), mx = (mx0 + mx1) / 2, mzc = (mz0 + mz1) / 2;
+  // Aras (indeks dari 0) yang ada jejantas ke menara: pagar koridor dibuka di situ
+  const JEJANTAS = { "Blok A": [1, 2], "Blok B": [1, 2, 3] }, LEBAR_J = 2.4;
   for (const blok of BLOK) {
     const k = blok.koridor || 1, z0 = Z(blok.y), zBilik = z0 - k * KORIDOR / 2, zKor = z0 + k * DALAM / 2;
     const xMin = Math.min(...blok.aras.flat().map(b => X(b[1]))), xMax = Math.max(...blok.aras.flat().map(b => X(b[2])));
@@ -125,7 +128,11 @@ export function mula(bekas, panel, cari, butangAras) {
     blok.aras.forEach((senarai, i) => {
       const kump = new THREE.Group(); kump.userData.aras = i + 1; kump.position.y = i * H;
       kump.add(kotak(lebar + 0.4, 0.3, DALAM + KORIDOR + 0.4, "#eceff1", xm, 0.15, z0));                  // lantai
-      const pagar = kotak(lebar, 1, 0.15, "#2f6fb7", xm, 0.8, zKor + k * (KORIDOR / 2 + 0.1)); kump.add(pagar);  // pagar koridor
+      // Tembok pengadang koridor (dibuka di sambungan jejantas) + tembok di kedua-dua hujung koridor
+      const zPagar = zKor + k * (KORIDOR / 2 + 0.1);
+      const buka = (JEJANTAS[blok.nama] || []).includes(i) ? [[xMin, mx - LEBAR_J / 2], [mx + LEBAR_J / 2, xMax]] : [[xMin, xMax]];
+      for (const [a, b] of buka) kump.add(kotak(b - a, 1, 0.15, "#2f6fb7", (a + b) / 2, 0.8, zPagar));
+      for (const x of [xMin - 0.1, xMax + 0.1]) kump.add(kotak(0.15, 1, KORIDOR + 0.2, "#2f6fb7", x, 0.8, zKor + k * 0.1));
       for (const [nama, a, b] of senarai) {
         const w = X(b) - X(a) - 0.15, [jn, warna] = jenis(nama), penuh = namaPenuh(nama);
         const lbl = new THREE.MeshLambertMaterial({ map: teksTekstur(penuh, warna, Math.max(128, Math.round(w * 40)), 120, 26) });
@@ -143,7 +150,6 @@ export function mula(bekas, panel, cari, butangAras) {
     adegan.add(atap, tanda); bumbungObj.push(atap, tanda); tanda.userData.lantai = blok.aras.length;
   }
   // Menara tangga di antara Blok A & B (Aras 1–4) + jejantas: Blok A <-> menara (Aras 2–3), menara <-> Blok B (Aras 2–4)
-  const mx0 = X(396), mx1 = X(440), mz0 = Z(248), mz1 = Z(288), mx = (mx0 + mx1) / 2, mzc = (mz0 + mz1) / 2;
   const tepiA = Z(BLOK[0].y) + (DALAM + KORIDOR) / 2, tepiB = Z(BLOK[1].y) - (DALAM + KORIDOR) / 2;
   for (let i = 0; i < 4; i++) {
     const kump = new THREE.Group(); kump.userData.aras = i + 1; kump.position.y = i * H;
@@ -151,10 +157,11 @@ export function mula(bekas, panel, cari, butangAras) {
     m.position.set(mx, H / 2, mzc);
     m.userData = { nama: "Menara Tangga", blok: "Antara Blok A & B", aras: i + 1, jenis: "Jejantas ke Blok A (Aras 2–3) & Blok B (Aras 2–4)", pandang: [26, 9, 3] };
     kump.add(m); bilik.push(m);
-    const jejantas = (za, zb) => { const d = zb - za, zc = (za + zb) / 2;
-      kump.add(kotak(2.4, 0.25, d, "#cfd8dc", mx, 0.15, zc), kotak(0.12, 1, d, "#2f6fb7", mx - 1.2, 0.75, zc), kotak(0.12, 1, d, "#2f6fb7", mx + 1.2, 0.75, zc)); };
-    if (i === 1 || i === 2) jejantas(tepiA, mz0);
-    if (i >= 1) jejantas(mz1, tepiB);
+    const jejantas = (za, zb) => { const d = zb - za, zc = (za + zb) / 2, t = LEBAR_J / 2; // lantai + tembok di kedua-dua tepi
+      kump.add(kotak(LEBAR_J, 0.25, d, "#cfd8dc", mx, 0.15, zc), kotak(0.15, 1.1, d, "#2f6fb7", mx - t, 0.8, zc), kotak(0.15, 1.1, d, "#2f6fb7", mx + t, 0.8, zc)); };
+    const pintu = z => kump.add(kotak(1.8, 2.4, 0.1, "#1b2428", mx, 1.5, z));
+    if (JEJANTAS["Blok A"].includes(i)) { jejantas(tepiA, mz0); pintu(mz0 - 0.05); }
+    if (JEJANTAS["Blok B"].includes(i)) { jejantas(mz1, tepiB); pintu(mz1 + 0.05); }
     adegan.add(kump); arasObj.push({ kump });
   }
   { const atap = bumbung(mx1 - mx0, mz1 - mz0, "#263238"); atap.position.set(mx, 4 * H + 0.1, mzc); adegan.add(atap); bumbungObj.push(atap); }
