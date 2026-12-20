@@ -1777,61 +1777,61 @@ window.AJK={
       ]
      ],
      [
-      "Bola Sepak",
+      "Pasukan Sekolah Bola Sepak",
       [
        "MUHAMMAD IHSAN B. SHAIK ALI"
       ]
      ],
      [
-      "Bola Baling (L)",
+      "Pasukan Sekolah Bola Baling (L)",
       [
        "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
       ]
      ],
      [
-      "Bola Baling (P)",
+      "Pasukan Sekolah Bola Baling (P)",
       [
        "NUR ELYIA BT. MOHD. ZIN"
       ]
      ],
      [
-      "Bola Jaring",
+      "Pasukan Sekolah Bola Jaring",
       [
        "NUR HAZIERAH BINTI AZMI"
       ]
      ],
      [
-      "Sepak Takraw",
+      "Pasukan Sekolah Sepak Takraw",
       [
        "MUHAMMAD AMMAR BIN MUSTAFFA"
       ]
      ],
      [
-      "Tunas Ragbi",
+      "Pasukan Sekolah Tunas Ragbi",
       [
        "WAN AHMAD BIN WAN IBRAHIM"
       ]
      ],
      [
-      "Olahraga",
+      "Pasukan Sekolah Olahraga",
       [
        "ABDUL HAADI BIN M ROSLAN"
       ]
      ],
      [
-      "Catur",
+      "Pasukan Sekolah Catur",
       [
        "MAGALETCHUMI A/P VEERAPPEN"
       ]
      ],
      [
-      "E-Sport",
+      "Pasukan Sekolah E-Sport",
       [
        "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
       ]
      ],
      [
-      "Raket",
+      "Pasukan Sekolah Raket",
       [
        "MUHAMMAD YASIN BIN ABDUL AZIZ"
       ]
@@ -2120,13 +2120,13 @@ window.AJK={
     "nama": "JK Bola Sepak",
     "ahli": [
      [
-      "Ketua",
+      "Ketua 1M1S",
       [
        "MUHAMMAD IHSAN B. SHAIK ALI"
       ]
      ],
      [
-      "Ahli",
+      "AJK 1M1S",
       [
        "ABDUL HAADI BIN M ROSLAN",
        "MOHAMAD SOLEHULHAFIZ B. MOHD. SUHAIMI",
@@ -2137,13 +2137,13 @@ window.AJK={
       ]
      ],
      [
-      "Pengurus",
+      "Pengurus Pasukan Sekolah",
       [
        "MOHAMAD SOLEHULHAFIZ B. MOHD. SUHAIMI"
       ]
      ],
      [
-      "Jurulatih",
+      "Jurulatih Pasukan Sekolah",
       [
        "MUHAMMAD IHSAN B. SHAIK ALI"
       ]
@@ -2154,13 +2154,13 @@ window.AJK={
     "nama": "Olahraga",
     "ahli": [
      [
-      "Ketua",
+      "Ketua 1M1S",
       [
        "PUNITHA A/P MUNUSAMY"
       ]
      ],
      [
-      "Ahli",
+      "AJK 1M1S",
       [
        "NG SHI HUI",
        "NUR SYAFIQAH BINTI NIZAMDIN",
@@ -2171,13 +2171,13 @@ window.AJK={
       ]
      ],
      [
-      "Pengurus (Olahraga/Merentas Desa)",
+      "Pengurus Pasukan Sekolah (Olahraga/Merentas Desa)",
       [
        "AFFIQ NAQIUDDIN BIN ALIAS"
       ]
      ],
      [
-      "Jurulatih",
+      "Jurulatih Pasukan Sekolah",
       [
        "ABDUL HAADI BIN M ROSLAN"
       ]
@@ -2188,13 +2188,13 @@ window.AJK={
     "nama": "JK Bola Baling",
     "ahli": [
      [
-      "Ketua",
+      "Ketua 1M1S",
       [
        "VINEETA A/P SINGARAVELOO"
       ]
      ],
      [
-      "Ahli",
+      "AJK 1M1S",
       [
        "RADHIAH BINTI ZAINON",
        "CHIN YAN NING",
@@ -2205,13 +2205,13 @@ window.AJK={
       ]
      ],
      [
-      "Pengurus",
+      "Pengurus Pasukan Sekolah",
       [
        "NUR ELYIA BT. MOHD. ZIN"
       ]
      ],
      [
-      "Jurulatih",
+      "Jurulatih Pasukan Sekolah",
       [
        "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
       ]
@@ -2222,13 +2222,13 @@ window.AJK={
     "nama": "Bola Jaring",
     "ahli": [
      [
-      "Ketua",
+      "Ketua 1M1S",
       [
        "NUR ELYIA BT. MOHD. ZIN"
       ]
      ],
      [
-      "Ahli",
+      "AJK 1M1S",
       [
        "NUR HAZIERAH BINTI AZMI",
        "NUR HIDAYAH BINTI ABDUL JALIL",
@@ -2238,13 +2238,13 @@ window.AJK={
       ]
      ],
      [
-      "Pengurus",
+      "Pengurus Pasukan Sekolah",
       [
        "NUR IZZANY BINTI MOHD"
       ]
      ],
      [
-      "Jurulatih",
+      "Jurulatih Pasukan Sekolah",
       [
        "NUR HAZIERAH BINTI AZMI"
       ]
@@ -2255,13 +2255,13 @@ window.AJK={
     "nama": "Raket",
     "ahli": [
      [
-      "Ketua",
+      "Ketua 1M1S",
       [
        "RENUKHA A/P NALLASAMY"
       ]
      ],
      [
-      "Ahli",
+      "AJK 1M1S",
       [
        "MUHAMMAD YASIN BIN ABDUL AZIZ",
        "MUHAMMAD AMMAR BIN MUSTAFFA",
@@ -2277,13 +2277,13 @@ window.AJK={
     "nama": "Pickleball",
     "ahli": [
      [
-      "Pengurus",
+      "Pengurus Pasukan Sekolah",
       [
        "MOHAMAD SOLEHULHAFIZ B. MOHD. SUHAIMI"
       ]
      ],
      [
-      "Jurulatih",
+      "Jurulatih Pasukan Sekolah",
       [
        "MUHAMMAD YASIN BIN ABDUL AZIZ"
       ]
@@ -2294,13 +2294,13 @@ window.AJK={
     "nama": "Sepak Takraw",
     "ahli": [
      [
-      "Pengurus",
+      "Pengurus Pasukan Sekolah",
       [
        "MUHAMMAD NABIL 'ALI BIN MOHD FAKHREY"
       ]
      ],
      [
-      "Jurulatih",
+      "Jurulatih Pasukan Sekolah",
       [
        "MUHAMMAD AMMAR BIN MUSTAFFA"
       ]
@@ -2311,13 +2311,13 @@ window.AJK={
     "nama": "Tunas Ragbi",
     "ahli": [
      [
-      "Pengurus",
+      "Pengurus Pasukan Sekolah",
       [
        "AFFIQ NAQIUDDIN BIN ALIAS"
       ]
      ],
      [
-      "Jurulatih",
+      "Jurulatih Pasukan Sekolah",
       [
        "WAN AHMAD BIN WAN IBRAHIM"
       ]
@@ -2328,13 +2328,13 @@ window.AJK={
     "nama": "JK Catur",
     "ahli": [
      [
-      "Pengurus",
+      "Pengurus Pasukan Sekolah",
       [
        "MAGALETCHUMI A/P VEERAPPEN"
       ]
      ],
      [
-      "Jurulatih",
+      "Jurulatih Pasukan Sekolah",
       [
        "NUR IZZATI BINTI MOHD KHALIL"
       ]
@@ -2345,13 +2345,13 @@ window.AJK={
     "nama": "E-Sport",
     "ahli": [
      [
-      "Pengurus",
+      "Pengurus Pasukan Sekolah",
       [
        "MUHAMMAD IHSAN B. SHAIK ALI"
       ]
      ],
      [
-      "Jurulatih",
+      "Jurulatih Pasukan Sekolah",
       [
        "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI"
       ]
