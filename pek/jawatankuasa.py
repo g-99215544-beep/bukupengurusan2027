@@ -121,6 +121,11 @@ MURID = {
     "JK PPDa": (229, "PPDa", "program gaya hidup sihat dan pendidikan pencegahan dadah"),
     "JK Pengawas & Disiplin": (230, "Pengawas & Disiplin", "latihan pengawas dan pemantauan disiplin murid"),
     "JK SPBT": (231, "SPBT", "agihan, semakan dan pemulangan buku teks pinjaman"),
+    # HEM 2027 (fail Cg Sharimah)
+    "JK Induk HEM": (219, "HEM", "program kebajikan dan pembangunan sahsiah murid"),
+    "JK Disiplin Murid": (224, "Disiplin Murid", "pemantauan disiplin, pengawas dan siasatan kes murid"),
+    "JK Bantuan & Kebajikan / PIBKS": (222, "Bantuan & Kebajikan", "agihan bantuan, RMT, BUDIMAS dan kerjasama PIBKS"),
+    "JK 3K": (221, "3K", "keselamatan, kesihatan, kebersihan dan keceriaan sekolah"),
 }
 
 KOKU = {
@@ -149,6 +154,19 @@ KOKU = {
     "Sukan": (13, "Sukan", "penyertaan, jadual acara dan laporan kejohanan sukan"),
     "Tunas Kadet Remaja": (139, "Tunas Kadet Remaja", "latihan kawad kaki, kerja berpasukan dan khidmat masyarakat"),
     "Unit Beruniform": (82, "Unit Beruniform", "perjumpaan dan pelaporan aktiviti semua unit beruniform"),
+    # Koko 2027 (fail Sir Sanggara)
+    "Pembangunan Sukan": (120, "Pembangunan Sukan", "pasukan sekolah, latihan dan penyertaan pertandingan"),
+    "Sukan Tahunan": (13, "Sukan Tahunan", "persediaan rumah sukan dan kejohanan sukan tahunan"),
+    "PAJSK, Pengiktirafan, Penyertaan & Penganjuran": (147, "PAJSK", "rekod PAJSK, pengiktirafan dan penyertaan pertandingan"),
+    "RIMUP": (258, "RIMUP", "program perpaduan murid pelbagai kaum dan sekolah"),
+    "Cyber Kids": (80, "Cyber Kids", "aktiviti komputer, pengekodan dan keselamatan siber murid"),
+    "Kelab Kesenian": (145, "Kelab Kesenian", "latihan muzik, tarian dan persembahan murid"),
+    "Kelab TVPSS": (146, "Kelab TVPSS", "rakaman dan siaran rancangan TV sekolah"),
+    "Karnival Koakademik Bahasa Melayu": (40, "Karnival Koakademik BM", "pertandingan dan aktiviti karnival Bahasa Melayu"),
+    "Karnival Koakademik Bahasa Inggeris": (40, "Karnival Koakademik BI", "pertandingan dan aktiviti karnival Bahasa Inggeris"),
+    "Majlis Tilawah Al-Quran (MTQ)": (142, "MTQ", "latihan dan penyertaan Majlis Tilawah Al-Quran"),
+    "STEM": (140, "STEM", "projek reka cipta, sains dan pertandingan STEM"),
+    "Kebudayaan / Senam": (259, "Kebudayaan / Senam", "latihan senam sihat dan persembahan kebudayaan"),
 }
 
 # Jangan samakan jurulatih dengan pengurus, penyelaras atau ahli sukan.
@@ -160,12 +178,16 @@ PASUKAN = {
     "Bola Keranjang": (252, 124, 112, 252, "Bimbing pemain berlatih menggelecek, menghantar dan menjaringkan bola."),
     "JK Badminton": (108, 125, 113, 250, "Latih pemain menguasai servis, pukulan dan gerak kaki di gelanggang."),
     "JK Bola Baling": (104, 121, 114, 233, "Rancang latihan teknik, strategi dan permainan berpasukan bola baling."),
-    "JK Bola Sepak": (3, 126, 115, 241, "Latih kawalan bola, hantaran dan strategi pasukan menjelang perlawanan."),
+    "JK Bola Sepak": (241, 126, 115, 241, "Latih kawalan bola, hantaran dan strategi pasukan menjelang perlawanan."),
     "JK Catur": (105, 127, 116, 234, "Bimbing pemain membaca kedudukan buah, merancang langkah dan berlatih untuk kejohanan."),
     "Merentas Desa": (109, 128, 118, 109, "Bimbing pelari membina daya tahan dan mengatur rentak larian merentas desa."),
     "Olahraga": (21, 128, 117, 249, "Rancang latihan acara balapan dan padang serta pantau kemajuan atlet."),
     "Ragbi": (110, 129, 120, 110, "Bimbing pemain menguasai hantaran, pergerakan dan kerjasama pasukan ragbi."),
     "Sepak Takraw": (111, 130, 120, 111, "Bimbing regu menguasai servis, kawalan bola dan strategi permainan."),
+    "Raket": (108, 125, 113, 250, "Latih pemain menguasai servis, pukulan dan gerak kaki di gelanggang."),
+    "Tunas Ragbi": (110, 129, 120, 110, "Bimbing pemain menguasai hantaran, pergerakan dan kerjasama pasukan ragbi."),
+    "Pickleball": (256, 256, 113, 256, "Latih pemain menguasai servis, pukulan dink dan permainan di gelanggang pickleball."),
+    "E-Sport": (257, 257, 120, 257, "Bimbing pemain berlatih strategi, kerja berpasukan dan etika permainan e-sukan."),
 }
 
 TAHAP = {
@@ -200,13 +222,27 @@ KHUSUS = {
     ("JK HEM", "Penolong Kanan"): 72, ("JK Kokurikulum", "Penolong Kanan"): 15,
     ("Kelab Muzik", "Penyelaras"): 235, ("Persatuan Bahasa", "Penyelaras"): 237,
     ("STEM & Robotik", "Penyelaras"): 236,
+    ("JK Induk HEM", "Setiausaha"): 11, ("Sukan Tahunan", "Penyelaras"): 14, ("STEM", "Ketua"): 236,
+    ("Kelab Kesenian", "Ketua"): 235, ("Persatuan Bahasa", "Ketua"): 237,
 }
+
+# JK payung: jawatan unit di bawahnya sudah ada kad dalam JK unit itu sendiri, jadi langkau.
+# shortcut: Pengurusan Kelas (JK Induk HEM) dan Raket (Pembangunan Sukan) tiada JK unit; tambah jika perlu kad.
+PAYUNG = {"JK Induk HEM", "1M1S", "Unit Beruniform", "Kelab & Persatuan", "Pembangunan Sukan", "Sukan Tahunan"}
+# Jawatan 2027 -> jawatan asas yang sudah ada babak dan tahap.
+SETARA = {"Pemimpin": "Ketua", "Penolong Pemimpin": "Penolong Penyelaras", "Penolong": "Penolong Penyelaras",
+          "Naib Ketua": "Penolong Penyelaras", "Guru Pembimbing": "Ahli", "Ahli (bersama semua guru kelas)": "Ahli",
+          "Ketua (Disiplin & Pengawas)": "Ketua", "Penyelaras (Kebersihan & Keceriaan)": "Penyelaras"}
+# Unit kecil HEM yang dipegang seorang guru: babak sendiri, tahap penyelaras.
+UNIT_HEM = {"Murid Cicir": 227, "PPDa": 229, "Amalan Guru Penyayang": 69, "Mentor Mentee": 69,
+            "Laman Minda Sihat / Duta Sahsiah": 244, "RMT / PS1M": 67, "EMK": 222, "BUDIMAS": 223, "PIBKS": 228,
+            "Keselamatan": 221, "Kesihatan": 221, "Skuad Denggi": 221, "Ketua KPJ": 225, "Guru Penyiasat": 224}
 
 DATA_JK = {
     "pentadbiran": {**URUS, **BILIK}, "kurikulum": AKADEMIK,
     "hem": MURID, "kokurikulum": KOKU,
 }
-INDUK = {"JK Kurikulum", "JK HEM", "JK Kokurikulum"}
+INDUK = {"JK Kurikulum", "JK HEM", "JK Induk HEM", "JK Kokurikulum"}
 # Setiausaha yang ditetapkan sekolah sebagai Legendary selain JK induk.
 SU_LEGENDA = INDUK | {"JK PBS/PBD", "JK Peperiksaan", "Penilaian & Peperiksaan"}
 PERANAN = {"Ahli": "AJK", "Pen. Setiausaha": "Penolong Setiausaha",
@@ -232,13 +268,16 @@ AYAT = {
 
 def sukan(jk, per):
     latih, urus, ahli, selaras, panduan = PASUKAN[jk]
-    jenis = jk.removeprefix("JK ")
+    jenis, asal = jk.removeprefix("JK "), per
+    per = {"Ketua 1M1S": "Penyelaras", "AJK 1M1S": "Ahli"}.get(per, per.split(" Pasukan")[0])
     if per == "Jurulatih":
         return 4, latih, f"Jurulatih {jenis}", panduan
     if per == "Pengurus":
         return 3, urus, f"Pengurus {jenis}", f"Urus pendaftaran, kelengkapan dan perjalanan pasukan {jenis} ke pertandingan."
     if per == "Ahli":
         return 1, ahli, f"AJK {jenis}", f"Bantu sediakan peralatan, catat kehadiran dan kendalikan aktiviti {jenis}."
+    if asal == "Ketua 1M1S":
+        return 3, selaras, f"Ketua {jenis}", f"Selaraskan aktiviti 1M1S {jenis} untuk semua murid."
     if per == "Penyelaras":
         return 3, selaras, f"Penyelaras {jenis}", f"Selaraskan jadual latihan, penggunaan peralatan dan penyertaan {jenis}."
     raise ValueError(f"Semak peranan sukan bagi {jk}.")
@@ -261,13 +300,19 @@ def peranan_jk(bidang, jk, per):
     if jk in PANITIA_JK:
         return panitia(jk, per)
     asal = per
+    if jk == "JK Kokurikulum" and per == "Setiausaha Sukan":
+        return 4, 13, "Setiausaha Sukan", AYAT["Setiausaha"].format("kejohanan dan penyertaan sukan")
+    if per in UNIT_HEM:
+        nama = per if per.startswith(("Ketua", "Guru")) else f"Penyelaras {per}"
+        return TAHAP["Penyelaras"], UNIT_HEM[per], nama, f"Selaraskan {per} bersama {DATA_JK[bidang][jk][1]}."
+    per = SETARA.get(per, per)
     if per.startswith("Pen. Setiausaha"):
         per = "Penolong Setiausaha"
     if jk not in DATA_JK[bidang] or per not in TAHAP:
         raise ValueError(f"Lengkapkan babak bagi {per} dalam {jk}.")
     seni, nama, skop = DATA_JK[bidang][jk]
     seni = KHUSUS.get((jk, per), seni)
-    peranan = PERANAN.get(asal, asal)
+    peranan = PERANAN.get(asal, asal).split(" (")[0]
     tajuk = f"{peranan} {nama}"
     tahap = TAHAP[per]
     if per == "Setiausaha" and jk in SU_LEGENDA:
@@ -290,6 +335,7 @@ SEPADAN = {
     "AJK BKGS": "Ahli Jawatankuasa", "Penolong Setiausaha Sukan": "Penolong SU Sukan",
     "Penyelaras Bantuan & Kebajikan": "Penyelaras Bantuan",
     "Penyelaras 3K & Bencana": "Penyelaras 3K",
+    "Penyelaras RMT / PS1M": "Bantuan RMT", "Penyelaras BUDIMAS": "Bantuan Budimas",
     "Penyelaras Murid Cicir": "Penyelaras Cicir",
     "Penyelaras Unit Beruniform": "Penyelaras Badan Beruniform",
     "Penyelaras Pengawas & Disiplin": "Penyelaras Disiplin & Pengawas",
@@ -310,6 +356,8 @@ def lantikan(carta):
     for bidang, kumpulan in carta["jk"].items():
         for jk in kumpulan:
             for per, orang in jk["ahli"]:
+                if jk["nama"] in PAYUNG and per not in TAHAP:
+                    continue
                 for nama in orang:
                     yield bidang, jk["nama"], per, nama
 
@@ -317,7 +365,7 @@ def lantikan(carta):
 # Kata jawatan dibuang untuk mengenal pasti unit yang sama, cth "Ketua Kelab Doktor Muda"
 # dan "Penyelaras Kelab Doktor Muda", atau "PK Pentadbiran" dan "Penolong Kanan Pentadbiran".
 # "Kelab" dan "Panitia" dikekalkan: Panitia Muzik dan Kelab Muzik ialah unit berbeza.
-KATA_JAWATAN = {"setiausaha", "naib", "penolong", "pen", "pengerusi", "timbalan", "ahli", "ajk",
+KATA_JAWATAN = {"pemimpin", "setiausaha", "naib", "penolong", "pen", "pengerusi", "timbalan", "ahli", "ajk",
                 "penyelaras", "ketua", "pengurus", "pegawai", "jk", "su", "kanan", "pk",
                 "persatuan", "sekolah", "jawatankuasa", "guru", "program", "dan"}
 # Nama berbeza bagi unit yang sama antara Bidang Tugas dan carta AJK.
