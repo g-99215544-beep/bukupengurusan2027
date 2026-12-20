@@ -43,7 +43,7 @@ class Carta(unittest.TestCase):
         carta = baca_carta((ROOT / "ajk.js").read_text(encoding="utf-8"))
         staf = {kunci(n) for n, _ in carta["staf"]}
         semua = list(lantikan(carta))
-        self.assertEqual(len(semua), 414)
+        self.assertEqual(len(semua), 416)
         dijangka = collections.Counter((kunci(n), b, j, p) for b,j,p,n in semua if kunci(n) not in staf)
         pek = muat_pek()
         sebenar = collections.Counter()
@@ -68,7 +68,7 @@ class Carta(unittest.TestCase):
         for (g, b, j, p), bil in (dijangka - sebenar).items():
             tajuk = peranan_jk(b, j, p)[2]
             self.assertIn(unit(SEPADAN.get(tajuk, tajuk)), {unit(k["tajuk"]) for k in pek[guru[g]]}, (g, j, p))
-        self.assertEqual(sum(map(len, pek.values())), 470)
+        self.assertEqual(sum(map(len, pek.values())), 472)
         self.assertEqual(len(pek), 42)
 
     def test_jurulatih(self):
@@ -158,7 +158,7 @@ class SenaraiSekolah(unittest.TestCase):
         padanan=Padanan(senarai, guru)
         self.assertEqual(len(guru),len(senarai))
         self.assertEqual(len(guru),42)
-        self.assertEqual(sum(len(a) for a in senarai.values()),470)
+        self.assertEqual(sum(len(a) for a in senarai.values()),472)
         self.assertEqual(len(set(d for _,d in guru)), 41)
         self.assertEqual(sum(d.startswith("0") for _,d in guru), 4)
         ilustrasi=collections.Counter()

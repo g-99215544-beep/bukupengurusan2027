@@ -227,8 +227,9 @@ KHUSUS = {
 }
 
 # JK payung: jawatan unit di bawahnya sudah ada kad dalam JK unit itu sendiri, jadi langkau.
-# shortcut: Pengurusan Kelas (JK Induk HEM) dan Raket (Pembangunan Sukan) tiada JK unit; tambah jika perlu kad.
 PAYUNG = {"JK Induk HEM", "1M1S", "Unit Beruniform", "Kelab & Persatuan", "Pembangunan Sukan", "Sukan Tahunan"}
+# Kecuali jawatan payung yang tiada JK unit sendiri: tetap dapat kad.
+PAYUNG_KAD = {("JK Induk HEM", "Pengurusan Kelas"), ("Pembangunan Sukan", "Pasukan Sekolah Raket")}
 # Jawatan 2027 -> jawatan asas yang sudah ada babak dan tahap.
 SETARA = {"Pemimpin": "Ketua", "Penolong Pemimpin": "Penolong Penyelaras", "Penolong": "Penolong Penyelaras",
           "Naib Ketua": "Penolong Penyelaras", "Guru Pembimbing": "Ahli", "Ahli (bersama semua guru kelas)": "Ahli",
@@ -300,6 +301,10 @@ def peranan_jk(bidang, jk, per):
     if jk in PANITIA_JK:
         return panitia(jk, per)
     asal = per
+    if (jk, per) == ("Pembangunan Sukan", "Pasukan Sekolah Raket"):
+        return sukan("Raket", "Jurulatih")
+    if (jk, per) == ("JK Induk HEM", "Pengurusan Kelas"):
+        return 3, 260, "Penyelaras Pengurusan Kelas", "Selaraskan pengurusan kelas, rekod kehadiran dan tugas guru kelas."
     if jk == "JK Kokurikulum" and per == "Setiausaha Sukan":
         return 4, 13, "Setiausaha Sukan", AYAT["Setiausaha"].format("kejohanan dan penyertaan sukan")
     if per in UNIT_HEM:
@@ -356,7 +361,7 @@ def lantikan(carta):
     for bidang, kumpulan in carta["jk"].items():
         for jk in kumpulan:
             for per, orang in jk["ahli"]:
-                if jk["nama"] in PAYUNG and per not in TAHAP:
+                if jk["nama"] in PAYUNG and per not in TAHAP and (jk["nama"], per) not in PAYUNG_KAD:
                     continue
                 for nama in orang:
                     yield bidang, jk["nama"], per, nama
