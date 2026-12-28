@@ -125,7 +125,7 @@
   .hari li { margin-bottom:4px; white-space:pre-line; }
   .ralat { background:#fdecea; color:#8a1f11; border-radius:12px; padding:12px; font-size:14px; }
   .pautan { display:inline-block; margin-top:6px; color:var(--hijau); font-weight:600; font-size:14px; }
-  @media (min-width:700px) { .grid { grid-template-columns:repeat(4,1fr); } #senaraiGuru { display:grid; grid-template-columns:1fr 1fr; gap:12px; } #senaraiGuru .kad { margin:0; } }
+  @media (min-width:700px) { #senaraiGuru { display:grid; grid-template-columns:1fr 1fr; gap:12px; } #senaraiGuru .kad { margin:0; } }
 </style>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
@@ -144,15 +144,21 @@
       <h3>Selamat datang</h3>
       <div class="muted">Buku pengurusan sekolah versi digital. Data guru dan takwim dikemas kini terus oleh pentadbir melalui Google Sheets.</div>
     </div>
-    <div class="grid">
-      <a class="menu" href="#guru"><i class="ikon" style="--i:url(assets/ikon/guru.png)"></i><i class="tera" style="--i:url(assets/ikon/guru.png)"></i><b>Guru & Tugas</b><span>Bidang tugas 2027</span></a>
-      <a class="menu" href="#bertugas"><i class="ikon" style="--i:url(assets/ikon/bertugas.png)"></i><i class="tera" style="--i:url(assets/ikon/bertugas.png)"></i><b>Guru Bertugas</b><span id="ringkasBertugas">Jadual mingguan</span></a>
+    <div class="grid" style="margin-bottom:16px">
       <a class="menu" href="#ajk"><i class="ikon" style="--i:url(assets/ikon/carta.png)"></i><i class="tera" style="--i:url(assets/ikon/carta.png)"></i><b>Carta & AJK</b><span>Jawatankuasa sekolah</span></a>
-      <a class="menu" href="#takwim"><i class="ikon" style="--i:url(assets/ikon/takwim.png)"></i><i class="tera" style="--i:url(assets/ikon/takwim.png)"></i><b>Takwim</b><span>Perancangan 2027</span></a>
-      <a class="menu" href="#rujukan"><i class="ikon" style="--i:url(assets/ikon/rujukan.png)"></i><i class="tera" style="--i:url(assets/ikon/rujukan.png)"></i><b>Rujukan</b><span>Prosedur & tatacara</span></a>
       <a class="menu" href="#profil"><i class="ikon" style="--i:url(assets/ikon/sekolah.png)"></i><i class="tera" style="--i:url(assets/ikon/sekolah.png)"></i><b>Profil Sekolah</b><span>Visi, misi, maklumat</span></a>
-      <a class="menu" href="#pelan"><i class="ikon" style="--i:url(assets/ikon/sekolah.png)"></i><i class="tera" style="--i:url(assets/ikon/sekolah.png)"></i><b>Pelan Sekolah 3D</b><span>Pusing, zum & tekan bilik</span></a>
     </div>
+
+    <div id="blokPelan" style="margin-bottom:20px">
+      <h2>Pelan Sekolah 3D</h2>
+      <input type="search" id="cariBilik" placeholder="Cari bilik, cth: 4 Bestari, Kantin, Surau" aria-label="Cari bilik">
+      <div id="arasPelan" class="aras-pelan" role="group" aria-label="Pilih aras"></div>
+      <div id="pelan3d" class="pelan3d"><div class="muted">Memuatkan model 3D…</div><div id="infoBilik" class="info-bilik" hidden></div></div>
+      <div class="muted nota-pelan">Seret untuk pusing · cubit/roda untuk zum · dua jari untuk alih · tekan bilik untuk butiran. Pilih aras untuk lihat ke dalam bangunan.</div>
+    </div>
+
+    <h2>Rujukan &amp; Prosedur</h2>
+    <div id="senaraiRujukan"></div>
   </section>
 
   <section id="guru" hidden>
@@ -179,19 +185,6 @@
     <div id="senaraiTakwim" class="muted">Memuatkan…</div>
   </section>
 
-  <section id="rujukan" hidden>
-    <h2>Rujukan</h2>
-    <div id="senaraiRujukan"></div>
-  </section>
-
-  <section id="pelan" hidden>
-    <h2>Pelan Sekolah 3D</h2>
-    <input type="search" id="cariBilik" placeholder="Cari bilik, cth: 4 Bestari, Kantin, Surau" aria-label="Cari bilik">
-    <div id="arasPelan" class="aras-pelan" role="group" aria-label="Pilih aras"></div>
-    <div id="pelan3d" class="pelan3d"><div class="muted">Memuatkan model 3D…</div><div id="infoBilik" class="info-bilik" hidden></div></div>
-    <div class="muted nota-pelan">Seret untuk pusing · cubit/roda untuk zum · dua jari untuk alih · tekan bilik untuk butiran. Pilih aras untuk lihat ke dalam bangunan.</div>
-  </section>
-
   <section id="profil" hidden>
     <h2>Profil Sekolah</h2>
     <div id="isiProfil"></div>
@@ -203,7 +196,6 @@
   <button data-tab="guru"><i class="ikon" style="--i:url(assets/ikon/guru.png)"></i>Guru</button>
   <button data-tab="bertugas"><i class="ikon" style="--i:url(assets/ikon/bertugas.png)"></i>Bertugas</button>
   <button data-tab="takwim"><i class="ikon" style="--i:url(assets/ikon/takwim.png)"></i>Takwim</button>
-  <button data-tab="rujukan"><i class="ikon" style="--i:url(assets/ikon/rujukan.png)"></i>Rujukan</button>
 </nav>
 
 <dialog id="dlgCari" class="atas" aria-label="Carian">
@@ -253,10 +245,11 @@ const ralat = (el, id) => el.innerHTML = `<div class="ralat">Gagal memuatkan dat
 // Alamat: #tab atau #ajk/<nama JK>. Kedudukan skrol disimpan dalam history supaya butang Back kembali ke tempat asal.
 history.scrollRestoration = "manual";
 function tunjuk() {
-  const [tab, ...jk] = (location.hash || "#utama").slice(1).split("/");
+  let [tab, ...jk] = (location.hash || "#utama").slice(1).split("/");
+  if (tab === "rujukan" || tab === "pelan") tab = "utama";
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== tab);
   document.querySelectorAll("nav button").forEach(b => b.dataset.tab === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  if (tab === "pelan" && !window.pelanDimulakan) {
+  if (tab === "utama" && !window.pelanDimulakan) {
     window.pelanDimulakan = true;
     const bekas = document.getElementById("pelan3d");
     import("./pelan3d.js").then(m => { bekas.querySelector(".muted").remove();
@@ -475,7 +468,8 @@ function paparBertugas() {
     html += `<details><summary>Ahli kumpulan</summary><div class="isi" style="white-space:normal">${K.map((_, i) => kadKumpulan(i)).join("")}</div></details>`;
   }
   document.getElementById("isiBertugas").innerHTML = html;
-  if (semasa) document.getElementById("ringkasBertugas").textContent = `${semasa.dari <= hariIni ? "Minggu ini" : "Minggu depan"}: Kumpulan ${semasa.k + 1}`;
+  const rb = document.getElementById("ringkasBertugas");
+  if (semasa && rb) rb.textContent = `${semasa.dari <= hariIni ? "Minggu ini" : "Minggu depan"}: Kumpulan ${semasa.k + 1}`;
 }
 document.getElementById("cariBertugas").addEventListener("input", paparBertugas);
 paparBertugas();
