@@ -140,9 +140,9 @@
 
 <main>
   <section id="utama">
-    <div class="kad aluan">
-      <h3>Selamat datang</h3>
-      <div class="muted">Buku pengurusan sekolah versi digital. Data guru dan takwim dikemas kini terus oleh pentadbir melalui Google Sheets.</div>
+    <div class="kad aluan" id="acaraMinggu">
+      <h3>Takwim Minggu Ini</h3>
+      <div class="muted">Memuatkan acara terdekat…</div>
     </div>
 
     <h2>Rujukan &amp; Prosedur</h2>
@@ -407,7 +407,45 @@ muat(SHEET.takwim).then(rows => {
   tambahTakwim(window.TAKWIM_KURIKULUM, "Kurikulum", /kurikulum/i);
   TAKWIM.sort((a, b) => a.y - b.y || a.m - b.m || a.d - b.d);
   paparTakwim();
-}).catch(() => ralat(document.getElementById("senaraiTakwim"), SHEET.takwim));
+  paparAcaraMinggu();
+}).catch(() => {
+  ralat(document.getElementById("senaraiTakwim"), SHEET.takwim);
+  const el = document.getElementById("acaraMinggu");
+  if (el) el.innerHTML = `<h3>Takwim Minggu Ini</h3><div class="muted">Gagal memuatkan takwim. <a class="pautan" href="#takwim">Cuba buka Takwim →</a></div>`;
+});
+
+function paparAcaraMinggu() {
+  const el = document.getElementById("acaraMinggu");
+  if (!el) return;
+  const kini = new Date();
+  const hariIni = new Date(Date.UTC(kini.getFullYear(), kini.getMonth(), kini.getDate()));
+  const isnin = tambahHari(hariIni, -((hariIni.getUTCDay() + 6) % 7));
+  const ahad = tambahHari(isnin, 6);
+  const dtH = h => new Date(Date.UTC(h.y, h.m, h.d));
+  const adaAcara = TAKWIM.filter(h => h.acara.length && h.y && h.m >= 0 && h.d);
+
+  let tajuk = "Minggu ini", julat = labelTarikh(isnin, ahad);
+  let senarai = adaAcara.filter(h => { const d = dtH(h); return d >= hariIni && d <= ahad; });
+  if (!senarai.length) {
+    const akan = adaAcara.filter(h => dtH(h) > ahad);
+    if (akan.length) {
+      const mula = dtH(akan[0]);
+      const isnin2 = tambahHari(mula, -((mula.getUTCDay() + 6) % 7));
+      const ahad2 = tambahHari(isnin2, 6);
+      tajuk = "Minggu akan datang";
+      julat = labelTarikh(isnin2, ahad2);
+      senarai = akan.filter(h => dtH(h) <= ahad2);
+    }
+  }
+  const isi = senarai.length ? senarai.map(h => `
+    <div class="baris">
+      <button type="button" class="tugas" data-hari="${h.id}">${h.d} ${BULAN[h.m]}${h.hari ? ` (${esc(h.hari)})` : ""}</button>
+      <ul class="senarai" style="list-style:none;padding-left:0">${h.acara.map(([k, v]) => `<li><span class="chip">${esc(k)}</span> ${esc(v)}</li>`).join("")}</ul>
+    </div>`).join("") : `<div class="muted">Tiada acara dirancang buat masa ini.</div>`;
+  el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+      <h3 style="margin:0">${tajuk}</h3><span class="chip emas">${julat}</span>
+    </div>${isi}<a class="pautan" href="#takwim">Lihat semua takwim →</a>`;
+}
 
 // "15 disember", "15 dis 2026", "15/12", "15-12-2026" -> { d, m, y }
 const BLN3 = NAMA_BULAN.map(b => b.slice(0, 3));
