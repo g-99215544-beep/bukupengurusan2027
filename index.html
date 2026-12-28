@@ -144,20 +144,34 @@
       <h3>Selamat datang</h3>
       <div class="muted">Buku pengurusan sekolah versi digital. Data guru dan takwim dikemas kini terus oleh pentadbir melalui Google Sheets.</div>
     </div>
-    <div class="grid" style="margin-bottom:16px">
-      <a class="menu" href="#ajk"><i class="ikon" style="--i:url(assets/ikon/carta.png)"></i><i class="tera" style="--i:url(assets/ikon/carta.png)"></i><b>Carta & AJK</b><span>Jawatankuasa sekolah</span></a>
-      <a class="menu" href="#profil"><i class="ikon" style="--i:url(assets/ikon/sekolah.png)"></i><i class="tera" style="--i:url(assets/ikon/sekolah.png)"></i><b>Profil Sekolah</b><span>Visi, misi, maklumat</span></a>
-    </div>
-
-    <div id="blokPelan" style="margin-bottom:20px">
-      <h2>Pelan Sekolah 3D</h2>
-      <input type="search" id="cariBilik" placeholder="Cari bilik, cth: 4 Bestari, Kantin, Surau" aria-label="Cari bilik">
-      <div id="arasPelan" class="aras-pelan" role="group" aria-label="Pilih aras"></div>
-      <div id="pelan3d" class="pelan3d"><div class="muted">Memuatkan model 3D…</div><div id="infoBilik" class="info-bilik" hidden></div></div>
-      <div class="muted nota-pelan">Seret untuk pusing · cubit/roda untuk zum · dua jari untuk alih · tekan bilik untuk butiran. Pilih aras untuk lihat ke dalam bangunan.</div>
-    </div>
 
     <h2>Rujukan &amp; Prosedur</h2>
+
+    <details id="detAjk">
+      <summary>Carta Organisasi &amp; AJK</summary>
+      <div class="isi" style="white-space:normal">
+        <input type="search" id="cariAjk" placeholder="Cari nama guru atau JK, cth: Disiplin" aria-label="Cari jawatankuasa">
+        <div id="isiAjk"></div>
+      </div>
+    </details>
+
+    <details id="detProfil">
+      <summary>Profil Sekolah</summary>
+      <div class="isi" style="white-space:normal">
+        <div id="isiProfil"></div>
+      </div>
+    </details>
+
+    <details id="detPelan">
+      <summary>Pelan Sekolah 3D</summary>
+      <div class="isi" style="white-space:normal">
+        <input type="search" id="cariBilik" placeholder="Cari bilik, cth: 4 Bestari, Kantin, Surau" aria-label="Cari bilik">
+        <div id="arasPelan" class="aras-pelan" role="group" aria-label="Pilih aras"></div>
+        <div id="pelan3d" class="pelan3d"><div class="muted">Memuatkan model 3D…</div><div id="infoBilik" class="info-bilik" hidden></div></div>
+        <div class="muted nota-pelan">Seret untuk pusing · cubit/roda untuk zum · dua jari untuk alih · tekan bilik untuk butiran. Pilih aras untuk lihat ke dalam bangunan.</div>
+      </div>
+    </details>
+
     <div id="senaraiRujukan"></div>
   </section>
 
@@ -173,21 +187,10 @@
     <div id="isiBertugas"></div>
   </section>
 
-  <section id="ajk" hidden>
-    <h2>Carta Organisasi & AJK</h2>
-    <input type="search" id="cariAjk" placeholder="Cari nama guru atau JK, cth: Disiplin" aria-label="Cari jawatankuasa">
-    <div id="isiAjk"></div>
-  </section>
-
   <section id="takwim" hidden>
     <h2>Perancangan Takwim 2027</h2>
     <input type="search" id="cariTakwim" placeholder="Cari tarikh (15 disember, 15/12) atau aktiviti" aria-label="Cari takwim">
     <div id="senaraiTakwim" class="muted">Memuatkan…</div>
-  </section>
-
-  <section id="profil" hidden>
-    <h2>Profil Sekolah</h2>
-    <div id="isiProfil"></div>
   </section>
 </main>
 
@@ -244,19 +247,40 @@ const ralat = (el, id) => el.innerHTML = `<div class="ralat">Gagal memuatkan dat
 // ---------- Navigasi tab ----------
 // Alamat: #tab atau #ajk/<nama JK>. Kedudukan skrol disimpan dalam history supaya butang Back kembali ke tempat asal.
 history.scrollRestoration = "manual";
+function mulaPelan() {
+  if (window.pelanDimulakan) return;
+  window.pelanDimulakan = true;
+  const bekas = document.getElementById("pelan3d");
+  import("./pelan3d.js").then(m => { bekas.querySelector(".muted")?.remove();
+    m.mula(bekas, document.getElementById("infoBilik"), document.getElementById("cariBilik"), document.getElementById("arasPelan")); })
+    .catch(() => { const p = bekas.querySelector(".muted"); if (p) p.textContent = "Model 3D gagal dimuatkan. Semak sambungan internet."; window.pelanDimulakan = false; });
+}
+document.getElementById("detPelan").addEventListener("toggle", e => { if (e.target.open) mulaPelan(); });
+
 function tunjuk() {
-  let [tab, ...jk] = (location.hash || "#utama").slice(1).split("/");
-  if (tab === "rujukan" || tab === "pelan") tab = "utama";
+  const [asal, ...jk] = (location.hash || "#utama").slice(1).split("/");
+  const tab = ["rujukan", "pelan", "ajk", "profil"].includes(asal) ? "utama" : asal;
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== tab);
   document.querySelectorAll("nav button").forEach(b => b.dataset.tab === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  if (tab === "utama" && !window.pelanDimulakan) {
-    window.pelanDimulakan = true;
-    const bekas = document.getElementById("pelan3d");
-    import("./pelan3d.js").then(m => { bekas.querySelector(".muted").remove();
-      m.mula(bekas, document.getElementById("infoBilik"), document.getElementById("cariBilik"), document.getElementById("arasPelan")); })
-      .catch(() => { bekas.querySelector(".muted").textContent = "Model 3D gagal dimuatkan. Semak sambungan internet."; window.pelanDimulakan = false; });
+  if (asal === "ajk") {
+    const det = document.getElementById("detAjk");
+    det.open = true;
+    fokusJk = SEMUA_JK.find(j => j.nama === decodeURIComponent(jk.join("/"))) || null;
+    paparAjk();
+    return setTimeout(() => det.scrollIntoView({ block: "start" }), 50);
   }
-  if (tab === "ajk") { fokusJk = SEMUA_JK.find(j => j.nama === decodeURIComponent(jk.join("/"))) || null; paparAjk(); }
+  if (asal === "profil") {
+    const det = document.getElementById("detProfil");
+    det.open = true;
+    return setTimeout(() => det.scrollIntoView({ block: "start" }), 50);
+  }
+  if (asal === "pelan") {
+    const det = document.getElementById("detPelan");
+    det.open = true;
+    mulaPelan();
+    return setTimeout(() => det.scrollIntoView({ block: "start" }), 50);
+  }
+  if (fokusJk) { fokusJk = null; paparAjk(); }
   window.scrollTo(0, history.state?.y || 0);
 }
 let simpanSkrol;
@@ -618,7 +642,8 @@ function keHari(id) {
 }
 function keBahagian(i) {
   const d = document.querySelectorAll("#senaraiRujukan details, #isiProfil details")[i];
-  d.open = true; pergiKe(d.closest("section").id, d);
+  for (let p = d; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
+  pergiKe(d.closest("section").id, d);
 }
 
 const tutupSemua = () => document.querySelectorAll("dialog[open]").forEach(x => x.close());
