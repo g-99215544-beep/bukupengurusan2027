@@ -57,8 +57,12 @@
   /* Siluet sekolah (banner) diwarnakan melalui topeng: putih pudar di header, hijau pudar di kad aluan */
   header::after, .aluan::after { content:""; position:absolute; inset:0; pointer-events:none; -webkit-mask:url(assets/banner-siluet.png) right bottom/auto 85% no-repeat; mask:url(assets/banner-siluet.png) right bottom/auto 85% no-repeat; }
   header::after { background:#fff; opacity:.16; }
-  .aluan { position:relative; overflow:hidden; padding-bottom:46px; }
-  .aluan::after { background:var(--hijau); opacity:.12; -webkit-mask-size:auto 42%; mask-size:auto 42%; }
+  .aluan { position:relative; overflow:hidden; padding:10px 12px; }
+  .aluan::after { background:var(--hijau); opacity:.1; -webkit-mask-size:auto 55%; mask-size:auto 55%; }
+  .acara-ringkas { max-height:96px; overflow-y:auto; margin-top:6px; font-size:13px; line-height:1.4; }
+  .acara-ringkas .baris { padding:4px 0; display:flex; gap:8px; align-items:baseline; }
+  .acara-ringkas .baris:last-child { border-bottom:0; padding-bottom:0; }
+  .acara-ringkas .tugas { white-space:nowrap; font-size:12px; }
   .ikon-cari { margin-left:auto; border:0; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.15); color:#fff; cursor:pointer; display:grid; place-items:center; }
   .ikon-cari:focus-visible { outline:2px solid #fff; }
   dialog.atas { margin:0 auto auto; border-radius:0 0 18px 18px; max-height:92vh; }
@@ -437,14 +441,15 @@ function paparAcaraMinggu() {
       senarai = akan.filter(h => dtH(h) <= ahad2);
     }
   }
-  const isi = senarai.length ? senarai.map(h => `
+  const isi = senarai.length ? `<div class="acara-ringkas">${senarai.map(h => `
     <div class="baris">
-      <button type="button" class="tugas" data-hari="${h.id}">${h.d} ${BULAN[h.m]}${h.hari ? ` (${esc(h.hari)})` : ""}</button>
-      <ul class="senarai" style="list-style:none;padding-left:0">${h.acara.map(([k, v]) => `<li><span class="chip">${esc(k)}</span> ${esc(v)}</li>`).join("")}</ul>
-    </div>`).join("") : `<div class="muted">Tiada acara dirancang buat masa ini.</div>`;
-  el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-      <h3 style="margin:0">${tajuk}</h3><span class="chip emas">${julat}</span>
-    </div>${isi}<a class="pautan" href="#takwim">Lihat semua takwim →</a>`;
+      <button type="button" class="tugas" data-hari="${h.id}">${h.d} ${BULAN[h.m]}</button>
+      <div style="flex:1;min-width:0">${h.acara.map(([, v]) => esc(v)).join(" · ")}</div>
+    </div>`).join("")}</div>` : `<div class="muted" style="font-size:13px;margin-top:4px">Tiada acara dirancang minggu ini.</div>`;
+  el.innerHTML = `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+      <h3 style="margin:0;font-size:14px">${tajuk}</h3><span class="chip emas" style="font-size:11px;padding:1px 8px">${julat}</span>
+      <a class="pautan" href="#takwim" style="margin:0 0 0 auto;font-size:12px">Semua →</a>
+    </div>${isi}`;
 }
 
 // "15 disember", "15 dis 2026", "15/12", "15-12-2026" -> { d, m, y }
