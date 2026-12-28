@@ -68,7 +68,7 @@ class Carta(unittest.TestCase):
         for (g, b, j, p), bil in (dijangka - sebenar).items():
             tajuk = peranan_jk(b, j, p)[2]
             self.assertIn(unit(SEPADAN.get(tajuk, tajuk)), {unit(k["tajuk"]) for k in pek[guru[g]]}, (g, j, p))
-        self.assertEqual(sum(map(len, pek.values())), 472)
+        self.assertEqual(sum(map(len, pek.values())), 468)
         self.assertEqual(len(pek), 42)
 
     def test_jurulatih(self):
@@ -158,7 +158,7 @@ class SenaraiSekolah(unittest.TestCase):
         padanan=Padanan(senarai, guru)
         self.assertEqual(len(guru),len(senarai))
         self.assertEqual(len(guru),42)
-        self.assertEqual(sum(len(a) for a in senarai.values()),472)
+        self.assertEqual(sum(len(a) for a in senarai.values()),468)
         self.assertEqual(len(set(d for _,d in guru)), 41)
         self.assertEqual(sum(d.startswith("0") for _,d in guru), 4)
         ilustrasi=collections.Counter()
@@ -190,10 +190,10 @@ class SenaraiSekolah(unittest.TestCase):
                 if k["tahap"]==5 and k["bidang"]!="Kepimpinan":
                     legenda.add(k["tajuk"])
             if "SUFIAN" in nama:
-                self.assertEqual(len(kad),18)
-                self.assertEqual(sum("ajk" in k for k in kad), 12)
+                self.assertEqual(len(kad),19)
+                self.assertEqual(sum("ajk" in k for k in kad), 14)
                 self.assertCountEqual([Path(k["gambar"]).stem for k in kad if "ajk" not in k],
-                                 ["l-02", "l-04", "l-07", "l-05", "l-06", "l-08"])
+                                 ["l-02", "l-04", "l-07", "l-05", "l-06"])
                 self.assertIn(("AJK Panitia PJK", 1), [(k["tajuk"], k["tahap"]) for k in kad])
                 self.assertEqual({(k["tajuk"], k["tahap"]) for k in kad if k["tajuk"].startswith("Jurulatih")},
                                  {("Jurulatih Bola Baling", 4), ("Jurulatih E-Sport", 4)})

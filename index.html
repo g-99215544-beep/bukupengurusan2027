@@ -291,16 +291,21 @@ const SEMUA_JK = Object.entries(AJK.jk).flatMap(([b, js]) => js.map(j => ({ ...j
 const PANITIA = { SN:"SAINS", PJPK:"PJK", BM:"B MELAYU", BI:"B INGGERIS", MT:"MATEMATIK", SEJ:"SEJARAH", PAI:"P ISLAM",
   PSV:"PSV", RBT:"RBT", BA:"B ARAB", BC:"B CINA", PM:"P MORAL", MZ:"MUZIK" };
 // Teks tugas dalam sheet -> nama JK dalam ajk.js (bila ejaan/singkatan berbeza).
-const ALIAS = { "B&K":"BIMBINGAN & KAUNSELING", "JPAK":"JKPAK ASET", "DISIPLIN & PENGAWAS":"DISIPLIN MURID", "KPJ":"DISIPLIN MURID", "HIP & RI":"HIP",
-  "MPDCA":"PDCA ICU", "JQAF":"J QAF", "BANTUAN":"BANTUAN & KEBAJIKAN PIBKS", "BANTUAN BUDIMAS":"BANTUAN & KEBAJIKAN PIBKS",
-  "BANTUAN RMT":"BANTUAN & KEBAJIKAN PIBKS", "PPDa":"BIMBINGAN & KAUNSELING", "PPDA":"BIMBINGAN & KAUNSELING", "CICIR":"BIMBINGAN & KAUNSELING", "B BERUNIFORM":"UNIT BERUNIFORM", "KELAB":"KELAB & PERSATUAN", "PERSATUAN":"KELAB & PERSATUAN",
-  "KELAB BAHASA":"PERSATUAN BAHASA", "PEMBANGUNAN & PENYELENGARAAN":"PEMBANGUNAN & PENYELENGGARAAN", "TUNAS PUTERI":"PANDU PUTERI TUNAS",
-  "SUKAN":"SUKAN TAHUNAN", "PENOLONG ASET":"PENOLONG ASSET PELUPUSAN", "JW":"JADUAL WAKTU", "PENTAKSIRAN":"PBS PBD",
-  "MERSYUARAT GURU":"MESYUARAT GURU", "DATA":"JPMS DATA" };
-const TIADA_JK = /^(AJK|PENGERUSI|NAIB PENGERUSI|SETIAUSAHA|BENDAHARI.*|PENOLONG BENDAHARI|GURU PENYIASAT|TAHUN \d|PIBG|.)$/;
+const ALIAS = { "B&K":"BIMBINGAN & KAUNSELING", "JPAK":"ASET JKPAK", "ASET":"ASET JKPAK", "PELUPUSAN":"ASET JKPAK",
+  "PENOLONG ASET":"ASET JKPAK", "DISIPLIN & PENGAWAS":"DISIPLIN MURID", "KPJ":"DISIPLIN MURID", "HIP & RI":"HIP",
+  "E PREMA":"E RPH", "MPDCA":"MPDCA", "JQAF":"J QAF", "BANTUAN":"BANTUAN & KEBAJIKAN PIBKS",
+  "BANTUAN BUDIMAS":"BANTUAN & KEBAJIKAN PIBKS", "BANTUAN RMT":"BANTUAN & KEBAJIKAN PIBKS",
+  "PPDa":"BIMBINGAN & KAUNSELING", "PPDA":"BIMBINGAN & KAUNSELING", "CICIR":"BIMBINGAN & KAUNSELING",
+  "B BERUNIFORM":"UNIT BERUNIFORM", "KELAB":"KELAB & PERSATUAN", "PERSATUAN":"KELAB & PERSATUAN",
+  "KELAB BAHASA":"PERSATUAN BAHASA", "PEMBANGUNAN & PENYELENGARAAN":"PEMBANGUNAN & PENYELENGGARAAN",
+  "TUNAS PUTERI":"PANDU PUTERI TUNAS", "SUKAN":"SUKAN TAHUNAN", "JW":"JADUAL WAKTU",
+  "PBS":"PBS PBD", "PENTAKSIRAN":"PENTAKSIRAN", "MERSYUARAT GURU":"MESYUARAT GURU",
+  "DATA":"JPMS DATA", "JKPS":"JPKAS", "MINGGU TRANSISI":"PROGRAM TRANSISI TAHUN 1",
+  "PENINGKATAN AKADEMIK":"PROGRAM PENINGKATAN AKADEMIK", "ICT":"ICT SEKOLAH" };
+const TIADA_JK = /^(AJK|PENGERUSI|NAIB PENGERUSI|SETIAUSAHA|BENDAHARI|PENOLONG BENDAHARI|GURU PENYIASAT|TAHUN \d|.)$/;
 function jkUntukTugas(teks) {
   const t = normJk(teks), kp = t.match(/^KP (\w+)$/);
-  let k = kp && PANITIA[kp[1]] ? "PANITIA " + PANITIA[kp[1]] : t.replace(/^(PENOLONG )?(KETUA|PENYELARAS|SU|SETIAUSAHA) /, "");
+  let k = kp && PANITIA[kp[1]] ? "PANITIA " + PANITIA[kp[1]] : t.replace(/^(PENOLONG )?(KETUA|PENYELARAS|SU|SETIAUSAHA|BENDAHARI) /, "");
   k = ALIAS[k] || k;
   if (TIADA_JK.test(k)) return null;
   const re = new RegExp(`(^| )${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`);
@@ -374,16 +379,20 @@ muat(SHEET.takwim).then(rows => {
     TAKWIM.push({ id: `hari-${y}-${m + 1}-${d}`, d, m, y, bulan, hari: r[1] || "",
       acara: kepala.map((k, i) => i > 1 && r[i] ? [k, r[i]] : null).filter(Boolean) });
   }
-  // Takwim HEM 2027 dari ajk.js: tambah hari yang belum ada dalam sheet
+  // Takwim HEM & Kurikulum 2027 dari ajk.js: tambah hari yang belum ada dalam sheet
   const HARI3 = ["Ahd", "Isn", "Sel", "Rab", "Kha", "Jum", "Sab"];
-  for (const [tarikh, teks] of window.TAKWIM_HEM || []) {
-    const [d, bl, y] = tarikh.split("/").map(Number), m = bl - 1;
-    let h = TAKWIM.find(x => x.d === d && x.m === m && x.y === y);
-    if (!h) TAKWIM.push(h = { id: `hari-${y}-${bl}-${d}`, d, m, y, bulan: `${NAMA_BULAN[m]} ${y}`, hari: HARI3[new Date(y, m, d).getDay()], acara: [] });
-    const hem = h.acara.find(a => /hal ehwal/i.test(a[0]));
-    if (!hem) h.acara.push(["Hal Ehwal Murid", teks]);
-    else if (!hem[1].includes(teks)) hem[1] += " / " + teks;
-  }
+  const tambahTakwim = (senarai, label, re) => {
+    for (const [tarikh, teks] of senarai || []) {
+      const [d, bl, y] = tarikh.split("/").map(Number), m = bl - 1;
+      let h = TAKWIM.find(x => x.d === d && x.m === m && x.y === y);
+      if (!h) TAKWIM.push(h = { id: `hari-${y}-${bl}-${d}`, d, m, y, bulan: `${NAMA_BULAN[m]} ${y}`, hari: HARI3[new Date(y, m, d).getDay()], acara: [] });
+      const b = h.acara.find(a => re.test(a[0]));
+      if (!b) h.acara.push([label, teks]);
+      else if (!b[1].includes(teks)) b[1] += " / " + teks;
+    }
+  };
+  tambahTakwim(window.TAKWIM_HEM, "Hal Ehwal Murid", /hal ehwal/i);
+  tambahTakwim(window.TAKWIM_KURIKULUM, "Kurikulum", /kurikulum/i);
   TAKWIM.sort((a, b) => a.y - b.y || a.m - b.m || a.d - b.d);
   paparTakwim();
 }).catch(() => ralat(document.getElementById("senaraiTakwim"), SHEET.takwim));
@@ -444,8 +453,9 @@ function paparBertugas() {
   const semasa = minggu.find(m => tambahHari(m.hingga, 2) >= hariIni); // minggu ini atau yang akan datang
   const ada2027 = namaGuru2027();
   const dalamKumpulan = new Set(K.flat().map(k3));
+  const temaMinggu = m => BERTUGAS.tema?.[m.no - 1] || "";
   const baris = m => `<div class="baris hari" style="align-items:center"><div class="tarikh" style="font-size:15px">M${m.no}</div>
-    <div style="flex:1">${labelTarikh(m.dari, m.hingga)}</div><span class="chip ${m === semasa ? "emas" : ""}">Kumpulan ${m.k + 1}</span></div>`;
+    <div style="flex:1"><div>${labelTarikh(m.dari, m.hingga)}</div>${temaMinggu(m) ? `<div class="muted" style="font-size:12px">${esc(temaMinggu(m))}</div>` : ""}</div><span class="chip ${m === semasa ? "emas" : ""}">Kumpulan ${m.k + 1}</span></div>`;
   const kadKumpulan = i => `<div class="kad"><h3>Kumpulan ${i + 1}</h3><ul class="senarai">${K[i].map((n, j) => {
     const tiada = guru.length && !ada2027.has(k3(n));
     return `<li${q && n.includes(q) ? ' style="font-weight:700"' : ""}>${namaBtn(n)}${j === 0 ? ' <span class="chip emas">Ketua</span>' : ""}${tiada ? ' <span class="chip" style="background:#fdecea;color:#8a1f11">tiada dalam senarai 2027</span>' : ""}</li>`;
@@ -458,7 +468,7 @@ function paparBertugas() {
       ? kumpulanSaya.map(i => kadKumpulan(i) + `<div class="kad"><h3>Minggu bertugas Kumpulan ${i + 1}</h3>${minggu.filter(m => m.k === i).map(baris).join("")}</div>`).join("")
       : `<div class="muted">Nama tiada dalam mana-mana kumpulan.</div>`;
   } else {
-    if (semasa) html += `<div class="kad" style="border-color:var(--emas)"><span class="chip emas">${semasa.dari <= hariIni ? "Minggu ini" : "Minggu akan datang"}</span><div class="muted">Minggu ${semasa.no} · ${labelTarikh(semasa.dari, semasa.hingga)}</div>${kadKumpulan(semasa.k).replace('<div class="kad">', "<div>")}</div>`;
+    if (semasa) html += `<div class="kad" style="border-color:var(--emas)"><span class="chip emas">${semasa.dari <= hariIni ? "Minggu ini" : "Minggu akan datang"}</span><div class="muted">Minggu ${semasa.no} · ${labelTarikh(semasa.dari, semasa.hingga)}</div>${temaMinggu(semasa) ? `<div style="font-size:13px;margin:4px 0;color:var(--hijau);font-weight:600">${esc(temaMinggu(semasa))}</div>` : ""}${kadKumpulan(semasa.k).replace('<div class="kad">', "<div>")}</div>`;
     html += `<div class="kemaskini">⚠ Tarikh ikut takwim Kumpulan B 2027 (sumber tidak rasmi). Perlu disahkan dengan takwim KPM.</div>`;
     if (baru.length) html += `<div class="kad"><h3>Guru 2027 belum dalam kumpulan (${baru.length})</h3><ul class="senarai">${baru.map(g => `<li>${namaBtn(g.nama)}</li>`).join("")}</ul></div>`;
     html += `<details><summary>Semua minggu (${minggu.length})</summary><div class="isi" style="white-space:normal">${minggu.map(baris).join("")}</div></details>`;
@@ -509,7 +519,6 @@ function paparAjk() {
     return;
   }
   document.getElementById("isiAjk").innerHTML = (q ? "" : carta) +
-    `<div class="kemaskini">⚠ Data jawatankuasa 2026. Nama <span class="chip merah">merah</span> tiada dalam senarai guru 2027 dan perlu diganti.</div>` +
     (bahagian || `<div class="muted">Tiada padanan.</div>`);
 }
 let fokusJk = null, bolehKembali = false;
@@ -682,7 +691,14 @@ function htmlKandungan(isi) {
       : `<small class="lbl">${esc(kepala[i] || "")}</small>${c.split("\n").map(x => formatBaris(x, true)).join("")}`).join("")}</div>`;
   }).join("");
 }
-document.getElementById("senaraiRujukan").innerHTML = DATA.kandungan.map(k => `
+const semakanHtml = (window.SEMAKAN_BUKU || []).length ? `
+  <details><summary>Jadual Semakan Buku Murid 2027</summary>
+    <div class="isi" style="white-space:normal">${window.SEMAKAN_BUKU.map(s => `
+      <div class="kad" style="margin:8px 0"><h3>${esc(s.sesi)}</h3><div class="chip emas">${esc(s.tarikh)}</div>
+        <dl>${s.penyemak.map(([p, m]) => `<dt>${esc(p)}</dt><dd>${esc(m)}</dd>`).join("")}</dl>
+      </div>`).join("")}</div>
+  </details>` : "";
+document.getElementById("senaraiRujukan").innerHTML = semakanHtml + DATA.kandungan.map(k => `
   <details><summary>${esc(k.tajuk)}</summary>
     <div class="isi">${htmlKandungan(k.isi)}</div>
   </details>`).join("");

@@ -59,11 +59,11 @@ function jenis(n) {
 }
 // Bilik -> nama JK dalam ajk.js (untuk papar penyelaras bila bilik ditekan)
 const JK_BILIK = [[/^Bilik Muzik/, "JK Bilik Muzik"], [/^Studio/, "JK Bilik Digital Studio"], [/^Bilik Guru/, "JK Bilik Guru"],
-  [/j-QAF/i, "JK j-QAF"], [/Pemulihan/, "JK Bilik Pemulihan"], [/Bahasa Cina/, "JK Bilik Bahasa Cina"], [/Mesyuarat/, "JK Bilik Mesyuarat"],
-  [/Kantin/, "JK Kantin"], [/Pusat Sumber/, "JK Pusat Sumber Sekolah"], [/Bilik Gerakan/, "JK Bilik Gerakan"],
+  [/j-QAF/i, "JK Bilik j-QAF"], [/Pemulihan/, "JK Bilik Pemulihan"], [/Bahasa Cina/, "JK Bilik Bahasa Cina"], [/Mesyuarat/, "JK Bilik Mesyuarat"],
+  [/Kantin/, "JK Kantin"], [/Pusat Sumber/, "JK PSS"], [/Maker Lab/i, "JK Dewan Maker Lab"], [/Dewan/, "JK Dewan Aman"],
   [/Kaunseling/, "JK Bilik Kaunseling"], [/Makmal Sains/, "JK Bilik Makmal Sains"], [/Bilik Seni/, "JK Bilik PSV"],
   [/Makmal Komputer/, "JK Bilik Makmal Komputer"], [/^Surau/, "JK Surau"], [/Reka Bentuk/, "JK Bilik RBT"], [/SPBT/, "JK SPBT"],
-  [/^Prasekolah/, "Prasekolah"]];
+  [/^Prasekolah/, "Prasekolah"], [/PPKI/, "JK PPKI"]];
 // Laluan kecemasan (Pelan Kecemasan 2026): titik [x, y, aras] dalam piksel pelan; tamat di Tempat Berkumpul (Dewan Terbuka).
 // blok/aras/x = untuk tapis laluan ikut bilik dipilih. Koridor: Blok A y209, Blok B y330, Blok C y490; menara tangga (418,268).
 const KE_DEWAN_A = [[560, 243, 1], [745, 243, 1], [800, 243, 1]];                    // ikut laluan berbumbung ke Dewan

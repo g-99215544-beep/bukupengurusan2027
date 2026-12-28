@@ -39,6 +39,13 @@ URUS = {
     "Pelupusan JKPAK": (75, "Pelupusan JKPAK", "rekod dan semakan aset yang dicadangkan untuk pelupusan"),
     "Penolong Asset / Pelupusan": (166, "Aset & Pelupusan", "pemeriksaan inventori dan dokumen pelupusan aset"),
     "TS25": (177, "TS25", "aktiviti transformasi sekolah dan perkongsian amalan baik"),
+    # Pentadbiran 2027 (fail PK1 Cg Muhaizam, 27.12.2026)
+    "JK SK@S": (98, "SK@S", "semakan standard kualiti dan bukti penilaian SK@S sekolah"),
+    "JK Pengurusan Bencana": (221, "Pengurusan Bencana", "kesiapsiagaan, pencegahan dan tindakan kecemasan bencana sekolah"),
+    "Prasekolah": (197, "Prasekolah", "aktiviti dan keperluan murid prasekolah"),
+    "JK PPKI": (196, "PPKI", "perancangan aktiviti dan pembelajaran murid PPKI"),
+    "JK PIBG": (52, "PIBG", "urusan mesyuarat, surat-menyurat dan program PIBG"),
+    "JK Bilik-Bilik Khas": (150, "Bilik-Bilik Khas", "penyelarasan penggunaan, keceriaan dan keselamatan semua bilik khas"),
 }
 
 # Tempat khusus mempunyai ilustrasi sendiri walaupun guru yang sama menjaga beberapa bilik.
@@ -59,6 +66,9 @@ BILIK = {
     "JK Dewan Aman": (160, "Dewan Aman", "tempahan, kerusi dan kelengkapan pentas"),
     "JK Stor PJK": (161, "Stor PJK", "pinjaman dan pemulangan alatan sukan"),
     "JK Surau": (162, "Surau", "kebersihan dan kelengkapan surau sekolah"),
+    "JK Bilik j-QAF": (194, "Bilik j-QAF", "bahan bacaan, al-Quran dan kemudahan bilik j-QAF"),
+    "JK Dewan Maker Lab": (159, "Dewan Maker Lab", "peralatan reka cipta dan ruang aktiviti Maker Lab"),
+    "JK Bilik KSSR": (158, "Bilik KSSR", "bahan rujukan dan kelengkapan bilik KSSR"),
 }
 
 AKADEMIK = {
@@ -86,6 +96,12 @@ AKADEMIK = {
     "Program Peningkatan Akademik": (198, "Peningkatan Akademik", "program dan semakan kemajuan akademik murid"),
     "SU BA": (242, "SU Bahasa Arab", "bahan dan rekod aktiviti Bahasa Arab"),
     "SU PSV": (29, "SU PSV", "bahan dan rekod aktiviti Pendidikan Seni Visual"),
+    # Kurikulum 2027 (fail PK1 Cg Muhaizam, 27.12.2026)
+    "JK Pentaksiran": (56, "Pentaksiran", "jadual, pengurusan dan pelaporan pentaksiran sekolah"),
+    "JK DELIMa 3.0": (99, "DELIMa 3.0", "akaun pengguna, peranti dan penggunaan platform DELIMa 3.0"),
+    "JK MPDCA": (62, "MPDCA", "perancangan dan pelaksanaan kelas MPDCA"),
+    "JK Program Transisi Tahun 1": (88, "Program Transisi Tahun 1", "perancangan dan pelaksanaan program transisi murid Tahun 1"),
+    "JK SEGAK & BMI": (16, "SEGAK & BMI", "ujian kecergasan dan perekodan skor SEGAK serta BMI murid"),
 }
 
 # Nama pendek di carta, nama subjek, babak ketua, setiausaha dan ahli.
@@ -192,6 +208,7 @@ PASUKAN = {
 
 TAHAP = {
     "Ahli": 1, "Penolong Setiausaha": 2, "Penolong Penyelaras": 2, "Naib Setiausaha": 2,
+    "Penolong Bendahari": 2, "Pelupusan": 2,
     "Pemeriksa": 2, "Pegawai Stor": 2, "Pegawai": 3, "Pengurus": 3, "Ketua": 3,
     "Penyelaras": 3, "Setiausaha": 3, "Bendahari": 3, "Naib Pengerusi": 3,
     "Timbalan Pengerusi": 4, "Penolong Kanan": 4, "Pengerusi": 4, "Jurulatih": 4,
@@ -245,8 +262,9 @@ DATA_JK = {
 }
 INDUK = {"JK Kurikulum", "JK HEM", "JK Induk HEM", "JK Kokurikulum"}
 # Setiausaha yang ditetapkan sekolah sebagai Legendary selain JK induk.
-SU_LEGENDA = INDUK | {"JK PBS/PBD", "JK Peperiksaan", "Penilaian & Peperiksaan"}
+SU_LEGENDA = INDUK | {"JK PBS/PBD", "JK Peperiksaan", "Penilaian & Peperiksaan", "JK Pentaksiran", "JK PIBG"}
 PERANAN = {"Ahli": "AJK", "Pen. Setiausaha": "Penolong Setiausaha",
+           "Pen. Setiausaha (BI)": "Penolong Setiausaha",
            "Pen. Setiausaha (MT)": "Penolong Setiausaha"}
 AYAT = {
     "Ahli": "Bantu urus {}.",
@@ -255,6 +273,8 @@ AYAT = {
     "Penolong Setiausaha": "Bantu setiausaha menyediakan rekod untuk {}.",
     "Naib Setiausaha": "Bantu setiausaha menyelaras {}.",
     "Penolong Penyelaras": "Bantu penyelaras mengurus {}.",
+    "Penolong Bendahari": "Bantu bendahari menyemak rekod kewangan bagi {}.",
+    "Pelupusan": "Semak dan sediakan rekod pelupusan bagi {}.",
     "Ketua": "Pimpin {} bersama ahli jawatankuasa.",
     "Pengerusi": "Pimpin mesyuarat dan pantau {}.",
     "Timbalan Pengerusi": "Bantu pengerusi merancang dan memantau {}.",
@@ -388,6 +408,10 @@ UNIT_SAMA = {
     frozenset({"pss"}): frozenset({"pusat", "sumber"}),
     frozenset({"penilaian", "peperiksaan"}): frozenset({"pentaksiran"}),
     frozenset({"pentaksiran", "berasaskan"}): frozenset({"pbs", "pbd"}),
+    frozenset({"e", "prema"}): frozenset({"e", "rph"}),
+    frozenset({"minggu", "transisi"}): frozenset({"transisi", "tahun", "1"}),
+    frozenset({"ict", "sekolah"}): frozenset({"ict"}),
+    frozenset({"jpks"}): frozenset({"jpkas"}),
 }
 
 
