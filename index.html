@@ -699,6 +699,12 @@ document.addEventListener("click", e => {
   const x = e.target.closest(".tutup");
   if (x) return x.closest("dialog").close();
   if (e.target.tagName === "DIALOG") e.target.close(); // tekan di luar kotak
+  // Tekan pada isi panel terbuka untuk tutup semula (kecuali Pelan 3D, butang/pautan atau ketika memilih teks)
+  const isi = e.target.closest("details[open] > .isi");
+  if (isi && !e.target.closest("button, a, input, summary, #pelan3d, #arasPelan") && !getSelection()?.toString()) {
+    const det = isi.parentElement;
+    if (det.id !== "detPelan") { det.open = false; det.scrollIntoView({ block: "nearest" }); }
+  }
 });
 paparAjk();
 tunjuk();
