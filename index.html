@@ -147,14 +147,6 @@
 
     <h2>Rujukan &amp; Prosedur</h2>
 
-    <details id="detAjk">
-      <summary>Carta Organisasi &amp; AJK</summary>
-      <div class="isi" style="white-space:normal">
-        <input type="search" id="cariAjk" placeholder="Cari nama guru atau JK, cth: Disiplin" aria-label="Cari jawatankuasa">
-        <div id="isiAjk"></div>
-      </div>
-    </details>
-
     <details id="detProfil">
       <summary>Profil Sekolah</summary>
       <div class="isi" style="white-space:normal">
@@ -181,6 +173,12 @@
     <div id="senaraiGuru" class="muted">Memuatkan…</div>
   </section>
 
+  <section id="ajk" hidden>
+    <h2>Carta Organisasi &amp; AJK</h2>
+    <input type="search" id="cariAjk" placeholder="Cari nama guru atau JK, cth: Disiplin" aria-label="Cari jawatankuasa">
+    <div id="isiAjk"></div>
+  </section>
+
   <section id="bertugas" hidden>
     <h2>Jadual Guru Bertugas 2027</h2>
     <input type="search" id="cariBertugas" placeholder="Taip nama anda, cth: Norlizam" aria-label="Cari nama guru bertugas">
@@ -197,6 +195,7 @@
 <nav>
   <button data-tab="utama"><i class="ikon" style="--i:url(assets/ikon/utama.png)"></i>Utama</button>
   <button data-tab="guru"><i class="ikon" style="--i:url(assets/ikon/guru.png)"></i>Guru</button>
+  <button data-tab="ajk"><i class="ikon" style="--i:url(assets/ikon/carta.png)"></i>Carta</button>
   <button data-tab="bertugas"><i class="ikon" style="--i:url(assets/ikon/bertugas.png)"></i>Bertugas</button>
   <button data-tab="takwim"><i class="ikon" style="--i:url(assets/ikon/takwim.png)"></i>Takwim</button>
 </nav>
@@ -259,15 +258,12 @@ document.getElementById("detPelan").addEventListener("toggle", e => { if (e.targ
 
 function tunjuk() {
   const [asal, ...jk] = (location.hash || "#utama").slice(1).split("/");
-  const tab = ["rujukan", "pelan", "ajk", "profil"].includes(asal) ? "utama" : asal;
+  const tab = ["rujukan", "pelan", "profil"].includes(asal) ? "utama" : asal;
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== tab);
   document.querySelectorAll("nav button").forEach(b => b.dataset.tab === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  if (asal === "ajk") {
-    const det = document.getElementById("detAjk");
-    det.open = true;
+  if (tab === "ajk") {
     fokusJk = SEMUA_JK.find(j => j.nama === decodeURIComponent(jk.join("/"))) || null;
     paparAjk();
-    return setTimeout(() => det.scrollIntoView({ block: "start" }), 50);
   }
   if (asal === "profil") {
     const det = document.getElementById("detProfil");
@@ -280,7 +276,6 @@ function tunjuk() {
     mulaPelan();
     return setTimeout(() => det.scrollIntoView({ block: "start" }), 50);
   }
-  if (fokusJk) { fokusJk = null; paparAjk(); }
   window.scrollTo(0, history.state?.y || 0);
 }
 let simpanSkrol;
