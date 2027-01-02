@@ -1,4 +1,4 @@
-// Jadual Guru Bertugas Mingguan 2027 (dikemas kini dari fail PK1, 24.12.2026).
+// Jadual Guru Bertugas Mingguan 2027 (dikemas kini dari poster PK1, 2.1.2027).
 // Minggu & giliran dikira automatik; tema mingguan mengikut Minggu 1 hingga 41.
 window.BERTUGAS = {
   // Takwim Kumpulan B 2027 (sumber tidak rasmi, SAHKAN dengan takwim KPM sebelum guna).
@@ -9,12 +9,15 @@ window.BERTUGAS = {
     ["2027-05-22", "2027-06-06"], // Cuti Pertengahan Tahun
     ["2027-08-28", "2027-09-05"], // Cuti Penggal 2
   ],
-  // Kumpulan bergilir 1 -> 2 -> 3 -> 4 setiap minggu. Nama pertama = Ketua (K).
-  // Sumber: JADUAL GURU BERTUGAS MINGGUAN 2027.docx (24.12.2026).
+  // Kumpulan bergilir 1 -> 2 -> 3 setiap minggu. Nama pertama = Ketua (K), kedua = Penolong Ketua (PK).
+  // Sumber: poster JADUAL GURU BERTUGAS MINGGUAN 2027 (PK1, 2.1.2027; 4 kumpulan jadi 3).
   kumpulan: [
     [
       "MOHAMAD SOLEHULHAFIZ B. MOHD. SUHAIMI",
+      "MUHAMMAD NABIL 'ALI BIN MOHD FAKHREY",
       "MUHAMMAD IHSAN B. SHAIK ALI",
+      "NUR IZZATI BINTI MOHD. KHALIL",
+      "AFIEYFAH BINTI MOHD ALIM",
       "MAGALETCHUMI A/P VEERAPPEN",
       "NUR ZUHAIRA BINTI MOHAMED SALIB",
       "RADHIAH BINTI ZAINON",
@@ -24,6 +27,7 @@ window.BERTUGAS = {
     ],
     [
       "MUHAMMAD SUFIAN BIN MUSTAFA BAKRI",
+      "MUHAMMAD YASIN BIN ABDUL AZIZ",
       "MUHAMMAD AMMAR BIN MUSTAFFA",
       "WAN AHMAD BIN WAN IBRAHIM",
       "VINEETA A/P SINGARAVELOO",
@@ -32,6 +36,8 @@ window.BERTUGAS = {
       "UMMI SYAZA NABILAH BINTI MOHAMAD SUHAIMI",
       "NUR IZZATI BINTI SAMSUDIN",
       "AINA AMIRAH BINTI HALIM",
+      "PUNITHA A/P MUNUSAMY",
+      "NG SHI HUI",
     ],
     [
       "ABDUL HAADI BIN M ROSLAN",
@@ -43,16 +49,8 @@ window.BERTUGAS = {
       "RENUKHA A/P NALLASAMY",
       "NUR ZURAINIE BINTI MOHD FAUZI",
       "FATIN NUR SYASYA BINTI ABDUL KARIM",
-    ],
-    [
-      "MUHAMMAD NABIL 'ALI BIN MOHD FAKHREY",
-      "MUHAMMAD YASIN BIN ABDUL AZIZ",
-      "PUNITHA A/P MUNUSAMY",
-      "NG SHI HUI",
-      "NUR IZZATI BINTI MOHD. KHALIL",
       "NURFATIN AFIQAH BINTI HAMZAH",
       "NUR SYAFIQAH BINTI NIZAMDIN",
-      "AFIEYFAH BINTI MOHD ALIM",
       "PAMELA KHOO BEE LAY",
     ],
   ],

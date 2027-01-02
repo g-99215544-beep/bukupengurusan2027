@@ -498,7 +498,7 @@ const minggu = (() => {
   }
   return out;
 })();
-console.assert(minggu.length > 30 && minggu[0].k === 0 && minggu[4].k === 0, "pengiraan minggu bertugas");
+console.assert(minggu.length > 30 && minggu[0].k === 0 && minggu[BERTUGAS.kumpulan.length].k === 0, "pengiraan minggu bertugas");
 
 function paparBertugas() {
   const K = BERTUGAS.kumpulan;
@@ -512,7 +512,7 @@ function paparBertugas() {
     <div style="flex:1"><div>${labelTarikh(m.dari, m.hingga)}</div>${temaMinggu(m) ? `<div class="muted" style="font-size:12px">${esc(temaMinggu(m))}</div>` : ""}</div><span class="chip ${m === semasa ? "emas" : ""}">Kumpulan ${m.k + 1}</span></div>`;
   const kadKumpulan = i => `<div class="kad"><h3>Kumpulan ${i + 1}</h3><ul class="senarai">${K[i].map((n, j) => {
     const tiada = guru.length && !ada2027.has(k3(n));
-    return `<li${q && n.includes(q) ? ' style="font-weight:700"' : ""}>${namaBtn(n)}${j === 0 ? ' <span class="chip emas">Ketua</span>' : ""}${tiada ? ' <span class="chip" style="background:#fdecea;color:#8a1f11">tiada dalam senarai 2027</span>' : ""}</li>`;
+    return `<li${q && n.includes(q) ? ' style="font-weight:700"' : ""}>${namaBtn(n)}${j === 0 ? ' <span class="chip emas">Ketua</span>' : j === 1 ? ' <span class="chip">Penolong Ketua</span>' : ""}${tiada ? ' <span class="chip" style="background:#fdecea;color:#8a1f11">tiada dalam senarai 2027</span>' : ""}</li>`;
   }).join("")}</ul></div>`;
 
   let html = "";
@@ -599,7 +599,7 @@ function bukaProfil(nama) {
     ${jawatan.map(j => chip(j, "emas")).join("")}${staf ? chip(staf[1], "emas") : ""}
     ${g?.kelas ? chip("Guru Kelas " + g.kelas, "emas") : ""}${g?.penolong ? chip("Penolong " + g.penolong) : ""}
     ${subjek.map(s => chip(s)).join("")}${waktu ? chip(waktu + " waktu") : ""}
-    ${kump >= 0 ? chip(`Bertugas: Kumpulan ${kump + 1}${sama(BERTUGAS.kumpulan[kump][0]) ? " (Ketua)" : ""}`) : ""}
+    ${kump >= 0 ? chip(`Bertugas: Kumpulan ${kump + 1}${sama(BERTUGAS.kumpulan[kump][0]) ? " (Ketua)" : sama(BERTUGAS.kumpulan[kump][1]) ? " (Penolong Ketua)" : ""}`) : ""}
     ${g?.tugas.length ? `<h4>Bidang Tugas 2027</h4><dl>${g.tugas.map(([b, v]) => `<dt>${esc(b)}</dt><dd>${tugasHtml(v)}</dd>`).join("")}</dl>` : ""}
     <h4>Jawatankuasa (${peranan.length})</h4>
     ${peranan.length ? Object.entries(BIDANG).map(([b, label]) => {
@@ -657,7 +657,7 @@ function cariSemua() {
   }).filter(Boolean));
 
   bhg("Guru Bertugas", BERTUGAS.kumpulan.flatMap((a, i) => a.filter(n => n.includes(Q)).map(n =>
-    `${namaBtn(n)} — <b>Kumpulan ${i + 1}</b>${a[0] === n ? " (Ketua)" : ""}`)));
+    `${namaBtn(n)} — <b>Kumpulan ${i + 1}</b>${a[0] === n ? " (Ketua)" : a[1] === n ? " (Penolong Ketua)" : ""}`)));
 
   // Rujukan & profil: cari terus dalam teks yang sudah dipapar
   bhg("Rujukan & Profil", [...document.querySelectorAll("#senaraiRujukan details, #isiProfil details")].map((d, i) =>
